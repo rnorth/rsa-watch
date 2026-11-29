@@ -163,7 +163,8 @@ def track_rsa_key(entry: dict, r: dict, now: str):
 def main():
     hosts = [h.strip() for h in HOSTS_FILE.read_text().splitlines()
              if h.strip() and not h.startswith("#")]
-    if len(sys.argv) > 1:
+    one_off = len(sys.argv) > 1  # ad-hoc check: print results, leave history.json alone
+    if one_off:
         hosts = sys.argv[1:]
     data = json.loads(DATA_FILE.read_text()) if DATA_FILE.exists() else {"hosts": {}}
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
@@ -179,6 +180,8 @@ def main():
         track_rsa_key(entry, r, now)
         entry["latest"] = {"checked": now, **r}
         print(f"{host:28} {s}", flush=True)
+    if one_off:
+        return
     data["lastRun"] = now
     DATA_FILE.parent.mkdir(exist_ok=True)
     DATA_FILE.write_text(json.dumps(data, indent=1, sort_keys=True) + "\n")

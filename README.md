@@ -10,6 +10,6 @@ A tiny GitHub Pages site tracking which major sites still present RSA-2048 certi
 - `.github/workflows/probe.yml` runs it daily and commits `data/history.json`. History only gets a new entry when something changes, so it stays small. (The file still changes, and is committed, every run, because of the last-checked timestamps.)
 - `index.html` is a static page that reads the JSON.
 
-Add sites to `hosts.txt`. Run locally with `python3 probe.py` (or `python3 probe.py example.com` for a one-off).
+Add sites to `hosts.txt`. Run locally with `python3 probe.py` (or `python3 probe.py example.com` for a one-off check, which prints results without touching `data/`).
 
 Caveats: results reflect what GitHub's runners see (CDNs may vary by region), and certificate presentation is about readiness — browsers accept any valid chain, so an RSA CA could still be used to forge certs for a site that has dropped RSA.
