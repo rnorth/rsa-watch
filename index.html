@@ -40,6 +40,8 @@
   .s-rsa-large, .s-no-rsa-leaf { color: var(--meh); background: var(--meh-bg); }
   .s-clean { color: var(--ok); background: var(--ok-bg); }
   .s-unreachable { color: var(--na); background: var(--na-bg); }
+  .s-kex-yes { color: var(--bad); background: var(--bad-bg); }
+  .s-kex-no { color: var(--ok); background: var(--ok-bg); }
   .dim { color: var(--muted); }
   .detail td { background: var(--bg); font-size: 13px; }
   .detail h4 { margin: 4px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
@@ -66,9 +68,11 @@
       <th data-k="default" class="hide-sm">Modern client gets</th>
       <th data-k="rsa">RSA-only client</th>
       <th data-k="ecdsa" class="hide-sm">ECDSA-only client</th>
+      <th data-k="rsaKex">RSA key exchange</th>
+      <th data-k="rsaIssued" class="hide-sm">RSA cert issued</th>
       <th data-k="since">Since</th>
     </tr></thead>
-    <tbody id="rows"><tr><td colspan="6" class="dim">Loading…</td></tr></tbody>
+    <tbody id="rows"><tr><td colspan="8" class="dim">Loading…</td></tr></tbody>
   </table>
 
   <dl class="legend">
@@ -80,6 +84,10 @@
     <dd>Refuses RSA-only clients, but RSA still appears somewhere in the served chain (an RSA-signed intermediate or cross-sign).</dd>
     <dt><span class="pill s-clean">Clean</span></dt>
     <dd>No RSA leaf and no RSA anywhere in the chain it serves. 🎉</dd>
+    <dt><span class="pill s-kex-yes">accepted</span> <span class="pill s-kex-no">refused</span></dt>
+    <dd>RSA key exchange: whether the site still accepts a TLS 1.2 handshake with static-RSA key exchange (no forward secrecy). If it does, anyone who recorded that traffic and later factors the key can decrypt it.</dd>
+    <dt>RSA cert issued · 🔑</dt>
+    <dd>Issue date of the RSA certificate. 🔑 marks a site that started serving a new RSA key in the last 30 days. A wave of those would be the tell that something spooked people.</dd>
   </dl>
   <p class="legend">An asterisk (<span class="mono">EC-256*</span>) means RSA appears somewhere in that probe's chain. Click a row for its chain and change history. Note: browsers trust <em>any</em> valid chain, so what a site serves doesn't stop someone forging a cert from an RSA CA. This tracks readiness, not immunity.</p>
 
@@ -90,10 +98,13 @@ const LABEL = { "rsa2048": "RSA-2048", "rsa-large": "RSA > 2048", "no-rsa-leaf":
 const RANK = { "rsa2048": 0, "rsa-large": 1, "no-rsa-leaf": 2, "clean": 3, "unreachable": 4 };
 let rows = [], sortKey = "status", sortDir = 1, open = new Set();
 
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pill = s => `<span class="pill s-${esc(s)}">${esc(LABEL[s] || s)}</span>`;
 const day = t => t ? t.slice(0, 10) : "";
 const probeText = p => p ? esc(p) : `<span class="dim">refused</span>`;
+const kexPill = c => c === undefined ? `<span class="dim">—</span>`
+  : c ? `<span class="pill s-kex-yes">accepted</span>` : `<span class="pill s-kex-no">refused</span>`;
+const DAY_MS = 86400000;
 
 function render() {
   rows.sort((a, b) => {
@@ -105,14 +116,17 @@ function render() {
     const main = `<tr data-h="${esc(r.host)}">
       <td class="host">${esc(r.host)}</td><td>${pill(r.status)}</td>
       <td class="mono hide-sm">${probeText(r.default)}</td><td class="mono">${probeText(r.rsa)}</td>
-      <td class="mono hide-sm">${probeText(r.ecdsa)}</td><td class="dim">${esc(day(r.since))}</td></tr>`;
+      <td class="mono hide-sm">${probeText(r.ecdsa)}</td><td>${kexPill(r.rsaKex)}</td>
+      <td class="mono hide-sm">${esc(r.rsaIssued ?? "")}${r.rekeyed ? " 🔑" : ""}</td><td class="dim">${esc(day(r.since))}</td></tr>`;
     if (!open.has(r.host)) return main;
     const l = r.latest || {};
-    const chains = ["default", "rsa", "ecdsa"].map(k => l[k] && l[k].chain
-      ? `<h4>${k} chain${l[k].protocol ? " · " + esc(l[k].protocol) : ""}</h4><ul>${l[k].chain.map(c => `<li class="mono">${esc(c)}</li>`).join("")}</ul>` : "").join("");
+    const chains = ["default", "rsa", "ecdsa", "rsakex"].map(k => l[k] && l[k].chain
+      ? `<h4>${k} chain${l[k].protocol ? " · " + esc(l[k].protocol) : ""}${l[k].cipher ? " · " + esc(l[k].cipher) : ""}</h4><ul>${l[k].chain.map(c => `<li class="mono">${esc(c)}</li>`).join("")}</ul>` : "").join("");
     const hist = r.history.slice().reverse().map(h =>
-      `<li><span class="mono">${esc(day(h.since))}</span> ${pill(h.summary.status)} <span class="mono dim">default ${esc(h.summary.default ?? "—")} · rsa ${esc(h.summary.rsa ?? "—")} · ecdsa ${esc(h.summary.ecdsa ?? "—")}</span></li>`).join("");
-    return main + `<tr class="detail"><td colspan="6">${chains}<h4>History</h4><ul>${hist}</ul>
+      `<li><span class="mono">${esc(day(h.since))}</span> ${pill(h.summary.status)} <span class="mono dim">default ${esc(h.summary.default ?? "—")} · rsa ${esc(h.summary.rsa ?? "—")} · ecdsa ${esc(h.summary.ecdsa ?? "—")}${"rsaKex" in h.summary ? " · rsa kex " + (h.summary.rsaKex ? "accepted" : "refused") : ""}</span></li>`).join("");
+    const keys = (r.rsaKeys || []).slice().reverse().map(k =>
+      `<li class="mono">${esc(k.spki.slice(0, 16))}… RSA-${esc(k.bits)} · seen ${esc(day(k.firstSeen))} → ${esc(day(k.lastSeen))} · cert issued ${esc(k.notBefore)}</li>`).join("");
+    return main + `<tr class="detail"><td colspan="8">${chains}<h4>History</h4><ul>${hist}</ul>${keys ? `<h4>RSA keys seen (SPKI SHA-256)</h4><ul>${keys}</ul>` : ""}
       <span class="dim">Last checked ${esc(l.checked)}</span></td></tr>`;
   }).join("");
 
@@ -124,6 +138,8 @@ function render() {
     [n("rsa-large") + n("no-rsa-leaf"), "partway there"],
     [n("clean"), "fully RSA-free"],
     [dropped, "dropped RSA-2048 since we started"],
+    [rows.filter(r => r.rsaKex).length, "accept RSA key exchange"],
+    [rows.filter(r => r.rekeyed).length, "new RSA key in last 30 days"],
   ].map(([v, t]) => `<div class="tile"><b>${v}</b><span>${t}</span></div>`).join("");
 }
 
@@ -143,14 +159,20 @@ fetch("data/history.json", { cache: "no-store" }).then(r => r.json()).then(d => 
     let since = cur.since;
     for (let i = e.history.length - 1; i >= 0 && e.history[i].summary.status === cur.summary.status; i--) since = e.history[i].since;
     const status = e.latest?.status === "unreachable" ? "unreachable" : cur.summary.status;
-    return { host, status, since, default: cur.summary.default, rsa: cur.summary.rsa, ecdsa: cur.summary.ecdsa, history: e.history, latest: e.latest };
+    // Re-keyed = the key served now isn't the first one we saw, appeared in the last 30 days, and its
+    // cert was issued after we started watching (so a CDN's long-standing second key doesn't count).
+    const keys = e.rsaKeys || [], curKey = keys.find(k => k.spki === e.latest?.rsa?.spki);
+    const rekeyed = !!curKey && curKey !== keys[0] && Date.parse(d.lastRun) - Date.parse(curKey.firstSeen) < 30 * DAY_MS
+      && curKey.notBefore >= day(keys[0].firstSeen);
+    return { host, status, since, default: cur.summary.default, rsa: cur.summary.rsa, ecdsa: cur.summary.ecdsa,
+      rsaKex: cur.summary.rsaKex, rsaIssued: e.latest?.rsa?.key === "RSA" ? e.latest.rsa.notBefore : undefined, rekeyed, rsaKeys: keys, history: e.history, latest: e.latest };
   });
   const first = rows.flatMap(r => r.history.map(h => h.since)).sort()[0];
   document.getElementById("footer").innerHTML =
     `Last run ${esc(d.lastRun)} · watching since ${esc(day(first))} · probes via <span class="mono">openssl s_client</span> from GitHub Actions.`;
   render();
 }).catch(() => {
-  document.getElementById("rows").innerHTML = `<tr><td colspan="6" class="dim">No data yet. The first probe run hasn't happened.</td></tr>`;
+  document.getElementById("rows").innerHTML = `<tr><td colspan="8" class="dim">No data yet. The first probe run hasn't happened.</td></tr>`;
 });
 </script>
 </body>
