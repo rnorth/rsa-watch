@@ -77,7 +77,7 @@ def cn(dn: str) -> str:
     return (m.group(1) if m else dn).strip()
 
 
-def handshake(host: str, extra: list) -> dict | None:
+def handshake(host: str, extra: list, retry: bool = True) -> dict | None:
     name, _, port = host.partition(":")
     cmd = ["openssl", "s_client", "-connect", f"{name}:{port or 443}", "-servername", name,
            "-showcerts", *extra]
@@ -92,6 +92,10 @@ def handshake(host: str, extra: list) -> dict | None:
         # line (connect:, read:errno=104 reset...) means the network got in the way instead.
         if "errno=" not in out and "no peer certificate available" in out:
             return None
+        # Connected, then reset mid-handshake. Some servers (login.microsoftonline.com) refuse
+        # this way every time, so a reset that repeats on a retry counts as a refusal.
+        if re.search(r"(read|write):errno=[1-9]", out) and "connect:errno" not in out:
+            return handshake(host, extra, retry=False) if retry else None
         return {"error": "network"}  # DNS, connect, reset... says nothing about the server's certs
     chain = [describe_cert(x) for x in pems]
     leaf = chain[0]
