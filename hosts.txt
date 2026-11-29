@@ -1,0 +1,38 @@
+# One hostname per line (optionally host:port). Lines starting with # are ignored.
+# FAANG
+facebook.com
+www.facebook.com
+apple.com
+www.apple.com
+amazon.com
+www.amazon.com
+netflix.com
+www.netflix.com
+google.com
+www.google.com
+# AI labs
+anthropic.com
+claude.ai
+api.anthropic.com
+openai.com
+chatgpt.com
+gemini.google.com
+# Other giants
+microsoft.com
+login.microsoftonline.com
+github.com
+cloudflare.com
+wikipedia.org
+x.com
+linkedin.com
+youtube.com
+# Identity & secrets
+okta.com
+1password.com
+accounts.google.com
+# Money
+paypal.com
+stripe.com
+# UK
+gov.uk
+bbc.co.uk

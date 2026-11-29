@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSA-2048 Watch</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1d1d1b; --muted: #6b6a66; --line: #e4e1da; --card: #fff;
+    --bad: #c2410c; --bad-bg: #fff1e8; --meh: #a16207; --meh-bg: #fdf6dc;
+    --ok: #15803d; --ok-bg: #e7f6ec; --na: #6b7280; --na-bg: #eef0f3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141413; --fg: #ecebe6; --muted: #9b9a94; --line: #2c2b28; --card: #1c1c1a;
+      --bad: #fb923c; --bad-bg: #3a2010; --meh: #facc15; --meh-bg: #34290a;
+      --ok: #4ade80; --ok-bg: #0f2e1b; --na: #9ca3af; --na-bg: #24262a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+    font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 28px; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .tile b { display: block; font-size: 28px; font-variant-numeric: tabular-nums; }
+  .tile span { color: var(--muted); font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; }
+  tr:last-child td { border-bottom: 0; }
+  tbody tr { cursor: pointer; }
+  tbody tr.detail { cursor: default; }
+  td.host { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+  .pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+  .s-rsa2048 { color: var(--bad); background: var(--bad-bg); }
+  .s-rsa-large, .s-no-rsa-leaf { color: var(--meh); background: var(--meh-bg); }
+  .s-clean { color: var(--ok); background: var(--ok-bg); }
+  .s-unreachable { color: var(--na); background: var(--na-bg); }
+  .dim { color: var(--muted); }
+  .detail td { background: var(--bg); font-size: 13px; }
+  .detail h4 { margin: 4px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  .detail ul { margin: 0 0 10px; padding-left: 18px; }
+  .legend { margin-top: 28px; color: var(--muted); font-size: 13.5px; }
+  .legend dt { margin-top: 8px; }
+  .legend dd { margin: 2px 0 0 0; }
+  footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
+  a { color: inherit; }
+  @media (max-width: 640px) { .hide-sm { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>RSA-2048 Watch</h1>
+  <p class="sub">Which big sites still hand out an RSA-2048 certificate to anyone who asks, and when they finally stopped. Probed daily.</p>
+
+  <div class="tiles" id="tiles"></div>
+
+  <table>
+    <thead><tr>
+      <th data-k="host">Site</th>
+      <th data-k="status">Status</th>
+      <th data-k="default" class="hide-sm">Modern client gets</th>
+      <th data-k="rsa">RSA-only client</th>
+      <th data-k="ecdsa" class="hide-sm">ECDSA-only client</th>
+      <th data-k="since">Since</th>
+    </tr></thead>
+    <tbody id="rows"><tr><td colspan="6" class="dim">Loading…</td></tr></tbody>
+  </table>
+
+  <dl class="legend">
+    <dt><span class="pill s-rsa2048">RSA-2048</span></dt>
+    <dd>Still presents an RSA key of 2048 bits or fewer to a client that only speaks RSA. In a world where RSA-2048 falls, this cert is forgeable.</dd>
+    <dt><span class="pill s-rsa-large">RSA &gt; 2048</span></dt>
+    <dd>RSA is still on offer, but with a bigger key. Buys time against classical attacks, not against Shor.</dd>
+    <dt><span class="pill s-no-rsa-leaf">No RSA leaf</span></dt>
+    <dd>Refuses RSA-only clients, but RSA still appears somewhere in the served chain (an RSA-signed intermediate or cross-sign).</dd>
+    <dt><span class="pill s-clean">Clean</span></dt>
+    <dd>No RSA leaf and no RSA anywhere in the chain it serves. 🎉</dd>
+  </dl>
+  <p class="legend">An asterisk (<span class="mono">EC-256*</span>) means RSA appears somewhere in that probe's chain. Click a row for its chain and change history. Note: browsers trust <em>any</em> valid chain, so what a site serves doesn't stop someone forging a cert from an RSA CA. This tracks readiness, not immunity.</p>
+
+  <footer id="footer"></footer>
+</main>
+<script>
+const LABEL = { "rsa2048": "RSA-2048", "rsa-large": "RSA > 2048", "no-rsa-leaf": "No RSA leaf", "clean": "Clean", "unreachable": "Unreachable" };
+const RANK = { "rsa2048": 0, "rsa-large": 1, "no-rsa-leaf": 2, "clean": 3, "unreachable": 4 };
+let rows = [], sortKey = "status", sortDir = 1, open = new Set();
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pill = s => `<span class="pill s-${esc(s)}">${esc(LABEL[s] || s)}</span>`;
+const day = t => t ? t.slice(0, 10) : "";
+const probeText = p => p ? esc(p) : `<span class="dim">refused</span>`;
+
+function render() {
+  rows.sort((a, b) => {
+    const av = sortKey === "status" ? RANK[a.status] : a[sortKey] ?? "";
+    const bv = sortKey === "status" ? RANK[b.status] : b[sortKey] ?? "";
+    return (av > bv ? 1 : av < bv ? -1 : a.host.localeCompare(b.host)) * sortDir;
+  });
+  document.getElementById("rows").innerHTML = rows.map(r => {
+    const main = `<tr data-h="${esc(r.host)}">
+      <td class="host">${esc(r.host)}</td><td>${pill(r.status)}</td>
+      <td class="mono hide-sm">${probeText(r.default)}</td><td class="mono">${probeText(r.rsa)}</td>
+      <td class="mono hide-sm">${probeText(r.ecdsa)}</td><td class="dim">${esc(day(r.since))}</td></tr>`;
+    if (!open.has(r.host)) return main;
+    const l = r.latest || {};
+    const chains = ["default", "rsa", "ecdsa"].map(k => l[k] && l[k].chain
+      ? `<h4>${k} chain${l[k].protocol ? " · " + esc(l[k].protocol) : ""}</h4><ul>${l[k].chain.map(c => `<li class="mono">${esc(c)}</li>`).join("")}</ul>` : "").join("");
+    const hist = r.history.slice().reverse().map(h =>
+      `<li><span class="mono">${esc(day(h.since))}</span> ${pill(h.summary.status)} <span class="mono dim">default ${esc(h.summary.default ?? "—")} · rsa ${esc(h.summary.rsa ?? "—")} · ecdsa ${esc(h.summary.ecdsa ?? "—")}</span></li>`).join("");
+    return main + `<tr class="detail"><td colspan="6">${chains}<h4>History</h4><ul>${hist}</ul>
+      <span class="dim">Last checked ${esc(l.checked)}</span></td></tr>`;
+  }).join("");
+
+  const n = s => rows.filter(r => r.status === s).length;
+  const dropped = rows.filter(r => r.history.some(h => h.summary.status === "rsa2048") && r.status !== "rsa2048" && r.status !== "unreachable").length;
+  document.getElementById("tiles").innerHTML = [
+    [rows.length, "sites watched"],
+    [n("rsa2048"), "still on RSA-2048"],
+    [n("rsa-large") + n("no-rsa-leaf"), "partway there"],
+    [n("clean"), "fully RSA-free"],
+    [dropped, "dropped RSA-2048 since we started"],
+  ].map(([v, t]) => `<div class="tile"><b>${v}</b><span>${t}</span></div>`).join("");
+}
+
+document.querySelector("thead").addEventListener("click", e => {
+  const k = e.target.dataset.k; if (!k) return;
+  sortDir = sortKey === k ? -sortDir : 1; sortKey = k; render();
+});
+document.getElementById("rows").addEventListener("click", e => {
+  const tr = e.target.closest("tr[data-h]"); if (!tr) return;
+  const h = tr.dataset.h; open.has(h) ? open.delete(h) : open.add(h); render();
+});
+
+fetch("data/history.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+  rows = Object.entries(d.hosts).map(([host, e]) => {
+    const cur = e.history[e.history.length - 1] || { summary: { status: "unreachable" } };
+    // "Since" = when the current status began (consecutive entries may share a status).
+    let since = cur.since;
+    for (let i = e.history.length - 1; i >= 0 && e.history[i].summary.status === cur.summary.status; i--) since = e.history[i].since;
+    const status = e.latest?.status === "unreachable" ? "unreachable" : cur.summary.status;
+    return { host, status, since, default: cur.summary.default, rsa: cur.summary.rsa, ecdsa: cur.summary.ecdsa, history: e.history, latest: e.latest };
+  });
+  const first = rows.flatMap(r => r.history.map(h => h.since)).sort()[0];
+  document.getElementById("footer").innerHTML =
+    `Last run ${esc(d.lastRun)} · watching since ${esc(day(first))} · probes via <span class="mono">openssl s_client</span> from GitHub Actions.`;
+  render();
+}).catch(() => {
+  document.getElementById("rows").innerHTML = `<tr><td colspan="6" class="dim">No data yet. The first probe run hasn't happened.</td></tr>`;
+});
+</script>
+</body>
+</html>
