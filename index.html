@@ -37,6 +37,7 @@
   .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
   .pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
   .s-rsa2048 { color: var(--bad); background: var(--bad-bg); }
+  .s-rsa2048-all { color: var(--card); background: var(--bad); }
   .s-rsa-large, .s-no-rsa-leaf { color: var(--meh); background: var(--meh-bg); }
   .s-clean { color: var(--ok); background: var(--ok-bg); }
   .s-unreachable { color: var(--na); background: var(--na-bg); }
@@ -76,8 +77,10 @@
   </table>
 
   <dl class="legend">
-    <dt><span class="pill s-rsa2048">RSA-2048</span></dt>
-    <dd>Still presents an RSA key of 2048 bits or fewer to a client that only speaks RSA. In a world where RSA-2048 falls, this cert is forgeable.</dd>
+    <dt><span class="pill s-rsa2048-all">RSA-2048 for everyone</span></dt>
+    <dd>Even a modern browser gets an RSA key of 2048 bits or fewer. No EC certificate in front at all.</dd>
+    <dt><span class="pill s-rsa2048">RSA-2048 fallback</span></dt>
+    <dd>Modern clients get an EC certificate, but an RSA-2048 one is still handed to any client that only speaks RSA. In a world where RSA-2048 falls, that cert is forgeable.</dd>
     <dt><span class="pill s-rsa-large">RSA &gt; 2048</span></dt>
     <dd>RSA is still on offer, but with a bigger key. Buys time against classical attacks, not against Shor.</dd>
     <dt><span class="pill s-no-rsa-leaf">No RSA leaf</span></dt>
@@ -94,8 +97,15 @@
   <footer id="footer"></footer>
 </main>
 <script>
-const LABEL = { "rsa2048": "RSA-2048", "rsa-large": "RSA > 2048", "no-rsa-leaf": "No RSA leaf", "clean": "Clean", "unreachable": "Unreachable" };
-const RANK = { "rsa2048": 0, "rsa-large": 1, "no-rsa-leaf": 2, "clean": 3, "unreachable": 4 };
+const LABEL = { "rsa2048-all": "RSA-2048 for everyone", "rsa2048": "RSA-2048 fallback", "rsa-large": "RSA > 2048",
+  "no-rsa-leaf": "No RSA leaf", "clean": "Clean", "unreachable": "Unreachable" };
+const RANK = { "rsa2048-all": 0, "rsa2048": 1, "rsa-large": 2, "no-rsa-leaf": 3, "clean": 4, "unreachable": 5 };
+// The probe's "rsa2048" covers both cases; split it by what the default (modern) client got.
+// Derived here rather than in probe.py so existing history doesn't sprout a fake change.
+const shown = sm => {
+  const m = /^RSA-(\d+)/.exec(sm.default || "");
+  return sm.status === "rsa2048" && m && +m[1] <= 2048 ? "rsa2048-all" : sm.status;
+};
 let rows = [], sortKey = "status", sortDir = 1, open = new Set();
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -123,7 +133,7 @@ function render() {
     const chains = ["default", "rsa", "ecdsa", "rsakex"].map(k => l[k] && l[k].chain
       ? `<h4>${k} chain${l[k].protocol ? " · " + esc(l[k].protocol) : ""}${l[k].cipher ? " · " + esc(l[k].cipher) : ""}</h4><ul>${l[k].chain.map(c => `<li class="mono">${esc(c)}</li>`).join("")}</ul>` : "").join("");
     const hist = r.history.slice().reverse().map(h =>
-      `<li><span class="mono">${esc(day(h.since))}</span> ${pill(h.summary.status)} <span class="mono dim">default ${esc(h.summary.default ?? "—")} · rsa ${esc(h.summary.rsa ?? "—")} · ecdsa ${esc(h.summary.ecdsa ?? "—")}${"rsaKex" in h.summary ? " · rsa kex " + (h.summary.rsaKex ? "accepted" : "refused") : ""}</span></li>`).join("");
+      `<li><span class="mono">${esc(day(h.since))}</span> ${pill(shown(h.summary))} <span class="mono dim">default ${esc(h.summary.default ?? "—")} · rsa ${esc(h.summary.rsa ?? "—")} · ecdsa ${esc(h.summary.ecdsa ?? "—")}${"rsaKex" in h.summary ? " · rsa kex " + (h.summary.rsaKex ? "accepted" : "refused") : ""}</span></li>`).join("");
     const keys = (r.rsaKeys || []).slice().reverse().map(k =>
       `<li class="mono">${esc(k.spki.slice(0, 16))}… RSA-${esc(k.bits)} · seen ${esc(day(k.firstSeen))} → ${esc(day(k.lastSeen))} · cert issued ${esc(k.notBefore)}</li>`).join("");
     return main + `<tr class="detail"><td colspan="8">${chains}<h4>History</h4><ul>${hist}</ul>${keys ? `<h4>RSA keys seen (SPKI SHA-256)</h4><ul>${keys}</ul>` : ""}
@@ -131,10 +141,11 @@ function render() {
   }).join("");
 
   const n = s => rows.filter(r => r.status === s).length;
-  const dropped = rows.filter(r => r.history.some(h => h.summary.status === "rsa2048") && r.status !== "rsa2048" && r.status !== "unreachable").length;
+  const dropped = rows.filter(r => r.history.some(h => h.summary.status === "rsa2048") && !r.status.startsWith("rsa2048") && r.status !== "unreachable").length;
   document.getElementById("tiles").innerHTML = [
     [rows.length, "sites watched"],
-    [n("rsa2048"), "still on RSA-2048"],
+    [n("rsa2048-all"), "RSA-2048 even for modern browsers"],
+    [n("rsa2048"), "RSA-2048 as fallback"],
     [n("rsa-large") + n("no-rsa-leaf"), "partway there"],
     [n("clean"), "fully RSA-free"],
     [dropped, "dropped RSA-2048 since we started"],
@@ -157,8 +168,8 @@ fetch("data/history.json", { cache: "no-store" }).then(r => r.json()).then(d => 
     const cur = e.history[e.history.length - 1] || { summary: { status: "unreachable" } };
     // "Since" = when the current status began (consecutive entries may share a status).
     let since = cur.since;
-    for (let i = e.history.length - 1; i >= 0 && e.history[i].summary.status === cur.summary.status; i--) since = e.history[i].since;
-    const status = e.latest?.status === "unreachable" ? "unreachable" : cur.summary.status;
+    for (let i = e.history.length - 1; i >= 0 && shown(e.history[i].summary) === shown(cur.summary); i--) since = e.history[i].since;
+    const status = e.latest?.status === "unreachable" ? "unreachable" : shown(cur.summary);
     // Re-keyed = the key served now isn't the first one we saw, appeared in the last 30 days, and its
     // cert was issued after we started watching (so a CDN's long-standing second key doesn't count).
     const keys = e.rsaKeys || [], curKey = keys.find(k => k.spki === e.latest?.rsa?.spki);
