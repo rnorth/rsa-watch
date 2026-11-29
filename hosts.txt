@@ -17,6 +17,7 @@ api.anthropic.com
 openai.com
 chatgpt.com
 gemini.google.com
+x.ai
 # Other giants
 microsoft.com
 login.microsoftonline.com
