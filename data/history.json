@@ -1,0 +1,2409 @@
+{
+ "hosts": {
+  "1password.com": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "RSA-2048*",
+      "ecdsa": null,
+      "rsa": "RSA-2048*",
+      "rsaKex": false,
+      "status": "rsa2048"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 2048,
+     "chain": [
+      "1password.com [RSA-2048, sha256WithRSAEncryption]",
+      "YR1 [RSA-2048, sha256WithRSAEncryption]",
+      "Root YR [RSA-4096, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_128_GCM_SHA256",
+     "issuer": "YR1",
+     "key": "RSA",
+     "notBefore": "2026-11-28",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "6d8e59d33f7097b7dd24b81367d0af555c3c26ce897d9b669bb6236004b58634"
+    },
+    "ecdsa": null,
+    "rsa": {
+     "bits": 2048,
+     "chain": [
+      "1password.com [RSA-2048, sha256WithRSAEncryption]",
+      "YR1 [RSA-2048, sha256WithRSAEncryption]",
+      "Root YR [RSA-4096, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_128_GCM_SHA256",
+     "issuer": "YR1",
+     "key": "RSA",
+     "notBefore": "2026-11-28",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "6d8e59d33f7097b7dd24b81367d0af555c3c26ce897d9b669bb6236004b58634"
+    },
+    "rsakex": null,
+    "status": "rsa2048"
+   },
+   "rsaKeys": [
+    {
+     "bits": 2048,
+     "firstSeen": "2026-11-29T21:58Z",
+     "lastSeen": "2026-11-29T21:58Z",
+     "notBefore": "2026-11-28",
+     "spki": "6d8e59d33f7097b7dd24b81367d0af555c3c26ce897d9b669bb6236004b58634"
+    }
+   ]
+  },
+  "accounts.google.com": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "EC-256*",
+      "ecdsa": "EC-256*",
+      "rsa": "RSA-2048*",
+      "rsaKex": true,
+      "status": "rsa2048"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 256,
+     "chain": [
+      "accounts.google.com [EC-256, ecdsa-with-SHA256]",
+      "WE2 [EC-256, ecdsa-with-SHA384]",
+      "GTS Root R4 [EC-384, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WE2",
+     "key": "EC",
+     "notBefore": "2026-11-03",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "e90874f4cc4bf6889d438179caab8e52739f230aa794164932d863eac483f4be"
+    },
+    "ecdsa": {
+     "bits": 256,
+     "chain": [
+      "accounts.google.com [EC-256, ecdsa-with-SHA256]",
+      "WE2 [EC-256, ecdsa-with-SHA384]",
+      "GTS Root R4 [EC-384, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WE2",
+     "key": "EC",
+     "notBefore": "2026-11-03",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "e90874f4cc4bf6889d438179caab8e52739f230aa794164932d863eac483f4be"
+    },
+    "rsa": {
+     "bits": 2048,
+     "chain": [
+      "accounts.google.com [RSA-2048, sha256WithRSAEncryption]",
+      "WR2 [RSA-2048, sha256WithRSAEncryption]",
+      "GTS Root R1 [RSA-4096, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WR2",
+     "key": "RSA",
+     "notBefore": "2026-11-03",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "0bdf29313ed254e5e1842057420bfd4c3e0ab0f0e30946b1c65bf51cceb0e2df"
+    },
+    "rsakex": {
+     "bits": 2048,
+     "chain": [
+      "accounts.google.com [RSA-2048, sha256WithRSAEncryption]",
+      "WR2 [RSA-2048, sha256WithRSAEncryption]",
+      "GTS Root R1 [RSA-4096, sha256WithRSAEncryption]"
+     ],
+     "cipher": "AES128-GCM-SHA256",
+     "issuer": "WR2",
+     "key": "RSA",
+     "notBefore": "2026-11-03",
+     "protocol": "TLSv1.2",
+     "rsaInChain": true,
+     "spki": "0bdf29313ed254e5e1842057420bfd4c3e0ab0f0e30946b1c65bf51cceb0e2df"
+    },
+    "status": "rsa2048"
+   },
+   "rsaKeys": [
+    {
+     "bits": 2048,
+     "firstSeen": "2026-11-29T21:58Z",
+     "lastSeen": "2026-11-29T21:58Z",
+     "notBefore": "2026-11-03",
+     "spki": "0bdf29313ed254e5e1842057420bfd4c3e0ab0f0e30946b1c65bf51cceb0e2df"
+    }
+   ]
+  },
+  "amazon.com": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "RSA-2048*",
+      "ecdsa": null,
+      "rsa": "RSA-2048*",
+      "rsaKex": true,
+      "status": "rsa2048"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 2048,
+     "chain": [
+      "*.peg.a2z.com [RSA-2048, sha256WithRSAEncryption]",
+      "GeoTrust TLS RSA CA G1 [RSA-2048, sha256WithRSAEncryption]",
+      "DigiCert Global Root G2 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "GeoTrust TLS RSA CA G1",
+     "key": "RSA",
+     "notBefore": "2026-09-20",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "c4a3031c85572ffeab6c607e578ee1bcd4183b814903de3c690f9be68269055e"
+    },
+    "ecdsa": null,
+    "rsa": {
+     "bits": 2048,
+     "chain": [
+      "*.peg.a2z.com [RSA-2048, sha256WithRSAEncryption]",
+      "GeoTrust TLS RSA CA G1 [RSA-2048, sha256WithRSAEncryption]",
+      "DigiCert Global Root G2 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "GeoTrust TLS RSA CA G1",
+     "key": "RSA",
+     "notBefore": "2026-09-20",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "c4a3031c85572ffeab6c607e578ee1bcd4183b814903de3c690f9be68269055e"
+    },
+    "rsakex": {
+     "bits": 2048,
+     "chain": [
+      "*.peg.a2z.com [RSA-2048, sha256WithRSAEncryption]",
+      "GeoTrust TLS RSA CA G1 [RSA-2048, sha256WithRSAEncryption]",
+      "DigiCert Global Root G2 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "AES128-GCM-SHA256",
+     "issuer": "GeoTrust TLS RSA CA G1",
+     "key": "RSA",
+     "notBefore": "2026-09-20",
+     "protocol": "TLSv1.2",
+     "rsaInChain": true,
+     "spki": "c4a3031c85572ffeab6c607e578ee1bcd4183b814903de3c690f9be68269055e"
+    },
+    "status": "rsa2048"
+   },
+   "rsaKeys": [
+    {
+     "bits": 2048,
+     "firstSeen": "2026-11-29T21:58Z",
+     "lastSeen": "2026-11-29T21:58Z",
+     "notBefore": "2026-09-20",
+     "spki": "c4a3031c85572ffeab6c607e578ee1bcd4183b814903de3c690f9be68269055e"
+    }
+   ]
+  },
+  "anthropic.com": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "EC-256*",
+      "ecdsa": "EC-256*",
+      "rsa": "RSA-2048*",
+      "rsaKex": false,
+      "status": "rsa2048"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 256,
+     "chain": [
+      "anthropic.com [EC-256, ecdsa-with-SHA384]",
+      "YE2 [EC-384, ecdsa-with-SHA384]",
+      "Root YE [EC-384, ecdsa-with-SHA384]",
+      "ISRG Root X2 [EC-384, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "YE2",
+     "key": "EC",
+     "notBefore": "2026-11-03",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "a8cd1d48d71c1c442f8eb30fca37bf248172109ecd4fe7542f194d3fccb203a4"
+    },
+    "ecdsa": {
+     "bits": 256,
+     "chain": [
+      "anthropic.com [EC-256, ecdsa-with-SHA384]",
+      "YE2 [EC-384, ecdsa-with-SHA384]",
+      "Root YE [EC-384, ecdsa-with-SHA384]",
+      "ISRG Root X2 [EC-384, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "YE2",
+     "key": "EC",
+     "notBefore": "2026-11-03",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "a8cd1d48d71c1c442f8eb30fca37bf248172109ecd4fe7542f194d3fccb203a4"
+    },
+    "rsa": {
+     "bits": 2048,
+     "chain": [
+      "anthropic.com [RSA-2048, sha256WithRSAEncryption]",
+      "YR1 [RSA-2048, sha256WithRSAEncryption]",
+      "Root YR [RSA-4096, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "YR1",
+     "key": "RSA",
+     "notBefore": "2026-11-03",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "2abdcd509504ee14f01b6a6685e4ca7ba1c814ff8a4f23152f5fca05ed91297e"
+    },
+    "rsakex": null,
+    "status": "rsa2048"
+   },
+   "rsaKeys": [
+    {
+     "bits": 2048,
+     "firstSeen": "2026-11-29T21:58Z",
+     "lastSeen": "2026-11-29T21:58Z",
+     "notBefore": "2026-11-03",
+     "spki": "2abdcd509504ee14f01b6a6685e4ca7ba1c814ff8a4f23152f5fca05ed91297e"
+    }
+   ]
+  },
+  "api.anthropic.com": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "EC-256*",
+      "ecdsa": "EC-256*",
+      "rsa": "RSA-2048*",
+      "rsaKex": false,
+      "status": "rsa2048"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 256,
+     "chain": [
+      "api.anthropic.com [EC-256, ecdsa-with-SHA256]",
+      "WE1 [EC-256, ecdsa-with-SHA384]",
+      "GTS Root R4 [EC-384, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WE1",
+     "key": "EC",
+     "notBefore": "2026-11-19",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "b97dd80d0460884637e49639b3d89965156823ce8f93c68774b58e5e1af8f7e2"
+    },
+    "ecdsa": {
+     "bits": 256,
+     "chain": [
+      "api.anthropic.com [EC-256, ecdsa-with-SHA256]",
+      "WE1 [EC-256, ecdsa-with-SHA384]",
+      "GTS Root R4 [EC-384, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WE1",
+     "key": "EC",
+     "notBefore": "2026-11-19",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "b97dd80d0460884637e49639b3d89965156823ce8f93c68774b58e5e1af8f7e2"
+    },
+    "rsa": {
+     "bits": 2048,
+     "chain": [
+      "api.anthropic.com [RSA-2048, sha256WithRSAEncryption]",
+      "WR1 [RSA-2048, sha256WithRSAEncryption]",
+      "GTS Root R1 [RSA-4096, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WR1",
+     "key": "RSA",
+     "notBefore": "2026-11-19",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "98045ab61d6ea28a50c417f0284350f0ebffad33ea54e8674cd87d932bd422f6"
+    },
+    "rsakex": null,
+    "status": "rsa2048"
+   },
+   "rsaKeys": [
+    {
+     "bits": 2048,
+     "firstSeen": "2026-11-29T21:58Z",
+     "lastSeen": "2026-11-29T21:58Z",
+     "notBefore": "2026-11-19",
+     "spki": "98045ab61d6ea28a50c417f0284350f0ebffad33ea54e8674cd87d932bd422f6"
+    }
+   ]
+  },
+  "apple.com": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "EC-256",
+      "ecdsa": "EC-256",
+      "rsa": "RSA-2048*",
+      "rsaKex": true,
+      "status": "rsa2048"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 256,
+     "chain": [
+      "apple.com [EC-256, ecdsa-with-SHA256]",
+      "Apple Public EV Server ECC CA 1 - G1 [EC-256, ecdsa-with-SHA384]",
+      "DigiCert Global Root G3 [EC-384, ecdsa-with-SHA384]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "Apple Public EV Server ECC CA 1 - G1",
+     "key": "EC",
+     "notBefore": "2026-11-16",
+     "protocol": "TLSv1.3",
+     "rsaInChain": false,
+     "spki": "2beac5ffbbd829fe6a2c609bd5f5a37e9822e16e2f06666635de0c205d25eeb7"
+    },
+    "ecdsa": {
+     "bits": 256,
+     "chain": [
+      "apple.com [EC-256, ecdsa-with-SHA256]",
+      "Apple Public EV Server ECC CA 1 - G1 [EC-256, ecdsa-with-SHA384]",
+      "DigiCert Global Root G3 [EC-384, ecdsa-with-SHA384]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "Apple Public EV Server ECC CA 1 - G1",
+     "key": "EC",
+     "notBefore": "2026-11-16",
+     "protocol": "TLSv1.3",
+     "rsaInChain": false,
+     "spki": "2beac5ffbbd829fe6a2c609bd5f5a37e9822e16e2f06666635de0c205d25eeb7"
+    },
+    "rsa": {
+     "bits": 2048,
+     "chain": [
+      "apple.com [RSA-2048, sha256WithRSAEncryption]",
+      "Apple Public EV Server RSA CA 1 - G1 [RSA-2048, sha256WithRSAEncryption]",
+      "DigiCert Global Root G2 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "Apple Public EV Server RSA CA 1 - G1",
+     "key": "RSA",
+     "notBefore": "2026-11-16",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "38685e9f79e87bd6f73aeee8c0b0784f4d9f3ebffad1cbf1ef37d06e26770224"
+    },
+    "rsakex": {
+     "bits": 2048,
+     "chain": [
+      "apple.com [RSA-2048, sha256WithRSAEncryption]",
+      "Apple Public EV Server RSA CA 1 - G1 [RSA-2048, sha256WithRSAEncryption]",
+      "DigiCert Global Root G2 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "AES128-GCM-SHA256",
+     "issuer": "Apple Public EV Server RSA CA 1 - G1",
+     "key": "RSA",
+     "notBefore": "2026-11-16",
+     "protocol": "TLSv1.2",
+     "rsaInChain": true,
+     "spki": "38685e9f79e87bd6f73aeee8c0b0784f4d9f3ebffad1cbf1ef37d06e26770224"
+    },
+    "status": "rsa2048"
+   },
+   "rsaKeys": [
+    {
+     "bits": 2048,
+     "firstSeen": "2026-11-29T21:58Z",
+     "lastSeen": "2026-11-29T21:58Z",
+     "notBefore": "2026-11-16",
+     "spki": "38685e9f79e87bd6f73aeee8c0b0784f4d9f3ebffad1cbf1ef37d06e26770224"
+    }
+   ]
+  },
+  "bbc.co.uk": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "RSA-2048*",
+      "ecdsa": null,
+      "rsa": "RSA-2048*",
+      "rsaKex": true,
+      "status": "rsa2048"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 2048,
+     "chain": [
+      "www.bbc.com [RSA-2048, sha256WithRSAEncryption]",
+      "GlobalSign GCC R46 OV TLS CA 2025 [RSA-2048, sha256WithRSAEncryption]",
+      "GlobalSign Root R46 [RSA-4096, sha384WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_128_GCM_SHA256",
+     "issuer": "GlobalSign GCC R46 OV TLS CA 2025",
+     "key": "RSA",
+     "notBefore": "2026-08-21",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "7f48066ac28dfcc475f942dd46d0cfad017fa5c60ae46bfdb654a483d3b31362"
+    },
+    "ecdsa": null,
+    "rsa": {
+     "bits": 2048,
+     "chain": [
+      "www.bbc.com [RSA-2048, sha256WithRSAEncryption]",
+      "GlobalSign GCC R46 OV TLS CA 2025 [RSA-2048, sha256WithRSAEncryption]",
+      "GlobalSign Root R46 [RSA-4096, sha384WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_128_GCM_SHA256",
+     "issuer": "GlobalSign GCC R46 OV TLS CA 2025",
+     "key": "RSA",
+     "notBefore": "2026-08-21",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "7f48066ac28dfcc475f942dd46d0cfad017fa5c60ae46bfdb654a483d3b31362"
+    },
+    "rsakex": {
+     "bits": 2048,
+     "chain": [
+      "www.bbc.com [RSA-2048, sha256WithRSAEncryption]",
+      "GlobalSign GCC R46 OV TLS CA 2025 [RSA-2048, sha256WithRSAEncryption]",
+      "GlobalSign Root R46 [RSA-4096, sha384WithRSAEncryption]"
+     ],
+     "cipher": "AES128-GCM-SHA256",
+     "issuer": "GlobalSign GCC R46 OV TLS CA 2025",
+     "key": "RSA",
+     "notBefore": "2026-08-21",
+     "protocol": "TLSv1.2",
+     "rsaInChain": true,
+     "spki": "7f48066ac28dfcc475f942dd46d0cfad017fa5c60ae46bfdb654a483d3b31362"
+    },
+    "status": "rsa2048"
+   },
+   "rsaKeys": [
+    {
+     "bits": 2048,
+     "firstSeen": "2026-11-29T21:58Z",
+     "lastSeen": "2026-11-29T21:58Z",
+     "notBefore": "2026-08-21",
+     "spki": "7f48066ac28dfcc475f942dd46d0cfad017fa5c60ae46bfdb654a483d3b31362"
+    }
+   ]
+  },
+  "chatgpt.com": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "EC-256*",
+      "ecdsa": "EC-256*",
+      "rsa": "RSA-2048*",
+      "rsaKex": false,
+      "status": "rsa2048"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 256,
+     "chain": [
+      "chatgpt.com [EC-256, ecdsa-with-SHA256]",
+      "WE1 [EC-256, ecdsa-with-SHA384]",
+      "GTS Root R4 [EC-384, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WE1",
+     "key": "EC",
+     "notBefore": "2026-11-18",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "0f56d8f6d91052e01c993c57076d021209b96e7d909b6a2017087f6e7be161f8"
+    },
+    "ecdsa": {
+     "bits": 256,
+     "chain": [
+      "chatgpt.com [EC-256, ecdsa-with-SHA256]",
+      "WE1 [EC-256, ecdsa-with-SHA384]",
+      "GTS Root R4 [EC-384, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WE1",
+     "key": "EC",
+     "notBefore": "2026-11-18",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "0f56d8f6d91052e01c993c57076d021209b96e7d909b6a2017087f6e7be161f8"
+    },
+    "rsa": {
+     "bits": 2048,
+     "chain": [
+      "chatgpt.com [RSA-2048, sha256WithRSAEncryption]",
+      "WR1 [RSA-2048, sha256WithRSAEncryption]",
+      "GTS Root R1 [RSA-4096, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WR1",
+     "key": "RSA",
+     "notBefore": "2026-11-18",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "e47d3cbd6058425feae882d12de47b57621be76dacb52508363ea20e6a9e636f"
+    },
+    "rsakex": null,
+    "status": "rsa2048"
+   },
+   "rsaKeys": [
+    {
+     "bits": 2048,
+     "firstSeen": "2026-11-29T21:58Z",
+     "lastSeen": "2026-11-29T21:58Z",
+     "notBefore": "2026-11-18",
+     "spki": "e47d3cbd6058425feae882d12de47b57621be76dacb52508363ea20e6a9e636f"
+    }
+   ]
+  },
+  "claude.ai": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "EC-256*",
+      "ecdsa": "EC-256*",
+      "rsa": "RSA-2048*",
+      "rsaKex": false,
+      "status": "rsa2048"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 256,
+     "chain": [
+      "claude.ai [EC-256, ecdsa-with-SHA384]",
+      "YE2 [EC-384, ecdsa-with-SHA384]",
+      "Root YE [EC-384, ecdsa-with-SHA384]",
+      "ISRG Root X2 [EC-384, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "YE2",
+     "key": "EC",
+     "notBefore": "2026-11-08",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "4a0e9c5d73f7ba9d6d94b877f801e527ed925fa061b3825e48c9e05d35219c09"
+    },
+    "ecdsa": {
+     "bits": 256,
+     "chain": [
+      "claude.ai [EC-256, ecdsa-with-SHA384]",
+      "YE2 [EC-384, ecdsa-with-SHA384]",
+      "Root YE [EC-384, ecdsa-with-SHA384]",
+      "ISRG Root X2 [EC-384, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "YE2",
+     "key": "EC",
+     "notBefore": "2026-11-08",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "4a0e9c5d73f7ba9d6d94b877f801e527ed925fa061b3825e48c9e05d35219c09"
+    },
+    "rsa": {
+     "bits": 2048,
+     "chain": [
+      "claude.ai [RSA-2048, sha256WithRSAEncryption]",
+      "YR1 [RSA-2048, sha256WithRSAEncryption]",
+      "Root YR [RSA-4096, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "YR1",
+     "key": "RSA",
+     "notBefore": "2026-11-08",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "39c0ecbecc2599da4904a6811e10f46198cd08c4f44b07a1b6b0842e1028c398"
+    },
+    "rsakex": null,
+    "status": "rsa2048"
+   },
+   "rsaKeys": [
+    {
+     "bits": 2048,
+     "firstSeen": "2026-11-29T21:58Z",
+     "lastSeen": "2026-11-29T21:58Z",
+     "notBefore": "2026-11-08",
+     "spki": "39c0ecbecc2599da4904a6811e10f46198cd08c4f44b07a1b6b0842e1028c398"
+    }
+   ]
+  },
+  "cloudflare.com": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "EC-256*",
+      "ecdsa": "EC-256*",
+      "rsa": "RSA-2048*",
+      "rsaKex": true,
+      "status": "rsa2048"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 256,
+     "chain": [
+      "cloudflare.com [EC-256, ecdsa-with-SHA256]",
+      "WE1 [EC-256, ecdsa-with-SHA384]",
+      "GTS Root R4 [EC-384, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WE1",
+     "key": "EC",
+     "notBefore": "2026-11-03",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "b9b3666dc28a03f73b2b669cf4cbab85ff5ca0235316da248ea838f5f5b1f926"
+    },
+    "ecdsa": {
+     "bits": 256,
+     "chain": [
+      "cloudflare.com [EC-256, ecdsa-with-SHA256]",
+      "WE1 [EC-256, ecdsa-with-SHA384]",
+      "GTS Root R4 [EC-384, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WE1",
+     "key": "EC",
+     "notBefore": "2026-11-03",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "b9b3666dc28a03f73b2b669cf4cbab85ff5ca0235316da248ea838f5f5b1f926"
+    },
+    "rsa": {
+     "bits": 2048,
+     "chain": [
+      "cloudflare.com [RSA-2048, sha256WithRSAEncryption]",
+      "WR1 [RSA-2048, sha256WithRSAEncryption]",
+      "GTS Root R1 [RSA-4096, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WR1",
+     "key": "RSA",
+     "notBefore": "2026-11-03",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "a76bf805e8d47ae2f75aaea9d2ddc7d009d5d6986536c342b98c324d14291391"
+    },
+    "rsakex": {
+     "bits": 2048,
+     "chain": [
+      "cloudflare.com [RSA-2048, sha256WithRSAEncryption]",
+      "WR1 [RSA-2048, sha256WithRSAEncryption]",
+      "GTS Root R1 [RSA-4096, sha256WithRSAEncryption]"
+     ],
+     "cipher": "AES128-GCM-SHA256",
+     "issuer": "WR1",
+     "key": "RSA",
+     "notBefore": "2026-11-03",
+     "protocol": "TLSv1.2",
+     "rsaInChain": true,
+     "spki": "a76bf805e8d47ae2f75aaea9d2ddc7d009d5d6986536c342b98c324d14291391"
+    },
+    "status": "rsa2048"
+   },
+   "rsaKeys": [
+    {
+     "bits": 2048,
+     "firstSeen": "2026-11-29T21:58Z",
+     "lastSeen": "2026-11-29T21:58Z",
+     "notBefore": "2026-11-03",
+     "spki": "a76bf805e8d47ae2f75aaea9d2ddc7d009d5d6986536c342b98c324d14291391"
+    }
+   ]
+  },
+  "facebook.com": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "EC-256*",
+      "ecdsa": "EC-256*",
+      "rsa": "RSA-2048*",
+      "rsaKex": true,
+      "status": "rsa2048"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 256,
+     "chain": [
+      "*.facebook.com [EC-256, sha256WithRSAEncryption]",
+      "DigiCert Global G2 TLS RSA SHA256 2020 CA1 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_CHACHA20_POLY1305_SHA256",
+     "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+     "key": "EC",
+     "notBefore": "2026-09-08",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "2382c6e518a74c343e48430ecce036f11dde36b91833f39b24d0fed0495c2f3b"
+    },
+    "ecdsa": {
+     "bits": 256,
+     "chain": [
+      "*.facebook.com [EC-256, sha256WithRSAEncryption]",
+      "DigiCert Global G2 TLS RSA SHA256 2020 CA1 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_CHACHA20_POLY1305_SHA256",
+     "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+     "key": "EC",
+     "notBefore": "2026-09-08",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "2382c6e518a74c343e48430ecce036f11dde36b91833f39b24d0fed0495c2f3b"
+    },
+    "rsa": {
+     "bits": 2048,
+     "chain": [
+      "*.facebook.com [RSA-2048, sha256WithRSAEncryption]",
+      "DigiCert Global G2 TLS RSA SHA256 2020 CA1 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_CHACHA20_POLY1305_SHA256",
+     "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+     "key": "RSA",
+     "notBefore": "2026-09-08",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "0c54bbccaeaf7d6f0aeb12dd61931f2867974c6291db4263daa4fcaeaf12df21"
+    },
+    "rsakex": {
+     "bits": 2048,
+     "chain": [
+      "*.facebook.com [RSA-2048, sha256WithRSAEncryption]",
+      "DigiCert Global G2 TLS RSA SHA256 2020 CA1 [RSA-2048, sha256WithRSAEncryption]",
+      "DigiCert Global Root G2 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "AES128-GCM-SHA256",
+     "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+     "key": "RSA",
+     "notBefore": "2026-09-08",
+     "protocol": "TLSv1.2",
+     "rsaInChain": true,
+     "spki": "0c54bbccaeaf7d6f0aeb12dd61931f2867974c6291db4263daa4fcaeaf12df21"
+    },
+    "status": "rsa2048"
+   },
+   "rsaKeys": [
+    {
+     "bits": 2048,
+     "firstSeen": "2026-11-29T21:58Z",
+     "lastSeen": "2026-11-29T21:58Z",
+     "notBefore": "2026-09-08",
+     "spki": "0c54bbccaeaf7d6f0aeb12dd61931f2867974c6291db4263daa4fcaeaf12df21"
+    }
+   ]
+  },
+  "gemini.google.com": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "EC-256*",
+      "ecdsa": "EC-256*",
+      "rsa": "RSA-2048*",
+      "rsaKex": true,
+      "status": "rsa2048"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 256,
+     "chain": [
+      "*.google.com [EC-256, ecdsa-with-SHA256]",
+      "WE2 [EC-256, ecdsa-with-SHA384]",
+      "GTS Root R4 [EC-384, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WE2",
+     "key": "EC",
+     "notBefore": "2026-11-03",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "9757a339075f3299e0bb4083a9a0f39bfbeaba31f4b4418031423367d9f2e0b3"
+    },
+    "ecdsa": {
+     "bits": 256,
+     "chain": [
+      "*.google.com [EC-256, ecdsa-with-SHA256]",
+      "WE2 [EC-256, ecdsa-with-SHA384]",
+      "GTS Root R4 [EC-384, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WE2",
+     "key": "EC",
+     "notBefore": "2026-11-03",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "9757a339075f3299e0bb4083a9a0f39bfbeaba31f4b4418031423367d9f2e0b3"
+    },
+    "rsa": {
+     "bits": 2048,
+     "chain": [
+      "*.google.com [RSA-2048, sha256WithRSAEncryption]",
+      "WR2 [RSA-2048, sha256WithRSAEncryption]",
+      "GTS Root R1 [RSA-4096, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WR2",
+     "key": "RSA",
+     "notBefore": "2026-11-03",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "d8f88b07cc0ad0b233fde0d3b085de0651cb9fb8106dc3242435debb146048cb"
+    },
+    "rsakex": {
+     "bits": 2048,
+     "chain": [
+      "*.google.com [RSA-2048, sha256WithRSAEncryption]",
+      "WR2 [RSA-2048, sha256WithRSAEncryption]",
+      "GTS Root R1 [RSA-4096, sha256WithRSAEncryption]"
+     ],
+     "cipher": "AES128-GCM-SHA256",
+     "issuer": "WR2",
+     "key": "RSA",
+     "notBefore": "2026-11-03",
+     "protocol": "TLSv1.2",
+     "rsaInChain": true,
+     "spki": "d8f88b07cc0ad0b233fde0d3b085de0651cb9fb8106dc3242435debb146048cb"
+    },
+    "status": "rsa2048"
+   },
+   "rsaKeys": [
+    {
+     "bits": 2048,
+     "firstSeen": "2026-11-29T21:58Z",
+     "lastSeen": "2026-11-29T21:58Z",
+     "notBefore": "2026-11-03",
+     "spki": "d8f88b07cc0ad0b233fde0d3b085de0651cb9fb8106dc3242435debb146048cb"
+    }
+   ]
+  },
+  "github.com": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "EC-256",
+      "ecdsa": "EC-256",
+      "rsa": "RSA-4096*",
+      "rsaKex": true,
+      "status": "rsa-large"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 256,
+     "chain": [
+      "github.com [EC-256, ecdsa-with-SHA256]",
+      "Sectigo Public Server Authentication CA DV E36 [EC-256, ecdsa-with-SHA384]",
+      "Sectigo Public Server Authentication Root E46 [EC-384, ecdsa-with-SHA384]"
+     ],
+     "cipher": "TLS_AES_128_GCM_SHA256",
+     "issuer": "Sectigo Public Server Authentication CA DV E36",
+     "key": "EC",
+     "notBefore": "2026-10-30",
+     "protocol": "TLSv1.3",
+     "rsaInChain": false,
+     "spki": "f205969166bc01f033d2486d45846876cb3b89e40fa6ef1277b0e9a4af78795a"
+    },
+    "ecdsa": {
+     "bits": 256,
+     "chain": [
+      "github.com [EC-256, ecdsa-with-SHA256]",
+      "Sectigo Public Server Authentication CA DV E36 [EC-256, ecdsa-with-SHA384]",
+      "Sectigo Public Server Authentication Root E46 [EC-384, ecdsa-with-SHA384]"
+     ],
+     "cipher": "TLS_AES_128_GCM_SHA256",
+     "issuer": "Sectigo Public Server Authentication CA DV E36",
+     "key": "EC",
+     "notBefore": "2026-10-30",
+     "protocol": "TLSv1.3",
+     "rsaInChain": false,
+     "spki": "f205969166bc01f033d2486d45846876cb3b89e40fa6ef1277b0e9a4af78795a"
+    },
+    "rsa": {
+     "bits": 4096,
+     "chain": [
+      "github.com [RSA-4096, sha256WithRSAEncryption]",
+      "Sectigo Public Server Authentication CA DV R36 [RSA-3072, sha384WithRSAEncryption]",
+      "Sectigo Public Server Authentication Root R46 [RSA-4096, sha384WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_128_GCM_SHA256",
+     "issuer": "Sectigo Public Server Authentication CA DV R36",
+     "key": "RSA",
+     "notBefore": "2026-10-02",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "a5f14e015ec0f5a186d493e86a3ee88cbe4fc5e063cc54327aa5e8ff2cd88159"
+    },
+    "rsakex": {
+     "bits": 4096,
+     "chain": [
+      "github.com [RSA-4096, sha256WithRSAEncryption]",
+      "Sectigo Public Server Authentication CA DV R36 [RSA-3072, sha384WithRSAEncryption]",
+      "Sectigo Public Server Authentication Root R46 [RSA-4096, sha384WithRSAEncryption]"
+     ],
+     "cipher": "AES128-GCM-SHA256",
+     "issuer": "Sectigo Public Server Authentication CA DV R36",
+     "key": "RSA",
+     "notBefore": "2026-10-02",
+     "protocol": "TLSv1.2",
+     "rsaInChain": true,
+     "spki": "a5f14e015ec0f5a186d493e86a3ee88cbe4fc5e063cc54327aa5e8ff2cd88159"
+    },
+    "status": "rsa-large"
+   },
+   "rsaKeys": [
+    {
+     "bits": 4096,
+     "firstSeen": "2026-11-29T21:58Z",
+     "lastSeen": "2026-11-29T21:58Z",
+     "notBefore": "2026-10-02",
+     "spki": "a5f14e015ec0f5a186d493e86a3ee88cbe4fc5e063cc54327aa5e8ff2cd88159"
+    }
+   ]
+  },
+  "google.com": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "EC-256*",
+      "ecdsa": "EC-256*",
+      "rsa": "RSA-2048*",
+      "rsaKex": true,
+      "status": "rsa2048"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 256,
+     "chain": [
+      "*.google.com [EC-256, ecdsa-with-SHA256]",
+      "WE2 [EC-256, ecdsa-with-SHA384]",
+      "GTS Root R4 [EC-384, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WE2",
+     "key": "EC",
+     "notBefore": "2026-11-03",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "9757a339075f3299e0bb4083a9a0f39bfbeaba31f4b4418031423367d9f2e0b3"
+    },
+    "ecdsa": {
+     "bits": 256,
+     "chain": [
+      "*.google.com [EC-256, ecdsa-with-SHA256]",
+      "WE2 [EC-256, ecdsa-with-SHA384]",
+      "GTS Root R4 [EC-384, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WE2",
+     "key": "EC",
+     "notBefore": "2026-11-03",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "9757a339075f3299e0bb4083a9a0f39bfbeaba31f4b4418031423367d9f2e0b3"
+    },
+    "rsa": {
+     "bits": 2048,
+     "chain": [
+      "*.google.com [RSA-2048, sha256WithRSAEncryption]",
+      "WR2 [RSA-2048, sha256WithRSAEncryption]",
+      "GTS Root R1 [RSA-4096, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WR2",
+     "key": "RSA",
+     "notBefore": "2026-11-03",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "d8f88b07cc0ad0b233fde0d3b085de0651cb9fb8106dc3242435debb146048cb"
+    },
+    "rsakex": {
+     "bits": 2048,
+     "chain": [
+      "*.google.com [RSA-2048, sha256WithRSAEncryption]",
+      "WR2 [RSA-2048, sha256WithRSAEncryption]",
+      "GTS Root R1 [RSA-4096, sha256WithRSAEncryption]"
+     ],
+     "cipher": "AES128-GCM-SHA256",
+     "issuer": "WR2",
+     "key": "RSA",
+     "notBefore": "2026-11-03",
+     "protocol": "TLSv1.2",
+     "rsaInChain": true,
+     "spki": "d8f88b07cc0ad0b233fde0d3b085de0651cb9fb8106dc3242435debb146048cb"
+    },
+    "status": "rsa2048"
+   },
+   "rsaKeys": [
+    {
+     "bits": 2048,
+     "firstSeen": "2026-11-29T21:58Z",
+     "lastSeen": "2026-11-29T21:58Z",
+     "notBefore": "2026-11-03",
+     "spki": "d8f88b07cc0ad0b233fde0d3b085de0651cb9fb8106dc3242435debb146048cb"
+    }
+   ]
+  },
+  "gov.uk": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "RSA-2048*",
+      "ecdsa": null,
+      "rsa": "RSA-2048*",
+      "rsaKex": true,
+      "status": "rsa2048"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 2048,
+     "chain": [
+      "www.gov.uk [RSA-2048, sha256WithRSAEncryption]",
+      "GlobalSign RSA OV SSL CA 2018 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_128_GCM_SHA256",
+     "issuer": "GlobalSign RSA OV SSL CA 2018",
+     "key": "RSA",
+     "notBefore": "2025-11-26",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "e48a820556ff683b771b6a75d2fb34f5f197cd9b872a594ad1b1c97ddb73ac5d"
+    },
+    "ecdsa": null,
+    "rsa": {
+     "bits": 2048,
+     "chain": [
+      "www.gov.uk [RSA-2048, sha256WithRSAEncryption]",
+      "GlobalSign RSA OV SSL CA 2018 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_128_GCM_SHA256",
+     "issuer": "GlobalSign RSA OV SSL CA 2018",
+     "key": "RSA",
+     "notBefore": "2025-11-26",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "e48a820556ff683b771b6a75d2fb34f5f197cd9b872a594ad1b1c97ddb73ac5d"
+    },
+    "rsakex": {
+     "bits": 2048,
+     "chain": [
+      "www.gov.uk [RSA-2048, sha256WithRSAEncryption]",
+      "GlobalSign RSA OV SSL CA 2018 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "AES128-GCM-SHA256",
+     "issuer": "GlobalSign RSA OV SSL CA 2018",
+     "key": "RSA",
+     "notBefore": "2025-11-26",
+     "protocol": "TLSv1.2",
+     "rsaInChain": true,
+     "spki": "e48a820556ff683b771b6a75d2fb34f5f197cd9b872a594ad1b1c97ddb73ac5d"
+    },
+    "status": "rsa2048"
+   },
+   "rsaKeys": [
+    {
+     "bits": 2048,
+     "firstSeen": "2026-11-29T21:58Z",
+     "lastSeen": "2026-11-29T21:58Z",
+     "notBefore": "2025-11-26",
+     "spki": "e48a820556ff683b771b6a75d2fb34f5f197cd9b872a594ad1b1c97ddb73ac5d"
+    }
+   ]
+  },
+  "linkedin.com": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "RSA-2048*",
+      "ecdsa": null,
+      "rsa": "RSA-2048*",
+      "rsaKex": false,
+      "status": "rsa2048"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 2048,
+     "chain": [
+      "linkedin.com [RSA-2048, sha256WithRSAEncryption]",
+      "DigiCert Global G2 TLS RSA SHA256 2020 CA1 [RSA-2048, sha256WithRSAEncryption]",
+      "DigiCert Global Root G2 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+     "key": "RSA",
+     "notBefore": "2026-10-22",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "efa4d33538edd13a1367cbca026026418d54f8ff97f4fdceaa025c31bd53a02b"
+    },
+    "ecdsa": null,
+    "rsa": {
+     "bits": 2048,
+     "chain": [
+      "linkedin.com [RSA-2048, sha256WithRSAEncryption]",
+      "DigiCert Global G2 TLS RSA SHA256 2020 CA1 [RSA-2048, sha256WithRSAEncryption]",
+      "DigiCert Global Root G2 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+     "key": "RSA",
+     "notBefore": "2026-10-22",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "efa4d33538edd13a1367cbca026026418d54f8ff97f4fdceaa025c31bd53a02b"
+    },
+    "rsakex": null,
+    "status": "rsa2048"
+   },
+   "rsaKeys": [
+    {
+     "bits": 2048,
+     "firstSeen": "2026-11-29T21:58Z",
+     "lastSeen": "2026-11-29T21:58Z",
+     "notBefore": "2026-10-22",
+     "spki": "efa4d33538edd13a1367cbca026026418d54f8ff97f4fdceaa025c31bd53a02b"
+    }
+   ]
+  },
+  "login.microsoftonline.com": {
+   "history": [],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 2048,
+     "chain": [
+      "stamp2.login.microsoftonline.com [RSA-2048, sha256WithRSAEncryption]",
+      "DigiCert Global G2 TLS RSA SHA256 2020 CA1 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+     "key": "RSA",
+     "notBefore": "2026-10-16",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "cfdc520e6fdc8f7c284673eca7f5d6121ac66ed7b2353f9c47cf0f61e8482a6c"
+    },
+    "ecdsa": {
+     "error": "network"
+    },
+    "rsa": {
+     "bits": 2048,
+     "chain": [
+      "stamp2.login.microsoftonline.com [RSA-2048, sha384WithRSAEncryption]",
+      "Microsoft TLS G2 RSA CA OCSP 02 [RSA-4096, sha384WithRSAEncryption]",
+      "Microsoft TLS RSA Root G2 [RSA-4096, sha384WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "Microsoft TLS G2 RSA CA OCSP 02",
+     "key": "RSA",
+     "notBefore": "2026-10-15",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "646ef2be8c675bafe4d7c726bc63c5df9fbe93e0123e10f9b6530d1a47529f83"
+    },
+    "rsakex": {
+     "bits": 2048,
+     "chain": [
+      "stamp2.login.microsoftonline.com [RSA-2048, sha384WithRSAEncryption]",
+      "Microsoft TLS G2 RSA CA OCSP 02 [RSA-4096, sha384WithRSAEncryption]",
+      "Microsoft TLS RSA Root G2 [RSA-4096, sha384WithRSAEncryption]"
+     ],
+     "cipher": "AES256-GCM-SHA384",
+     "issuer": "Microsoft TLS G2 RSA CA OCSP 02",
+     "key": "RSA",
+     "notBefore": "2026-10-15",
+     "protocol": "TLSv1.2",
+     "rsaInChain": true,
+     "spki": "646ef2be8c675bafe4d7c726bc63c5df9fbe93e0123e10f9b6530d1a47529f83"
+    },
+    "status": "unreachable"
+   }
+  },
+  "microsoft.com": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "RSA-2048*",
+      "ecdsa": null,
+      "rsa": "RSA-2048*",
+      "rsaKex": false,
+      "status": "rsa2048"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 2048,
+     "chain": [
+      "microsoft.com [RSA-2048, sha384WithRSAEncryption]",
+      "Microsoft TLS G2 RSA CA OCSP 04 [RSA-4096, sha384WithRSAEncryption]",
+      "Microsoft TLS RSA Root G2 [RSA-4096, sha384WithRSAEncryption]",
+      "DigiCert Global Root G2 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "Microsoft TLS G2 RSA CA OCSP 04",
+     "key": "RSA",
+     "notBefore": "2026-10-22",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "0b2c386e0c2b4d30d6a30354a3fcaf008d689b0aa7eb7a4bed3345e7a9a4f42e"
+    },
+    "ecdsa": null,
+    "rsa": {
+     "bits": 2048,
+     "chain": [
+      "microsoft.com [RSA-2048, sha384WithRSAEncryption]",
+      "Microsoft TLS G2 RSA CA OCSP 04 [RSA-4096, sha384WithRSAEncryption]",
+      "Microsoft TLS RSA Root G2 [RSA-4096, sha384WithRSAEncryption]",
+      "DigiCert Global Root G2 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "Microsoft TLS G2 RSA CA OCSP 04",
+     "key": "RSA",
+     "notBefore": "2026-10-22",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "0b2c386e0c2b4d30d6a30354a3fcaf008d689b0aa7eb7a4bed3345e7a9a4f42e"
+    },
+    "rsakex": null,
+    "status": "rsa2048"
+   },
+   "rsaKeys": [
+    {
+     "bits": 2048,
+     "firstSeen": "2026-11-29T21:58Z",
+     "lastSeen": "2026-11-29T21:58Z",
+     "notBefore": "2026-10-22",
+     "spki": "0b2c386e0c2b4d30d6a30354a3fcaf008d689b0aa7eb7a4bed3345e7a9a4f42e"
+    }
+   ]
+  },
+  "netflix.com": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "EC-256",
+      "ecdsa": "EC-256",
+      "rsa": null,
+      "rsaKex": true,
+      "status": "clean"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 256,
+     "chain": [
+      "www.netflix.com [EC-256, ecdsa-with-SHA384]",
+      "DigiCert Global G3 TLS ECC SHA384 2020 CA1 [EC-384, ecdsa-with-SHA384]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+     "key": "EC",
+     "notBefore": "2026-02-18",
+     "protocol": "TLSv1.3",
+     "rsaInChain": false,
+     "spki": "470d5506d84fb12b3bc837309f2b5e67d50c39bb7f9161370d5685573cd150e4"
+    },
+    "ecdsa": {
+     "bits": 256,
+     "chain": [
+      "www.netflix.com [EC-256, ecdsa-with-SHA384]",
+      "DigiCert Global G3 TLS ECC SHA384 2020 CA1 [EC-384, ecdsa-with-SHA384]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+     "key": "EC",
+     "notBefore": "2026-02-18",
+     "protocol": "TLSv1.3",
+     "rsaInChain": false,
+     "spki": "470d5506d84fb12b3bc837309f2b5e67d50c39bb7f9161370d5685573cd150e4"
+    },
+    "rsa": null,
+    "rsakex": {
+     "bits": 2048,
+     "chain": [
+      "www.netflix.com [RSA-2048, sha256WithRSAEncryption]",
+      "DigiCert Global G2 TLS RSA SHA256 2020 CA1 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "AES128-GCM-SHA256",
+     "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+     "key": "RSA",
+     "notBefore": "2026-10-08",
+     "protocol": "TLSv1.2",
+     "rsaInChain": true,
+     "spki": "d013832b7b3b0550866642ab0e1d9b1d24b0a9dc1f501a07382ae2d50eeacfb0"
+    },
+    "status": "clean"
+   }
+  },
+  "okta.com": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "RSA-2048*",
+      "ecdsa": "RSA-2048*",
+      "rsa": "RSA-2048*",
+      "rsaKex": true,
+      "status": "rsa2048"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 2048,
+     "chain": [
+      "okta.com [RSA-2048, sha256WithRSAEncryption]",
+      "Amazon RSA 2048 M04 [RSA-2048, sha256WithRSAEncryption]",
+      "Amazon Root CA 1 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_128_GCM_SHA256",
+     "issuer": "Amazon RSA 2048 M04",
+     "key": "RSA",
+     "notBefore": "2026-10-04",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "6fee17028496f4805169e33bbd363455fd6f782720e6957c87282b3f3e243eeb"
+    },
+    "ecdsa": {
+     "bits": 2048,
+     "chain": [
+      "okta.com [RSA-2048, sha256WithRSAEncryption]",
+      "Amazon RSA 2048 M04 [RSA-2048, sha256WithRSAEncryption]",
+      "Amazon Root CA 1 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_128_GCM_SHA256",
+     "issuer": "Amazon RSA 2048 M04",
+     "key": "RSA",
+     "notBefore": "2026-10-04",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "6fee17028496f4805169e33bbd363455fd6f782720e6957c87282b3f3e243eeb"
+    },
+    "rsa": {
+     "bits": 2048,
+     "chain": [
+      "okta.com [RSA-2048, sha256WithRSAEncryption]",
+      "Amazon RSA 2048 M04 [RSA-2048, sha256WithRSAEncryption]",
+      "Amazon Root CA 1 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_128_GCM_SHA256",
+     "issuer": "Amazon RSA 2048 M04",
+     "key": "RSA",
+     "notBefore": "2026-10-04",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "6fee17028496f4805169e33bbd363455fd6f782720e6957c87282b3f3e243eeb"
+    },
+    "rsakex": {
+     "bits": 2048,
+     "chain": [
+      "okta.com [RSA-2048, sha256WithRSAEncryption]",
+      "Amazon RSA 2048 M04 [RSA-2048, sha256WithRSAEncryption]",
+      "Amazon Root CA 1 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "AES128-GCM-SHA256",
+     "issuer": "Amazon RSA 2048 M04",
+     "key": "RSA",
+     "notBefore": "2026-10-04",
+     "protocol": "TLSv1.2",
+     "rsaInChain": true,
+     "spki": "6fee17028496f4805169e33bbd363455fd6f782720e6957c87282b3f3e243eeb"
+    },
+    "status": "rsa2048"
+   },
+   "rsaKeys": [
+    {
+     "bits": 2048,
+     "firstSeen": "2026-11-29T21:58Z",
+     "lastSeen": "2026-11-29T21:58Z",
+     "notBefore": "2026-10-04",
+     "spki": "6fee17028496f4805169e33bbd363455fd6f782720e6957c87282b3f3e243eeb"
+    }
+   ]
+  },
+  "openai.com": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "EC-256*",
+      "ecdsa": "EC-256*",
+      "rsa": "RSA-2048*",
+      "rsaKex": false,
+      "status": "rsa2048"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 256,
+     "chain": [
+      "openai.com [EC-256, ecdsa-with-SHA256]",
+      "WE1 [EC-256, ecdsa-with-SHA384]",
+      "GTS Root R4 [EC-384, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WE1",
+     "key": "EC",
+     "notBefore": "2026-11-14",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "c87a1d770a10ef472354cdfed12ead699235b7d688d904dfda5a62f7dc9e680a"
+    },
+    "ecdsa": {
+     "bits": 256,
+     "chain": [
+      "openai.com [EC-256, ecdsa-with-SHA256]",
+      "WE1 [EC-256, ecdsa-with-SHA384]",
+      "GTS Root R4 [EC-384, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WE1",
+     "key": "EC",
+     "notBefore": "2026-11-14",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "c87a1d770a10ef472354cdfed12ead699235b7d688d904dfda5a62f7dc9e680a"
+    },
+    "rsa": {
+     "bits": 2048,
+     "chain": [
+      "openai.com [RSA-2048, sha256WithRSAEncryption]",
+      "WR1 [RSA-2048, sha256WithRSAEncryption]",
+      "GTS Root R1 [RSA-4096, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WR1",
+     "key": "RSA",
+     "notBefore": "2026-11-14",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "28ddd341826ae91e4602c8fc7be6bb4e0afe58b37b333138ee285264f3bce364"
+    },
+    "rsakex": null,
+    "status": "rsa2048"
+   },
+   "rsaKeys": [
+    {
+     "bits": 2048,
+     "firstSeen": "2026-11-29T21:58Z",
+     "lastSeen": "2026-11-29T21:58Z",
+     "notBefore": "2026-11-14",
+     "spki": "28ddd341826ae91e4602c8fc7be6bb4e0afe58b37b333138ee285264f3bce364"
+    }
+   ]
+  },
+  "paypal.com": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "RSA-2048*",
+      "ecdsa": null,
+      "rsa": "RSA-2048*",
+      "rsaKex": true,
+      "status": "rsa2048"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 2048,
+     "chain": [
+      "paypal.com [RSA-2048, sha256WithRSAEncryption]",
+      "DigiCert Global G2 TLS RSA SHA256 2020 CA1 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_128_GCM_SHA256",
+     "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+     "key": "RSA",
+     "notBefore": "2026-09-24",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "9cce69132a986f120266c20c5787c21c42cdddf7b97a4165fedaed9790969186"
+    },
+    "ecdsa": null,
+    "rsa": {
+     "bits": 2048,
+     "chain": [
+      "paypal.com [RSA-2048, sha256WithRSAEncryption]",
+      "DigiCert Global G2 TLS RSA SHA256 2020 CA1 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_128_GCM_SHA256",
+     "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+     "key": "RSA",
+     "notBefore": "2026-09-24",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "9cce69132a986f120266c20c5787c21c42cdddf7b97a4165fedaed9790969186"
+    },
+    "rsakex": {
+     "bits": 2048,
+     "chain": [
+      "paypal.com [RSA-2048, sha256WithRSAEncryption]",
+      "DigiCert Global G2 TLS RSA SHA256 2020 CA1 [RSA-2048, sha256WithRSAEncryption]",
+      "DigiCert Global Root G2 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "AES128-GCM-SHA256",
+     "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+     "key": "RSA",
+     "notBefore": "2026-09-24",
+     "protocol": "TLSv1.2",
+     "rsaInChain": true,
+     "spki": "9cce69132a986f120266c20c5787c21c42cdddf7b97a4165fedaed9790969186"
+    },
+    "status": "rsa2048"
+   },
+   "rsaKeys": [
+    {
+     "bits": 2048,
+     "firstSeen": "2026-11-29T21:58Z",
+     "lastSeen": "2026-11-29T21:58Z",
+     "notBefore": "2026-09-24",
+     "spki": "9cce69132a986f120266c20c5787c21c42cdddf7b97a4165fedaed9790969186"
+    }
+   ]
+  },
+  "stripe.com": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "EC-256",
+      "ecdsa": "EC-256",
+      "rsa": "RSA-2048*",
+      "rsaKex": true,
+      "status": "rsa2048"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 256,
+     "chain": [
+      "stripe.com [EC-256, ecdsa-with-SHA384]",
+      "DigiCert G5 TLS ECC SHA384 2021 CA1 [EC-384, ecdsa-with-SHA384]",
+      "DigiCert TLS ECC P384 Root G5 [EC-384, ecdsa-with-SHA384]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "DigiCert G5 TLS ECC SHA384 2021 CA1",
+     "key": "EC",
+     "notBefore": "2026-10-23",
+     "protocol": "TLSv1.3",
+     "rsaInChain": false,
+     "spki": "6e4192074c59d117c4a431e2a131f77a3f59db783437c6340b276169403a4027"
+    },
+    "ecdsa": {
+     "bits": 256,
+     "chain": [
+      "stripe.com [EC-256, ecdsa-with-SHA384]",
+      "DigiCert G5 TLS ECC SHA384 2021 CA1 [EC-384, ecdsa-with-SHA384]",
+      "DigiCert TLS ECC P384 Root G5 [EC-384, ecdsa-with-SHA384]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "DigiCert G5 TLS ECC SHA384 2021 CA1",
+     "key": "EC",
+     "notBefore": "2026-10-23",
+     "protocol": "TLSv1.3",
+     "rsaInChain": false,
+     "spki": "6e4192074c59d117c4a431e2a131f77a3f59db783437c6340b276169403a4027"
+    },
+    "rsa": {
+     "bits": 2048,
+     "chain": [
+      "stripe.com [RSA-2048, sha256WithRSAEncryption]",
+      "DigiCert G5 TLS RSA4096 SHA384 2021 CA1 [RSA-4096, sha384WithRSAEncryption]",
+      "DigiCert TLS RSA4096 Root G5 [RSA-4096, sha384WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "DigiCert G5 TLS RSA4096 SHA384 2021 CA1",
+     "key": "RSA",
+     "notBefore": "2026-10-23",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "862534a412bc34b38538ab4b6025dde687603ee846bf6c4a0710b92d55c42d47"
+    },
+    "rsakex": {
+     "bits": 2048,
+     "chain": [
+      "stripe.com [RSA-2048, sha256WithRSAEncryption]",
+      "DigiCert G5 TLS RSA4096 SHA384 2021 CA1 [RSA-4096, sha384WithRSAEncryption]",
+      "DigiCert TLS RSA4096 Root G5 [RSA-4096, sha384WithRSAEncryption]"
+     ],
+     "cipher": "AES128-GCM-SHA256",
+     "issuer": "DigiCert G5 TLS RSA4096 SHA384 2021 CA1",
+     "key": "RSA",
+     "notBefore": "2026-10-23",
+     "protocol": "TLSv1.2",
+     "rsaInChain": true,
+     "spki": "862534a412bc34b38538ab4b6025dde687603ee846bf6c4a0710b92d55c42d47"
+    },
+    "status": "rsa2048"
+   },
+   "rsaKeys": [
+    {
+     "bits": 2048,
+     "firstSeen": "2026-11-29T21:58Z",
+     "lastSeen": "2026-11-29T21:58Z",
+     "notBefore": "2026-10-23",
+     "spki": "862534a412bc34b38538ab4b6025dde687603ee846bf6c4a0710b92d55c42d47"
+    }
+   ]
+  },
+  "wikipedia.org": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "EC-256*",
+      "ecdsa": "EC-256*",
+      "rsa": null,
+      "rsaKex": false,
+      "status": "no-rsa-leaf"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 256,
+     "chain": [
+      "*.wikipedia.org [EC-256, ecdsa-with-SHA384]",
+      "YE2 [EC-384, ecdsa-with-SHA384]",
+      "Root YE [EC-384, ecdsa-with-SHA384]",
+      "ISRG Root X2 [EC-384, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_128_GCM_SHA256",
+     "issuer": "YE2",
+     "key": "EC",
+     "notBefore": "2026-10-04",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "ce88c808e9145dcbcece013c6bf420bed02e7bd0a1ecd6704bd07eea62bcbb24"
+    },
+    "ecdsa": {
+     "bits": 256,
+     "chain": [
+      "*.wikipedia.org [EC-256, ecdsa-with-SHA384]",
+      "YE2 [EC-384, ecdsa-with-SHA384]",
+      "Root YE [EC-384, ecdsa-with-SHA384]",
+      "ISRG Root X2 [EC-384, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_128_GCM_SHA256",
+     "issuer": "YE2",
+     "key": "EC",
+     "notBefore": "2026-10-04",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "ce88c808e9145dcbcece013c6bf420bed02e7bd0a1ecd6704bd07eea62bcbb24"
+    },
+    "rsa": null,
+    "rsakex": null,
+    "status": "no-rsa-leaf"
+   }
+  },
+  "www.amazon.com": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "RSA-2048*",
+      "ecdsa": "RSA-2048*",
+      "rsa": "RSA-2048*",
+      "rsaKex": true,
+      "status": "rsa2048"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 2048,
+     "chain": [
+      "www.amazon.com [RSA-2048, sha256WithRSAEncryption]",
+      "Amazon RSA 2048 M04 [RSA-2048, sha256WithRSAEncryption]",
+      "Amazon Root CA 1 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_128_GCM_SHA256",
+     "issuer": "Amazon RSA 2048 M04",
+     "key": "RSA",
+     "notBefore": "2026-01-19",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "c71b4ed4ea9a0bc5c1d6fa46c7da26a710c4fe5390b13fe56decd08fa6cf7497"
+    },
+    "ecdsa": {
+     "bits": 2048,
+     "chain": [
+      "www.amazon.com [RSA-2048, sha256WithRSAEncryption]",
+      "Amazon RSA 2048 M04 [RSA-2048, sha256WithRSAEncryption]",
+      "Amazon Root CA 1 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_128_GCM_SHA256",
+     "issuer": "Amazon RSA 2048 M04",
+     "key": "RSA",
+     "notBefore": "2026-01-19",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "c71b4ed4ea9a0bc5c1d6fa46c7da26a710c4fe5390b13fe56decd08fa6cf7497"
+    },
+    "rsa": {
+     "bits": 2048,
+     "chain": [
+      "www.amazon.com [RSA-2048, sha256WithRSAEncryption]",
+      "Amazon RSA 2048 M04 [RSA-2048, sha256WithRSAEncryption]",
+      "Amazon Root CA 1 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_128_GCM_SHA256",
+     "issuer": "Amazon RSA 2048 M04",
+     "key": "RSA",
+     "notBefore": "2026-01-19",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "c71b4ed4ea9a0bc5c1d6fa46c7da26a710c4fe5390b13fe56decd08fa6cf7497"
+    },
+    "rsakex": {
+     "bits": 2048,
+     "chain": [
+      "www.amazon.com [RSA-2048, sha256WithRSAEncryption]",
+      "Amazon RSA 2048 M04 [RSA-2048, sha256WithRSAEncryption]",
+      "Amazon Root CA 1 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "AES128-GCM-SHA256",
+     "issuer": "Amazon RSA 2048 M04",
+     "key": "RSA",
+     "notBefore": "2026-01-19",
+     "protocol": "TLSv1.2",
+     "rsaInChain": true,
+     "spki": "c71b4ed4ea9a0bc5c1d6fa46c7da26a710c4fe5390b13fe56decd08fa6cf7497"
+    },
+    "status": "rsa2048"
+   },
+   "rsaKeys": [
+    {
+     "bits": 2048,
+     "firstSeen": "2026-11-29T21:58Z",
+     "lastSeen": "2026-11-29T21:58Z",
+     "notBefore": "2026-01-19",
+     "spki": "c71b4ed4ea9a0bc5c1d6fa46c7da26a710c4fe5390b13fe56decd08fa6cf7497"
+    }
+   ]
+  },
+  "www.apple.com": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "RSA-2048*",
+      "ecdsa": null,
+      "rsa": "RSA-2048*",
+      "rsaKex": true,
+      "status": "rsa2048"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 2048,
+     "chain": [
+      "www.apple.com [RSA-2048, sha256WithRSAEncryption]",
+      "Apple Public EV Server RSA CA 1 - G1 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "Apple Public EV Server RSA CA 1 - G1",
+     "key": "RSA",
+     "notBefore": "2026-11-11",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "45de33b306d9b28ff4e0fba53733b9b60010f46001b1c5e390e654c14ee16b8c"
+    },
+    "ecdsa": null,
+    "rsa": {
+     "bits": 2048,
+     "chain": [
+      "www.apple.com [RSA-2048, sha256WithRSAEncryption]",
+      "Apple Public EV Server RSA CA 1 - G1 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "Apple Public EV Server RSA CA 1 - G1",
+     "key": "RSA",
+     "notBefore": "2026-11-11",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "45de33b306d9b28ff4e0fba53733b9b60010f46001b1c5e390e654c14ee16b8c"
+    },
+    "rsakex": {
+     "bits": 2048,
+     "chain": [
+      "www.apple.com [RSA-2048, sha256WithRSAEncryption]",
+      "Apple Public EV Server RSA CA 1 - G1 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "AES256-GCM-SHA384",
+     "issuer": "Apple Public EV Server RSA CA 1 - G1",
+     "key": "RSA",
+     "notBefore": "2026-11-11",
+     "protocol": "TLSv1.2",
+     "rsaInChain": true,
+     "spki": "45de33b306d9b28ff4e0fba53733b9b60010f46001b1c5e390e654c14ee16b8c"
+    },
+    "status": "rsa2048"
+   },
+   "rsaKeys": [
+    {
+     "bits": 2048,
+     "firstSeen": "2026-11-29T21:58Z",
+     "lastSeen": "2026-11-29T21:58Z",
+     "notBefore": "2026-11-11",
+     "spki": "45de33b306d9b28ff4e0fba53733b9b60010f46001b1c5e390e654c14ee16b8c"
+    }
+   ]
+  },
+  "www.facebook.com": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "EC-256*",
+      "ecdsa": "EC-256*",
+      "rsa": "RSA-2048*",
+      "rsaKex": true,
+      "status": "rsa2048"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 256,
+     "chain": [
+      "*.facebook.com [EC-256, sha256WithRSAEncryption]",
+      "DigiCert Global G2 TLS RSA SHA256 2020 CA1 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_CHACHA20_POLY1305_SHA256",
+     "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+     "key": "EC",
+     "notBefore": "2026-09-08",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "2382c6e518a74c343e48430ecce036f11dde36b91833f39b24d0fed0495c2f3b"
+    },
+    "ecdsa": {
+     "bits": 256,
+     "chain": [
+      "*.facebook.com [EC-256, sha256WithRSAEncryption]",
+      "DigiCert Global G2 TLS RSA SHA256 2020 CA1 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_CHACHA20_POLY1305_SHA256",
+     "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+     "key": "EC",
+     "notBefore": "2026-09-08",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "2382c6e518a74c343e48430ecce036f11dde36b91833f39b24d0fed0495c2f3b"
+    },
+    "rsa": {
+     "bits": 2048,
+     "chain": [
+      "*.facebook.com [RSA-2048, sha256WithRSAEncryption]",
+      "DigiCert Global G2 TLS RSA SHA256 2020 CA1 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_CHACHA20_POLY1305_SHA256",
+     "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+     "key": "RSA",
+     "notBefore": "2026-09-08",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "0c54bbccaeaf7d6f0aeb12dd61931f2867974c6291db4263daa4fcaeaf12df21"
+    },
+    "rsakex": {
+     "bits": 2048,
+     "chain": [
+      "*.facebook.com [RSA-2048, sha256WithRSAEncryption]",
+      "DigiCert Global G2 TLS RSA SHA256 2020 CA1 [RSA-2048, sha256WithRSAEncryption]",
+      "DigiCert Global Root G2 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "AES128-GCM-SHA256",
+     "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+     "key": "RSA",
+     "notBefore": "2026-09-08",
+     "protocol": "TLSv1.2",
+     "rsaInChain": true,
+     "spki": "0c54bbccaeaf7d6f0aeb12dd61931f2867974c6291db4263daa4fcaeaf12df21"
+    },
+    "status": "rsa2048"
+   },
+   "rsaKeys": [
+    {
+     "bits": 2048,
+     "firstSeen": "2026-11-29T21:58Z",
+     "lastSeen": "2026-11-29T21:58Z",
+     "notBefore": "2026-09-08",
+     "spki": "0c54bbccaeaf7d6f0aeb12dd61931f2867974c6291db4263daa4fcaeaf12df21"
+    }
+   ]
+  },
+  "www.google.com": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "EC-256*",
+      "ecdsa": "EC-256*",
+      "rsa": "RSA-2048*",
+      "rsaKex": true,
+      "status": "rsa2048"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 256,
+     "chain": [
+      "www.google.com [EC-256, ecdsa-with-SHA256]",
+      "WE2 [EC-256, ecdsa-with-SHA384]",
+      "GTS Root R4 [EC-384, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WE2",
+     "key": "EC",
+     "notBefore": "2026-11-03",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "b30a65a1ed7f10dfe7e9297184ab2c272be18d3a35500d0173adac7b7d5e78a9"
+    },
+    "ecdsa": {
+     "bits": 256,
+     "chain": [
+      "www.google.com [EC-256, ecdsa-with-SHA256]",
+      "WE2 [EC-256, ecdsa-with-SHA384]",
+      "GTS Root R4 [EC-384, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WE2",
+     "key": "EC",
+     "notBefore": "2026-11-03",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "b30a65a1ed7f10dfe7e9297184ab2c272be18d3a35500d0173adac7b7d5e78a9"
+    },
+    "rsa": {
+     "bits": 2048,
+     "chain": [
+      "www.google.com [RSA-2048, sha256WithRSAEncryption]",
+      "WR2 [RSA-2048, sha256WithRSAEncryption]",
+      "GTS Root R1 [RSA-4096, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WR2",
+     "key": "RSA",
+     "notBefore": "2026-11-03",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "4e576db32c050a623304f0b3056fd4ab325abc481fcb838334591a988d449a44"
+    },
+    "rsakex": {
+     "bits": 2048,
+     "chain": [
+      "www.google.com [RSA-2048, sha256WithRSAEncryption]",
+      "WR2 [RSA-2048, sha256WithRSAEncryption]",
+      "GTS Root R1 [RSA-4096, sha256WithRSAEncryption]"
+     ],
+     "cipher": "AES128-GCM-SHA256",
+     "issuer": "WR2",
+     "key": "RSA",
+     "notBefore": "2026-11-03",
+     "protocol": "TLSv1.2",
+     "rsaInChain": true,
+     "spki": "4e576db32c050a623304f0b3056fd4ab325abc481fcb838334591a988d449a44"
+    },
+    "status": "rsa2048"
+   },
+   "rsaKeys": [
+    {
+     "bits": 2048,
+     "firstSeen": "2026-11-29T21:58Z",
+     "lastSeen": "2026-11-29T21:58Z",
+     "notBefore": "2026-11-03",
+     "spki": "4e576db32c050a623304f0b3056fd4ab325abc481fcb838334591a988d449a44"
+    }
+   ]
+  },
+  "www.netflix.com": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "EC-256",
+      "ecdsa": "EC-256",
+      "rsa": null,
+      "rsaKex": true,
+      "status": "clean"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 256,
+     "chain": [
+      "www.netflix.com [EC-256, ecdsa-with-SHA384]",
+      "DigiCert Global G3 TLS ECC SHA384 2020 CA1 [EC-384, ecdsa-with-SHA384]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+     "key": "EC",
+     "notBefore": "2026-02-18",
+     "protocol": "TLSv1.3",
+     "rsaInChain": false,
+     "spki": "470d5506d84fb12b3bc837309f2b5e67d50c39bb7f9161370d5685573cd150e4"
+    },
+    "ecdsa": {
+     "bits": 256,
+     "chain": [
+      "www.netflix.com [EC-256, ecdsa-with-SHA384]",
+      "DigiCert Global G3 TLS ECC SHA384 2020 CA1 [EC-384, ecdsa-with-SHA384]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+     "key": "EC",
+     "notBefore": "2026-02-18",
+     "protocol": "TLSv1.3",
+     "rsaInChain": false,
+     "spki": "470d5506d84fb12b3bc837309f2b5e67d50c39bb7f9161370d5685573cd150e4"
+    },
+    "rsa": null,
+    "rsakex": {
+     "bits": 2048,
+     "chain": [
+      "www.netflix.com [RSA-2048, sha256WithRSAEncryption]",
+      "DigiCert Global G2 TLS RSA SHA256 2020 CA1 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "AES128-GCM-SHA256",
+     "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+     "key": "RSA",
+     "notBefore": "2026-10-08",
+     "protocol": "TLSv1.2",
+     "rsaInChain": true,
+     "spki": "d013832b7b3b0550866642ab0e1d9b1d24b0a9dc1f501a07382ae2d50eeacfb0"
+    },
+    "status": "clean"
+   }
+  },
+  "x.ai": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "EC-256*",
+      "ecdsa": "EC-256*",
+      "rsa": "RSA-2048*",
+      "rsaKex": false,
+      "status": "rsa2048"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 256,
+     "chain": [
+      "x.ai [EC-256, ecdsa-with-SHA256]",
+      "WE1 [EC-256, ecdsa-with-SHA384]",
+      "GTS Root R4 [EC-384, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WE1",
+     "key": "EC",
+     "notBefore": "2026-10-05",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "4bf329761145b8ab39670915cb616021965c7c2804df6475919a3f3289dd070c"
+    },
+    "ecdsa": {
+     "bits": 256,
+     "chain": [
+      "x.ai [EC-256, ecdsa-with-SHA256]",
+      "WE1 [EC-256, ecdsa-with-SHA384]",
+      "GTS Root R4 [EC-384, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WE1",
+     "key": "EC",
+     "notBefore": "2026-10-05",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "4bf329761145b8ab39670915cb616021965c7c2804df6475919a3f3289dd070c"
+    },
+    "rsa": {
+     "bits": 2048,
+     "chain": [
+      "x.ai [RSA-2048, sha256WithRSAEncryption]",
+      "WR1 [RSA-2048, sha256WithRSAEncryption]",
+      "GTS Root R1 [RSA-4096, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WR1",
+     "key": "RSA",
+     "notBefore": "2026-10-05",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "a47644e3e7ea388768137ef942f725ed49fc5e575c01144f2ab5e4933a26d859"
+    },
+    "rsakex": null,
+    "status": "rsa2048"
+   },
+   "rsaKeys": [
+    {
+     "bits": 2048,
+     "firstSeen": "2026-11-29T21:58Z",
+     "lastSeen": "2026-11-29T21:58Z",
+     "notBefore": "2026-10-05",
+     "spki": "a47644e3e7ea388768137ef942f725ed49fc5e575c01144f2ab5e4933a26d859"
+    }
+   ]
+  },
+  "x.com": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "RSA-2048*",
+      "ecdsa": "RSA-2048*",
+      "rsa": "RSA-2048*",
+      "rsaKex": false,
+      "status": "rsa2048"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 2048,
+     "chain": [
+      "*.x.com [RSA-2048, sha256WithRSAEncryption]",
+      "YR2 [RSA-2048, sha256WithRSAEncryption]",
+      "Root YR [RSA-4096, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "YR2",
+     "key": "RSA",
+     "notBefore": "2026-11-13",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "44f9c5b8eb766fc83f54ceae9822653db9a598796e88a8c13708b852ab371fa7"
+    },
+    "ecdsa": {
+     "bits": 2048,
+     "chain": [
+      "*.x.com [RSA-2048, sha256WithRSAEncryption]",
+      "YR2 [RSA-2048, sha256WithRSAEncryption]",
+      "Root YR [RSA-4096, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "YR2",
+     "key": "RSA",
+     "notBefore": "2026-11-13",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "44f9c5b8eb766fc83f54ceae9822653db9a598796e88a8c13708b852ab371fa7"
+    },
+    "rsa": {
+     "bits": 2048,
+     "chain": [
+      "*.x.com [RSA-2048, sha256WithRSAEncryption]",
+      "YR2 [RSA-2048, sha256WithRSAEncryption]",
+      "Root YR [RSA-4096, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "YR2",
+     "key": "RSA",
+     "notBefore": "2026-11-13",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "44f9c5b8eb766fc83f54ceae9822653db9a598796e88a8c13708b852ab371fa7"
+    },
+    "rsakex": null,
+    "status": "rsa2048"
+   },
+   "rsaKeys": [
+    {
+     "bits": 2048,
+     "firstSeen": "2026-11-29T21:58Z",
+     "lastSeen": "2026-11-29T21:58Z",
+     "notBefore": "2026-11-13",
+     "spki": "44f9c5b8eb766fc83f54ceae9822653db9a598796e88a8c13708b852ab371fa7"
+    }
+   ]
+  },
+  "youtube.com": {
+   "history": [
+    {
+     "since": "2026-11-29T21:58Z",
+     "summary": {
+      "default": "EC-256*",
+      "ecdsa": "EC-256*",
+      "rsa": "RSA-2048*",
+      "rsaKex": true,
+      "status": "rsa2048"
+     }
+    }
+   ],
+   "latest": {
+    "checked": "2026-11-29T21:58Z",
+    "default": {
+     "bits": 256,
+     "chain": [
+      "*.google.com [EC-256, ecdsa-with-SHA256]",
+      "WE2 [EC-256, ecdsa-with-SHA384]",
+      "GTS Root R4 [EC-384, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WE2",
+     "key": "EC",
+     "notBefore": "2026-11-03",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "9757a339075f3299e0bb4083a9a0f39bfbeaba31f4b4418031423367d9f2e0b3"
+    },
+    "ecdsa": {
+     "bits": 256,
+     "chain": [
+      "*.google.com [EC-256, ecdsa-with-SHA256]",
+      "WE2 [EC-256, ecdsa-with-SHA384]",
+      "GTS Root R4 [EC-384, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WE2",
+     "key": "EC",
+     "notBefore": "2026-11-03",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "9757a339075f3299e0bb4083a9a0f39bfbeaba31f4b4418031423367d9f2e0b3"
+    },
+    "rsa": {
+     "bits": 2048,
+     "chain": [
+      "*.google.com [RSA-2048, sha256WithRSAEncryption]",
+      "WR2 [RSA-2048, sha256WithRSAEncryption]",
+      "GTS Root R1 [RSA-4096, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_256_GCM_SHA384",
+     "issuer": "WR2",
+     "key": "RSA",
+     "notBefore": "2026-11-03",
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "d8f88b07cc0ad0b233fde0d3b085de0651cb9fb8106dc3242435debb146048cb"
+    },
+    "rsakex": {
+     "bits": 2048,
+     "chain": [
+      "*.google.com [RSA-2048, sha256WithRSAEncryption]",
+      "WR2 [RSA-2048, sha256WithRSAEncryption]",
+      "GTS Root R1 [RSA-4096, sha256WithRSAEncryption]"
+     ],
+     "cipher": "AES128-GCM-SHA256",
+     "issuer": "WR2",
+     "key": "RSA",
+     "notBefore": "2026-11-03",
+     "protocol": "TLSv1.2",
+     "rsaInChain": true,
+     "spki": "d8f88b07cc0ad0b233fde0d3b085de0651cb9fb8106dc3242435debb146048cb"
+    },
+    "status": "rsa2048"
+   },
+   "rsaKeys": [
+    {
+     "bits": 2048,
+     "firstSeen": "2026-11-29T21:58Z",
+     "lastSeen": "2026-11-29T21:58Z",
+     "notBefore": "2026-11-03",
+     "spki": "d8f88b07cc0ad0b233fde0d3b085de0651cb9fb8106dc3242435debb146048cb"
+    }
+   ]
+  }
+ },
+ "lastRun": "2026-11-29T21:58Z"
+}
