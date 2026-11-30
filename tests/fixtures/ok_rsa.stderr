@@ -1,0 +1,6 @@
+depth=0 CN = rsa.example.test
+verify error:num=18:self-signed certificate
+verify return:1
+depth=0 CN = rsa.example.test
+verify return:1
+DONE

@@ -1,0 +1,92 @@
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:CN = ec.example.test
+   i:O = Fixture, CN = Fixture RSA CA
+   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: RSA-SHA256
+   v:NotBefore: Nov 30 23:06:41 2026 GMT; NotAfter: Nov 27 23:06:41 2036 GMT
+-----BEGIN CERTIFICATE-----
+MIICADCB6QIUPad/Cy/YKRIoXOvSozioDJWx/T8wDQYJKoZIhvcNAQELBQAwKzEQ
+MA4GA1UECgwHRml4dHVyZTEXMBUGA1UEAwwORml4dHVyZSBSU0EgQ0EwHhcNMjYx
+MTMwMjMwNjQxWhcNMzYxMTI3MjMwNjQxWjAaMRgwFgYDVQQDDA9lYy5leGFtcGxl
+LnRlc3QwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATG707PurKS+DqTe2PZitEl
+FkVVdNmB9cDbURb9oIcUBXATCz8y8t2PukfTmVSu/XYMMdlUMTRhOBuSws6hJB9X
+MA0GCSqGSIb3DQEBCwUAA4IBAQA9xZqjJ7u1q15gL1MYauF9sGlXz6u5ymqPQPfo
+RTNVeYdITUQCU2ITSQoXNdsthSEW2zZ34Bj4ZR0HFo2thsFLxO+KbPBeGSr8aq3l
+M5LYrZmphQX+vEGl0LzIKkBxrbxkGHW8SrTmVL0nahEE++EQ/5yL9KJZoRqhyX1J
+ZYlLnev6cR3ULYuN+biqakpl6Mbp6g9kq6dCoyl3gTk2VnO0FNpUatdZzxr46Ncr
+fE9OREvb2MVjXSXcRWRbhmcAD/K++QIBTmYLdAM3h1SNGSXkbP+sf7VippjsVlYB
+oGtrhmwWqznyOEyHKd3lliNUAKmD4u6lFN84/XyIEw4pb3EJ
+-----END CERTIFICATE-----
+ 1 s:O = Fixture, CN = Fixture RSA CA
+   i:O = Fixture, CN = Fixture RSA CA
+   a:PKEY: rsaEncryption, 2048 (bit); sigalg: RSA-SHA256
+   v:NotBefore: Nov 30 23:06:41 2026 GMT; NotAfter: Nov 27 23:06:41 2036 GMT
+-----BEGIN CERTIFICATE-----
+MIIDNzCCAh+gAwIBAgIUc2njG6rHqySXuba2uErkusrMznIwDQYJKoZIhvcNAQEL
+BQAwKzEQMA4GA1UECgwHRml4dHVyZTEXMBUGA1UEAwwORml4dHVyZSBSU0EgQ0Ew
+HhcNMjYxMTMwMjMwNjQxWhcNMzYxMTI3MjMwNjQxWjArMRAwDgYDVQQKDAdGaXh0
+dXJlMRcwFQYDVQQDDA5GaXh0dXJlIFJTQSBDQTCCASIwDQYJKoZIhvcNAQEBBQAD
+ggEPADCCAQoCggEBAKaSUd/Ebi3qmY6abDksxkVuLQcvw3JAB/UTL0DKBeJbVc0w
+B4nT36GBbUXr07KbnszhvnDDmuEuwLoUzxkNRt9OelNuXjIsmuyxwOssZRvEawx3
+8uEIDKB5KjQEV28DXmfzTbHbtAXTk0L2tCboOCBV1UC0kCM0z5rnmHZ2UD5TdR8k
+ukl4rOa5Ov3ZavgxsP4kvkn7KUOofUMALXU5GaLTgr1OpsIsKqQa7lpH4CMoyu8C
+zY3e+Ef0vrrCW+LxDRCY7ToB11f6Jspp2V53JodrEonnpiwW+RaiGZwPU2IUy4XF
+hroW1J/HwafvtgF9VQUhMV66bvzcLT0gDOUXsq8CAwEAAaNTMFEwHQYDVR0OBBYE
+FFojPAUkTT2vrBaAg19EGBEQMckZMB8GA1UdIwQYMBaAFFojPAUkTT2vrBaAg19E
+GBEQMckZMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggEBAD7R5uZL
+4fWnraeaNxOUi3LW2kn5egAFej9T1rmalFOk0b0yV/kpPx0g82gTOcYiwjPq7Dag
+DPHvpqL4PUKnWHOjFOw7s1/yPkpgNJigbjmRT3QD0yImV5f6S9+5UDR/NwSYaL+N
+bvJu0AMdACQr+KWsgPTUumwn+8fj+9C1ksNEFzjrDamMlVrbDHRyx+eqBpRBcJwP
+TVlBFXBkSPg/NdtgyP+J4K4PISRuvzwkNMHIIeNcycbf89P6P8CwXb/k7TgjUsdt
+M0FrE4iFHFoTGGl3ChCSt2v/Dp8BC9SUA8vhHBKEwuzrrtKpxrh2BJaHgbenynvO
+vwE138afvfayBtw=
+-----END CERTIFICATE-----
+---
+Server certificate
+subject=CN = ec.example.test
+issuer=O = Fixture, CN = Fixture RSA CA
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: ECDSA
+Server Temp Key: X25519, 253 bits
+---
+SSL handshake has read 1802 bytes and written 299 bytes
+Verification error: self-signed certificate in certificate chain
+---
+New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384
+Server public key is 256 bit
+Secure Renegotiation IS supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+SSL-Session:
+    Protocol  : TLSv1.2
+    Cipher    : ECDHE-ECDSA-AES256-GCM-SHA384
+    Session-ID: DFA125182CE630D9D5D0325BB26EACC77A644A5F1E871C7B779D9AC4C3FA18E2
+    Session-ID-ctx: 
+    Master-Key: D31A74373997C8D8EE6BEB612DDFD77EA1C80105F086B9C4B7480B042A41960B4DDA3FE4C61E3F76783087E5C7C29D02
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 7200 (seconds)
+    TLS session ticket:
+    0000 - e4 80 82 96 37 d8 05 43-31 b0 4d aa 95 28 f5 75   ....7..C1.M..(.u
+    0010 - 86 46 77 c5 29 0d d7 c5-1f 17 4c c9 cd 69 f7 d3   .Fw.).....L..i..
+    0020 - 3e 67 ac 99 67 98 df 33-49 f8 71 6d fe e1 ca 49   >g..g..3I.qm...I
+    0030 - b1 b0 d5 c8 01 70 7f a3-6c f5 ca 47 db 32 31 a0   .....p..l..G.21.
+    0040 - 6a 66 c4 fd 73 f2 36 23-bf 23 0e 95 26 89 81 c0   jf..s.6#.#..&...
+    0050 - 98 41 42 26 76 00 16 24-50 0d 8b ec a9 a6 d9 63   .AB&v..$P......c
+    0060 - 16 c3 d6 b1 c9 d7 ea eb-60 d0 e2 1f bd a6 8a eb   ........`.......
+    0070 - bd 48 4d 52 f2 17 48 af-d6 50 22 a3 e1 7b e0 3c   .HMR..H..P"..{.<
+    0080 - 79 68 94 f6 16 7f a2 1b-5d b2 05 c5 37 74 91 4b   yh......]...7t.K
+    0090 - d6 1c 7c 42 d3 99 8e e0-54 49 45 58 ac 8d 18 8a   ..|B....TIEX....
+    00a0 - 69 7d ad b1 a3 8b af 83-a6 0f 22 cf e7 32 41 e0   i}........"..2A.
+
+    Start Time: 1796080003
+    Timeout   : 7200 (sec)
+    Verify return code: 19 (self-signed certificate in certificate chain)
+    Extended master secret: yes
+---
+closed

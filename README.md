@@ -9,6 +9,7 @@ A tiny GitHub Pages site tracking which major sites still present RSA-2048 certi
 - A host only counts as "refused" for a probe if TLS actually failed. DNS/connect errors or timeouts mark the whole run `unreachable`, which isn't recorded.
 - `.github/workflows/probe.yml` runs it daily and commits `data/history.json`. History only gets a new entry when something changes, so it stays small. (The file still changes, and is committed, every run, because of the last-checked timestamps.)
 - `index.html` is a static page that reads the JSON.
+- `tests/` checks how `probe.py` reads `openssl s_client` and `openssl x509` output, using captured `s_client` output in `tests/fixtures/` (regenerate with `python3 tests/make_fixtures.py`, which runs everything against localhost). Run with `python3 -m unittest discover tests`; `.github/workflows/test.yml` runs them on pushes and PRs.
 
 Add sites to `hosts.txt`. Run locally with `python3 probe.py` (or `python3 probe.py example.com` for a one-off check, which prints results without touching `data/`).
 
