@@ -18,6 +18,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -25,6 +26,7 @@ ROOT = Path(__file__).resolve().parent
 HOSTS_FILE = ROOT / "hosts.txt"
 DATA_FILE = ROOT / "data" / "history.json"
 TIMEOUT = 15
+RETRY_DELAY = 30  # seconds before re-probing hosts that came back unreachable
 
 RSA_SIGALGS = ":".join([
     "rsa_pss_rsae_sha256", "rsa_pss_rsae_sha384", "rsa_pss_rsae_sha512",
@@ -168,8 +170,20 @@ def main():
         hosts = sys.argv[1:]
     data = json.loads(DATA_FILE.read_text()) if DATA_FILE.exists() else {"hosts": {}}
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    results = {}
     for host in hosts:
-        r = probe(host)
+        results[host] = probe(host)
+        print(f"{host:28} {results[host]['status']}", flush=True)
+    # Transient failures (DNS blip, timeout, reset during connect) would otherwise
+    # skip a host for the whole day, so give unreachable hosts one more go.
+    retry = [h for h, r in results.items() if r["status"] == "unreachable"]
+    if retry:
+        print(f"re-probing {len(retry)} unreachable host(s) in {RETRY_DELAY}s", flush=True)
+        time.sleep(RETRY_DELAY)
+        for host in retry:
+            results[host] = probe(host)
+    for host in hosts:
+        r = results[host]
         entry = data["hosts"].setdefault(host, {"history": []})
         s = summary(r)
         if s["rsaKex"] is None and entry["history"]:  # kex probe errored: assume no change
