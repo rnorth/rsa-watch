@@ -40,7 +40,8 @@
   .s-rsa2048-all { color: var(--card); background: var(--bad); }
   .s-rsa-large, .s-no-rsa-leaf { color: var(--meh); background: var(--meh-bg); }
   .s-clean { color: var(--ok); background: var(--ok-bg); }
-  .s-unreachable { color: var(--na); background: var(--na-bg); }
+  .s-unreachable, .s-retired { color: var(--na); background: var(--na-bg); }
+  tr.retired td { color: var(--muted); }
   .s-kex-yes { color: var(--bad); background: var(--bad-bg); }
   .s-kex-no { color: var(--ok); background: var(--ok-bg); }
   .dim { color: var(--muted); }
@@ -87,6 +88,8 @@
     <dd>Refuses RSA-only clients, but RSA still appears somewhere in the served chain (an RSA-signed intermediate or cross-sign).</dd>
     <dt><span class="pill s-clean">Clean</span></dt>
     <dd>No RSA leaf and no RSA anywhere in the chain it serves. 🎉</dd>
+    <dt><span class="pill s-retired">Retired</span></dt>
+    <dd>No longer probed (removed from the watch list). Kept for its history, with its last known results, but left out of the counts above. "Since" is when it was last checked.</dd>
     <dt><span class="pill s-kex-yes">accepted</span> <span class="pill s-kex-no">refused</span></dt>
     <dd>RSA key exchange: whether the site still accepts a TLS 1.2 handshake with static-RSA key exchange (no forward secrecy). If it does, anyone who recorded that traffic and later factors the key can decrypt it.</dd>
     <dt>RSA cert issued · 🔑</dt>
@@ -98,8 +101,8 @@
 </main>
 <script>
 const LABEL = { "rsa2048-all": "RSA-2048 for everyone", "rsa2048": "RSA-2048 fallback", "rsa-large": "RSA > 2048",
-  "no-rsa-leaf": "No RSA leaf", "clean": "Clean", "unreachable": "Unreachable" };
-const RANK = { "rsa2048-all": 0, "rsa2048": 1, "rsa-large": 2, "no-rsa-leaf": 3, "clean": 4, "unreachable": 5 };
+  "no-rsa-leaf": "No RSA leaf", "clean": "Clean", "unreachable": "Unreachable", "retired": "Retired" };
+const RANK = { "rsa2048-all": 0, "rsa2048": 1, "rsa-large": 2, "no-rsa-leaf": 3, "clean": 4, "unreachable": 5, "retired": 6 };
 // The probe's "rsa2048" covers both cases; split it by what the default (modern) client got.
 // Derived here rather than in probe.py so existing history doesn't sprout a fake change.
 const shown = sm => {
@@ -123,7 +126,7 @@ function render() {
     return (av > bv ? 1 : av < bv ? -1 : a.host.localeCompare(b.host)) * sortDir;
   });
   document.getElementById("rows").innerHTML = rows.map(r => {
-    const main = `<tr data-h="${esc(r.host)}">
+    const main = `<tr data-h="${esc(r.host)}"${r.status === "retired" ? ' class="retired"' : ""}>
       <td class="host">${esc(r.host)}</td><td>${pill(r.status)}</td>
       <td class="mono hide-sm">${probeText(r.default)}</td><td class="mono">${probeText(r.rsa)}</td>
       <td class="mono hide-sm">${probeText(r.ecdsa)}</td><td>${kexPill(r.rsaKex)}</td>
@@ -140,17 +143,19 @@ function render() {
       <span class="dim">Last checked ${esc(l.checked)}</span></td></tr>`;
   }).join("");
 
-  const n = s => rows.filter(r => r.status === s).length;
-  const dropped = rows.filter(r => r.history.some(h => h.summary.status === "rsa2048") && !r.status.startsWith("rsa2048") && r.status !== "unreachable").length;
+  // Retired hosts keep their row and history but don't count towards the tiles.
+  const active = rows.filter(r => r.status !== "retired");
+  const n = s => active.filter(r => r.status === s).length;
+  const dropped = active.filter(r => r.history.some(h => h.summary.status === "rsa2048") && !r.status.startsWith("rsa2048") && r.status !== "unreachable").length;
   document.getElementById("tiles").innerHTML = [
-    [rows.length, "sites watched"],
+    [active.length, "sites watched"],
     [n("rsa2048-all"), "RSA-2048 even for modern browsers"],
     [n("rsa2048"), "RSA-2048 as fallback"],
     [n("rsa-large") + n("no-rsa-leaf"), "partway there"],
     [n("clean"), "fully RSA-free"],
     [dropped, "dropped RSA-2048 since we started"],
-    [rows.filter(r => r.rsaKex).length, "accept RSA key exchange"],
-    [rows.filter(r => r.rekeyed).length, "new RSA key in last 30 days"],
+    [active.filter(r => r.rsaKex).length, "accept RSA key exchange"],
+    [active.filter(r => r.rekeyed).length, "new RSA key in last 30 days"],
   ].map(([v, t]) => `<div class="tile"><b>${v}</b><span>${t}</span></div>`).join("");
 }
 
@@ -164,16 +169,20 @@ document.getElementById("rows").addEventListener("click", e => {
 });
 
 fetch("data/history.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+  // Hosts no longer in hosts.txt. Older data files have no "watching" list: treat every host as watched.
+  const watching = d.watching ? new Set(d.watching) : null;
   rows = Object.entries(d.hosts).map(([host, e]) => {
     const cur = e.history[e.history.length - 1] || { summary: { status: "unreachable" } };
     // "Since" = when the current status began (consecutive entries may share a status).
     let since = cur.since;
     for (let i = e.history.length - 1; i >= 0 && shown(e.history[i].summary) === shown(cur.summary); i--) since = e.history[i].since;
-    const status = e.latest?.status === "unreachable" ? "unreachable" : shown(cur.summary);
+    const retired = watching && !watching.has(host);
+    if (retired) since = e.latest?.checked ?? since;
+    const status = retired ? "retired" : e.latest?.status === "unreachable" ? "unreachable" : shown(cur.summary);
     // Re-keyed = the key served now isn't the first one we saw, appeared in the last 30 days, and its
     // cert was issued after we started watching (so a CDN's long-standing second key doesn't count).
     const keys = e.rsaKeys || [], curKey = keys.find(k => k.spki === e.latest?.rsa?.spki);
-    const rekeyed = !!curKey && curKey !== keys[0] && Date.parse(d.lastRun) - Date.parse(curKey.firstSeen) < 30 * DAY_MS
+    const rekeyed = !retired && !!curKey && curKey !== keys[0] && Date.parse(d.lastRun) - Date.parse(curKey.firstSeen) < 30 * DAY_MS
       && curKey.notBefore >= day(keys[0].firstSeen);
     return { host, status, since, default: cur.summary.default, rsa: cur.summary.rsa, ecdsa: cur.summary.ecdsa,
       rsaKex: cur.summary.rsaKex, rsaIssued: e.latest?.rsa?.key === "RSA" ? e.latest.rsa.notBefore : undefined, rekeyed, rsaKeys: keys, history: e.history, latest: e.latest };

@@ -183,6 +183,9 @@ def main():
     if one_off:
         return
     data["lastRun"] = now
+    # The current host list, so the page can tell hosts dropped from hosts.txt (kept for
+    # their history) from ones still being probed.
+    data["watching"] = hosts
     DATA_FILE.parent.mkdir(exist_ok=True)
     DATA_FILE.write_text(json.dumps(data, indent=1, sort_keys=True) + "\n")
 
