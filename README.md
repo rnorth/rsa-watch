@@ -8,6 +8,7 @@ A tiny GitHub Pages site tracking which major sites still present RSA-2048 certi
   - each distinct RSA leaf key (SPKI SHA-256) with first/last seen and cert `notBefore`, so a wave of re-keying shows up
 - A host only counts as "refused" for a probe if TLS actually failed. DNS/connect errors or timeouts mark the whole run `unreachable`, which isn't recorded.
 - `.github/workflows/probe.yml` runs it daily and commits `data/history.json`. History only gets a new entry when something changes, so it stays small. (The file still changes, and is committed, every run, because of the last-checked timestamps.)
+- `feed.py` turns the history into `data/feed.xml`, an Atom feed with one entry per status change, so you can follow changes in a feed reader. The workflow rebuilds it after each probe.
 - `index.html` is a static page that reads the JSON.
 
 Add sites to `hosts.txt`. Run locally with `python3 probe.py` (or `python3 probe.py example.com` for a one-off check, which prints results without touching `data/`).
