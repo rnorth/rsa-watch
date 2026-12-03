@@ -452,7 +452,10 @@ class PQCertHandshake(unittest.TestCase):
         srv = subprocess.Popen(["openssl", "s_server", "-accept", str(port), "-quiet",
                                 "-cert", d / "c.pem", "-key", d / "k.pem"],
                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        self.addCleanup(srv.terminate)
+        def stop():
+            srv.terminate()
+            srv.wait(timeout=5)  # reap it, or Python warns the subprocess "is still running"
+        self.addCleanup(stop)
         time.sleep(1)
         return f"localhost:{port}"
 
