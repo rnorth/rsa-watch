@@ -72,7 +72,7 @@
       <th data-k="default" class="hide-sm">Modern client gets</th>
       <th data-k="rsa">RSA-only client</th>
       <th data-k="ecdsa" class="hide-sm">ECDSA-only client</th>
-      <th data-k="rsaKex">RSA key exchange</th>
+      <th data-k="rsaKex">Static RSA key exchange</th>
       <th data-k="pqKex">PQ key exchange</th>
       <th data-k="rsaIssued" class="hide-sm">RSA cert issued</th>
       <th data-k="since">Since</th>
@@ -92,7 +92,7 @@
     <dt><span class="pill s-clean">Clean</span></dt>
     <dd>No RSA leaf and no RSA anywhere in the chain it serves. 🎉</dd>
     <dt><span class="pill s-kex-yes">accepted</span> <span class="pill s-kex-no">refused</span></dt>
-    <dd>RSA key exchange: whether the site still accepts a TLS 1.2 handshake with static-RSA key exchange (no forward secrecy). If it does, anyone who recorded that traffic and later factors the key can decrypt it.</dd>
+    <dd>Static RSA key exchange: whether the site still accepts a TLS 1.2 handshake where the client encrypts the session secret straight to the server's RSA key (cipher suites like <span class="mono">AES128-GCM-SHA256</span>, with no <span class="mono">ECDHE</span>). There is no Diffie-Hellman and so no forward secrecy: whoever factors that one long-lived key can decrypt every session they recorded, past and future. Browsers use (EC)DHE instead, where the RSA key only signs, and Chrome stopped offering static RSA in 2024, so this mostly exposes older clients. ECDHE isn't quantum-safe either (Shor breaks elliptic curves too), but an attacker would have to break each recorded session separately. Only PQ key exchange protects recorded traffic.</dd>
     <dt><span class="pill s-pq-yes">yes</span> <span class="pill s-pq-no">no</span></dt>
     <dd>PQ key exchange: whether the site agrees to a TLS 1.3 handshake using a hybrid post-quantum key exchange (ML-KEM combined with X25519 or a NIST curve, e.g. <span class="mono">X25519MLKEM768</span>, which current Chrome, Firefox and Safari offer). With it, recorded traffic stays safe even once RSA and elliptic curves fall to a quantum computer. Hover for the group. Certificates are a separate problem: no browser-trusted CA issues post-quantum certificates yet, so the cert columns above are about how exposed a site is until they do.</dd>
     <dt>RSA cert issued · 🔑</dt>
@@ -144,7 +144,7 @@ function render() {
     const chains = ["default", "rsa", "ecdsa", "rsakex"].map(k => l[k] && l[k].chain
       ? `<h4>${k} chain${l[k].protocol ? " · " + esc(l[k].protocol) : ""}${l[k].cipher ? " · " + esc(l[k].cipher) : ""}</h4><ul>${l[k].chain.map(c => `<li class="mono">${esc(c)}</li>`).join("")}</ul>` : "").join("");
     const hist = r.history.slice().reverse().map(h =>
-      `<li><span class="mono">${esc(day(h.since))}</span> ${pill(shown(h.summary))} <span class="mono dim">default ${esc(h.summary.default ?? "—")} · rsa ${esc(h.summary.rsa ?? "—")} · ecdsa ${esc(h.summary.ecdsa ?? "—")}${"rsaKex" in h.summary ? " · rsa kex " + (h.summary.rsaKex ? "accepted" : "refused") : ""}${h.summary.pqKex != null ? " · pq kex " + esc(pqText(h.summary.pqKex)) : ""}</span></li>`).join("");
+      `<li><span class="mono">${esc(day(h.since))}</span> ${pill(shown(h.summary))} <span class="mono dim">default ${esc(h.summary.default ?? "—")} · rsa ${esc(h.summary.rsa ?? "—")} · ecdsa ${esc(h.summary.ecdsa ?? "—")}${"rsaKex" in h.summary ? " · static rsa kex " + (h.summary.rsaKex ? "accepted" : "refused") : ""}${h.summary.pqKex != null ? " · pq kex " + esc(pqText(h.summary.pqKex)) : ""}</span></li>`).join("");
     const keys = (r.rsaKeys || []).slice().reverse().map(k =>
       `<li class="mono">${esc(k.spki.slice(0, 16))}… RSA-${esc(k.bits)} · seen ${esc(day(k.firstSeen))} → ${esc(day(k.lastSeen))} · cert issued ${esc(k.notBefore)}</li>`).join("");
     const pq = l.pq === undefined ? "" : `<h4>pq probe</h4><ul><li class="mono">${l.pq?.group ? esc(l.pq.group) + " (TLS 1.3, picked from a PQ-only offer)" : l.pq?.error ? "error: " + esc(l.pq.error) : "refused every PQ group we offered"}</li></ul>`;
@@ -161,7 +161,7 @@ function render() {
     [n("rsa-large") + n("no-rsa-leaf"), "partway there"],
     [n("clean"), "fully RSA-free"],
     [dropped, "dropped RSA-2048 since we started"],
-    [rows.filter(r => r.rsaKex).length, "accept RSA key exchange"],
+    [rows.filter(r => r.rsaKex).length, "accept static RSA key exchange"],
     [rows.filter(r => r.pqKex).length, "offer post-quantum key exchange"],
     [rows.filter(r => r.rekeyed).length, "new RSA key in last 30 days"],
   ].map(([v, t]) => `<div class="tile"><b>${v}</b><span>${t}</span></div>`).join("");
