@@ -23,7 +23,16 @@ bytes the server sent back to probe.py's own ClientHello, as <name>.bin:
   pq_tls12     openssl s_server limited to TLS 1.2: protocol_version alert
 
 pq_hrr needs Go 1.24+ (`go run tests/pq_server.go`); it's skipped if go isn't installed.
+
+Post-quantum certificates, as PEM (tests/test_probe.py wraps them in s_client-style output,
+since only OpenSSL 3.5+ can serve them; on 3.5+ the tests also do a real handshake):
+
+  mldsa_chain.pem   ML-DSA-65 leaf signed by an ML-DSA-87 CA, then the CA
+  mldsa_ec_ca.pem   ML-DSA-44 leaf signed by an EC P-256 CA, then the CA
+
+These need the Python `cryptography` package (47+, for ML-DSA); skipped without it.
 """
+import datetime
 import shutil
 import socket
 import sys
@@ -66,6 +75,35 @@ def save_pq(name, port):
         raw, msg = probe.pq_exchange(sock, "localhost")
     assert msg and msg[0] != "garbage", (name, raw)
     (OUT / f"{name}.bin").write_bytes(raw)
+
+
+def make_pq_certs():
+    from cryptography import x509
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.asymmetric import ec, mldsa
+    from cryptography.x509.oid import NameOID
+
+    now = datetime.datetime.now(datetime.timezone.utc)
+
+    def cert(cn, key, issuer_cn, issuer_key, digest, ca):
+        b = (x509.CertificateBuilder()
+             .subject_name(x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, cn)]))
+             .issuer_name(x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, issuer_cn)]))
+             .public_key(key.public_key()).serial_number(x509.random_serial_number())
+             .not_valid_before(now).not_valid_after(now + datetime.timedelta(days=3650))
+             .add_extension(x509.BasicConstraints(ca=ca, path_length=None), critical=True))
+        return b.sign(issuer_key, digest).public_bytes(serialization.Encoding.PEM)
+
+    ca = mldsa.MLDSA87PrivateKey.generate()
+    leaf = mldsa.MLDSA65PrivateKey.generate()
+    (OUT / "mldsa_chain.pem").write_bytes(
+        cert("pq.example.test", leaf, "Fixture ML-DSA CA", ca, None, False)
+        + cert("Fixture ML-DSA CA", ca, "Fixture ML-DSA CA", ca, None, True))
+    ca = ec.generate_private_key(ec.SECP256R1())
+    leaf = mldsa.MLDSA44PrivateKey.generate()
+    (OUT / "mldsa_ec_ca.pem").write_bytes(
+        cert("pq-leaf.example.test", leaf, "Fixture EC CA", ca, hashes.SHA256(), False)
+        + cert("Fixture EC CA", ca, "Fixture EC CA", ca, hashes.SHA256(), True))
 
 
 def free_port():
@@ -139,6 +177,11 @@ def main():
             srv.terminate()
     else:
         print("go not found: leaving pq_hrr fixture as it is", file=sys.stderr)
+
+    try:
+        make_pq_certs()
+    except ImportError:
+        print("cryptography with ML-DSA not found: leaving mldsa_*.pem fixtures as they are", file=sys.stderr)
 
     save("conn_refused", s_client(free_port()))
     save("dns", s_client(443, host="nonexistent.invalid"))

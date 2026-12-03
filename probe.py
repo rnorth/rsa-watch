@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Probe hosts and record which certificate types they present.
 
-For each host we do four handshakes with the openssl CLI:
+For each host we do five handshakes with the openssl CLI:
   default - a normal modern client (what a browser would typically get)
   rsa     - a client that only accepts RSA signatures (does an RSA cert still exist?)
   ecdsa   - a client that only accepts ECDSA signatures (is there an EC alternative?)
   rsakex  - TLS 1.2 offering only static-RSA key exchange (no forward secrecy:
             recorded traffic is decryptable by whoever factors the server's key)
+  pqcert  - TLS 1.3 accepting only ML-DSA signatures (is there a post-quantum cert?).
+            Needs OpenSSL 3.5+; with an older openssl it's recorded as an error.
 
 The signature_algorithms extension (TLS 1.2 and 1.3) plus the TLS 1.2 cipher
 list steer the server's certificate selection, so a dual-cert server answers
@@ -15,12 +17,13 @@ each probe with the matching cert, and an RSA-only server fails the ecdsa probe.
 Plus one probe that doesn't use openssl:
   pq      - a TLS 1.3 ClientHello offering only post-quantum hybrid key exchange
             groups (ML-KEM), sent over a plain socket. OpenSSL only learned these
-            groups in 3.5 and the runners have 3.0, so we build the hello ourselves.
+            groups in 3.5, so we build the hello ourselves and don't depend on it.
             It carries an empty key_share, so a server that supports one of the
             groups must answer with a HelloRetryRequest naming it, and we never
             need to do any ML-KEM maths. One that doesn't support them sends an alert.
 """
 import base64
+import functools
 import hashlib
 import ipaddress
 import json
@@ -51,7 +54,14 @@ PROBES = {
     "rsa": ["-sigalgs", RSA_SIGALGS, "-cipher", "ECDHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-RSA-CHACHA20-POLY1305"],
     "ecdsa": ["-sigalgs", ECDSA_SIGALGS, "-cipher", "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305"],
     "rsakex": ["-tls1_2", "-cipher", "AES128-GCM-SHA256:AES256-GCM-SHA384:AES128-SHA256:AES256-SHA256:AES128-SHA:AES256-SHA"],
+    "pqcert": ["-tls1_3", "-sigalgs", "mldsa65:mldsa87:mldsa44"],
 }
+NEEDS_OPENSSL_35 = {"pqcert"}
+
+# Post-quantum signature keys, as openssl 3.5+ names them; older openssl prints the bare OID.
+PQ_SIG_OIDS = {"2.16.840.1.101.3.4.3.17": "ML-DSA-44", "2.16.840.1.101.3.4.3.18": "ML-DSA-65",
+               "2.16.840.1.101.3.4.3.19": "ML-DSA-87",
+               **{f"2.16.840.1.101.3.4.3.{n}": "SLH-DSA" for n in range(20, 32)}}
 
 # Hybrid post-quantum key exchange groups (draft-ietf-tls-ecdhe-mlkem), as code point -> name.
 PQ_GROUPS = {0x11EC: "X25519MLKEM768", 0x11EB: "SecP256r1MLKEM768", 0x11ED: "SecP384r1MLKEM1024"}
@@ -64,9 +74,32 @@ PEM_RE = re.compile(r"-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----", 
 PUBKEY_RE = re.compile(r"-----BEGIN PUBLIC KEY-----(.*?)-----END PUBLIC KEY-----", re.S)
 
 
+@functools.cache
+def openssl_version() -> tuple:
+    out = subprocess.run(["openssl", "version"], capture_output=True, text=True).stdout
+    m = re.match(r"OpenSSL (\d+)\.(\d+)", out)
+    return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+
+
+def pq_sig_name(alg: str | None) -> str | None:
+    """'ML-DSA-65' for any spelling of a post-quantum signature algorithm, else None."""
+    if not alg:
+        return None
+    if alg in PQ_SIG_OIDS:
+        return PQ_SIG_OIDS[alg]
+    m = re.fullmatch(r"(?i)(?:id-)?ml-?dsa-?(44|65|87)", alg)
+    if m:
+        return f"ML-DSA-{m.group(1)}"
+    return "SLH-DSA" if re.match(r"(?i)(?:id-)?slh-?dsa", alg) else None
+
+
 def describe_cert(pem: str) -> dict:
-    out = subprocess.run(["openssl", "x509", "-noout", "-text", "-pubkey"], input=pem,
-                         capture_output=True, text=True, timeout=TIMEOUT).stdout
+    def x509(*args):
+        return subprocess.run(["openssl", "x509", "-noout", "-text", *args], input=pem,
+                              capture_output=True, text=True, timeout=TIMEOUT).stdout
+    out = x509("-pubkey")
+    if "Public Key Algorithm" not in out:  # openssl that can't load the key (ML-DSA on < 3.5) prints nothing
+        out = x509()
     alg = re.search(r"Public Key Algorithm: (\S+)", out)
     bits = re.search(r"Public-Key: \((\d+) bit\)", out)
     sig = re.search(r"Signature Algorithm: (\S+)", out)
@@ -75,11 +108,12 @@ def describe_cert(pem: str) -> dict:
     nb = re.search(r"Not Before\s*:\s*(.+?GMT)", out)
     pub = PUBKEY_RE.search(out)
     alg = alg.group(1) if alg else "unknown"
-    key = {"rsaEncryption": "RSA", "id-ecPublicKey": "EC", "ED25519": "Ed25519"}.get(alg, alg)
+    key = {"rsaEncryption": "RSA", "id-ecPublicKey": "EC", "ED25519": "Ed25519"}.get(alg) or pq_sig_name(alg) or alg
+    sig = sig.group(1) if sig else None
     return {
         "key": key,
         "bits": int(bits.group(1)) if bits else None,
-        "sig": sig.group(1) if sig else None,
+        "sig": pq_sig_name(sig) or sig,
         "subject": cn(subj.group(1)) if subj else None,
         "issuer": cn(issuer.group(1)) if issuer else None,
         "notBefore": iso_date(nb.group(1)) if nb else None,
@@ -132,7 +166,10 @@ def handshake(host: str, extra: list, retry: bool = True) -> dict | None:
         "spki": leaf["spki"],
         # Any RSA key or RSA signature anywhere in the served chain?
         "rsaInChain": any(c["key"] == "RSA" or (c["sig"] or "").lower().find("rsa") >= 0 for c in chain),
-        "chain": [f'{c["subject"]} [{c["key"]}-{c["bits"]}, {c["sig"]}]' for c in chain],
+        # Every key and signature in the served chain post-quantum?
+        "pqChain": all(pq_sig_name(c["key"]) and pq_sig_name(c["sig"]) for c in chain),
+        "chain": [f'{c["subject"]} [{c["key"]}{"" if c["bits"] is None else "-" + str(c["bits"])}, {c["sig"]}]'
+                  for c in chain],
     }
 
 
@@ -244,22 +281,33 @@ def pq_handshake(host: str, retry: bool = True) -> dict | None:
     return {"group": group} if group else None
 
 
+def rsa_certs(r: dict) -> list:
+    """RSA leaves the host handed out: to the RSA-only client, and to the static-RSA one.
+    Some sites (Netflix) refuse ECDHE-RSA but still serve an RSA cert for static RSA."""
+    return [p for p in (r["rsa"], r["rsakex"]) if p and "error" not in p and p["key"] == "RSA"]
+
+
 def probe(host: str) -> dict:
-    res = {name: handshake(host, args) for name, args in PROBES.items()}
+    new_openssl = openssl_version() >= (3, 5)
+    res = {name: handshake(host, args) if new_openssl or name not in NEEDS_OPENSSL_35 else {"error": "openssl < 3.5"}
+           for name, args in PROBES.items()}
     res["pq"] = pq_handshake(host)
-    rsa, ecdsa = res["rsa"], res["ecdsa"]
+    ecdsa = res["ecdsa"]
+    rsa_bits = min(((p["bits"] or 0) for p in rsa_certs(res)), default=None)
+    pqcert = res["pqcert"] if res["pqcert"] and "error" not in res["pqcert"] else None
     # One failed probe would otherwise read as "dropped that cert type", so treat the
     # whole run as unreachable (and unrecorded) unless every probe got a real answer.
-    # (rsakex and pq are left out: a box that silently drops those hellos would never be reachable.)
+    # (rsakex, pqcert and pq are left out: a box that silently drops those hellos would
+    # never be reachable.)
     certs = [res[k] for k in ("default", "rsa", "ecdsa")]
     if any(r and "error" in r for r in certs) or all(r is None for r in certs):
         status = "unreachable"
-    elif rsa and rsa["key"] == "RSA" and (rsa["bits"] or 0) <= 2048:
+    elif rsa_bits is not None and rsa_bits <= 2048:
         status = "rsa2048"          # still hands out RSA-2048 to anyone who asks
-    elif rsa and rsa["key"] == "RSA":
+    elif rsa_bits is not None:
         status = "rsa-large"        # RSA, but bigger than 2048
-    elif ecdsa and not ecdsa["rsaInChain"]:
-        status = "clean"            # no RSA leaf, and an RSA-free chain
+    elif (ecdsa or pqcert) and not (ecdsa or pqcert)["rsaInChain"]:
+        status = "clean"            # no RSA leaf, and an RSA-free chain (shown as "RSA-free")
     else:
         status = "no-rsa-leaf"      # no RSA leaf, but RSA still somewhere in the chain
     return {"status": status, **res}
@@ -268,20 +316,26 @@ def probe(host: str) -> dict:
 def summary(r: dict) -> dict:
     """The fields whose change is worth recording in history."""
     def s(p):
-        return None if not p else ("error" if "error" in p else f'{p["key"]}-{p["bits"]}{"" if not p["rsaInChain"] else "*"}')
+        return None if not p else ("error" if "error" in p else
+                                f'{p["key"]}{"" if p["bits"] is None else "-" + str(p["bits"])}{"*" if p["rsaInChain"] else ""}')
     return {"status": r["status"], **{k: s(r[k]) for k in ("default", "rsa", "ecdsa")},
             # Accepted or not (None = probe errored); the negotiated cipher stays in "latest"
             # so a cipher swap isn't a "change".
             "rsaKex": None if r["rsakex"] and "error" in r["rsakex"] else bool(r["rsakex"]),
             # PQ hybrid group the server agreed to, False if it refused, None if the probe errored.
-            "pqKex": None if r["pq"] and "error" in r["pq"] else (r["pq"] or {}).get("group", False)}
+            "pqKex": None if r["pq"] and "error" in r["pq"] else (r["pq"] or {}).get("group", False),
+            # Fully post-quantum chain served to a client that asks for one: its leaf key, False if
+            # not, None if the probe errored. main() drops False so the field only appears once a
+            # site has one (adding it everywhere would log a change for every host).
+            "pqCert": None if r["pqcert"] and "error" in r["pqcert"]
+            else (r["pqcert"]["key"] if r["pqcert"] and r["pqcert"]["pqChain"] else False)}
 
 
 def track_rsa_key(entry: dict, r: dict, now: str):
     """Log each distinct RSA leaf key a host has served. Keys are matched against all
     previously seen ones, so a CDN alternating between two known keys adds nothing."""
-    rsa = r["rsa"]
-    if r["status"] == "unreachable" or not rsa or rsa["key"] != "RSA" or not rsa["spki"]:
+    rsa = next(iter(rsa_certs(r)), None)  # the RSA-only probe's, else the static-RSA one's
+    if r["status"] == "unreachable" or not rsa or not rsa["spki"]:
         return
     keys = entry.setdefault("rsaKeys", [])
     k = next((k for k in keys if k["spki"] == rsa["spki"]), None)
@@ -290,6 +344,18 @@ def track_rsa_key(entry: dict, r: dict, now: str):
         keys.append(k)
     k["lastSeen"] = now
     k["notBefore"] = rsa["notBefore"]
+
+
+def correct_static_rsa_history(entry: dict, status: str):
+    """Until static-RSA certs counted towards the status, a site whose only RSA cert came with
+    static RSA key exchange (Netflix) was recorded as RSA-free or No RSA leaf. Accepting static
+    RSA needs an RSA cert, so give those entries the RSA status seen now, instead of logging a
+    change that never happened. (The key size back then isn't known; today's is assumed.)"""
+    if status not in ("rsa2048", "rsa-large"):
+        return
+    for h in entry["history"]:
+        if h["summary"]["status"] in ("clean", "no-rsa-leaf") and h["summary"].get("rsaKex"):
+            h["summary"]["status"] = status
 
 
 def main():
@@ -316,9 +382,18 @@ def main():
         r = results[host]
         entry = data["hosts"].setdefault(host, {"history": []})
         s = summary(r)
-        for k in ("rsaKex", "pqKex"):
-            if s[k] is None and entry["history"]:  # kex probe errored: assume no change
+        for k in ("rsaKex", "pqKex", "pqCert"):
+            if s[k] is None and entry["history"]:  # probe errored: assume no change
                 s[k] = entry["history"][-1]["summary"].get(k)
+        if not s["pqCert"]:
+            del s["pqCert"]
+        prev = entry["history"][-1]["summary"] if entry["history"] else None
+        # The static-RSA probe errored and was the only one that could have seen an RSA cert:
+        # keep the previous RSA status rather than flip to RSA-free for a day.
+        if (prev and r["rsakex"] and "error" in r["rsakex"] and s["status"] in ("clean", "no-rsa-leaf")
+                and prev["status"] in ("rsa2048", "rsa-large")):
+            s["status"] = prev["status"]
+        correct_static_rsa_history(entry, s["status"])
         # Don't record transient network failures as a change.
         if s["status"] != "unreachable" and (not entry["history"] or entry["history"][-1]["summary"] != s):
             entry["history"].append({"since": now, "summary": s})
