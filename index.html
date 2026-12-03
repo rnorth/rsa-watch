@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RSA-2048 Watch</title>
+<link rel="alternate" type="application/atom+xml" title="RSA-2048 Watch: status changes" href="data/feed.xml">
 <style>
   :root {
     --bg: #fbfaf7; --fg: #1d1d1b; --muted: #6b6a66; --line: #e4e1da; --card: #fff;
@@ -180,7 +181,7 @@ fetch("data/history.json", { cache: "no-store" }).then(r => r.json()).then(d => 
   });
   const first = rows.flatMap(r => r.history.map(h => h.since)).sort()[0];
   document.getElementById("footer").innerHTML =
-    `Last run ${esc(d.lastRun)} · watching since ${esc(day(first))} · probes via <span class="mono">openssl s_client</span> from GitHub Actions.`;
+    `Last run ${esc(d.lastRun)} · watching since ${esc(day(first))} · probes via <span class="mono">openssl s_client</span> from GitHub Actions · <a href="data/feed.xml">feed of status changes</a>.`;
   render();
 }).catch(() => {
   document.getElementById("rows").innerHTML = `<tr><td colspan="8" class="dim">No data yet. The first probe run hasn't happened.</td></tr>`;
