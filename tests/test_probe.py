@@ -7,10 +7,13 @@ tested against the installed openssl's -text output.
 Run with: python3 -m unittest discover tests
 """
 import hashlib
+import json
 import re
 import socket
 import subprocess
 import sys
+import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -242,15 +245,187 @@ class PQKeyExchange(unittest.TestCase):
         self.assertNotIn(b"127.0.0.1", probe.client_hello("127.0.0.1"))  # no SNI for an IP
 
 
+def pq_pems(name):
+    return probe.PEM_RE.findall((FIXTURES / f"{name}.pem").read_text())
+
+
+def s_client_output(pems):
+    """Minimal s_client-style stdout around a served chain: what handshake() reads."""
+    return ("CONNECTED(00000003)\n---\nCertificate chain\n" + "\n".join(pems)
+            + "\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\n")
+
+
+def handshake_serving(pems):
+    def run(cmd, *args, **kw):
+        if cmd[:2] != ["openssl", "s_client"]:
+            return real_run(cmd, *args, **kw)
+        return subprocess.CompletedProcess(cmd, 0, s_client_output(pems), "")
+    with mock.patch.object(probe.subprocess, "run", run):
+        return probe.handshake("example.test", probe.PROBES["pqcert"])
+
+
+class PQCertificates(unittest.TestCase):
+    def test_pq_sig_name(self):
+        for alg in ("ML-DSA-65", "id-ml-dsa-65", "mldsa65", "2.16.840.1.101.3.4.3.18"):
+            self.assertEqual(probe.pq_sig_name(alg), "ML-DSA-65", alg)
+        self.assertEqual(probe.pq_sig_name("SLH-DSA-SHA2-128s"), "SLH-DSA")
+        self.assertEqual(probe.pq_sig_name("2.16.840.1.101.3.4.3.20"), "SLH-DSA")
+        for alg in ("rsaEncryption", "id-ecPublicKey", "ecdsa-with-SHA256", "ED25519", None):
+            self.assertIsNone(probe.pq_sig_name(alg), alg)
+
+    def test_describe_mldsa_cert(self):
+        leaf, ca = pq_pems("mldsa_chain")
+        c = probe.describe_cert(leaf)
+        self.assertEqual((c["key"], c["sig"]), ("ML-DSA-65", "ML-DSA-87"))
+        self.assertEqual(c["subject"], "pq.example.test")
+        self.assertEqual(c["issuer"], "Fixture ML-DSA CA")
+        self.assertRegex(c["notBefore"], r"^\d{4}-\d{2}-\d{2}$")
+        self.assertEqual(probe.describe_cert(ca)["key"], "ML-DSA-87")
+
+    def test_fully_pq_chain(self):
+        r = handshake_serving(pq_pems("mldsa_chain"))
+        self.assertEqual(r["key"], "ML-DSA-65")
+        self.assertTrue(r["pqChain"])
+        self.assertFalse(r["rsaInChain"])
+        self.assertEqual(r["chain"][0], "pq.example.test [ML-DSA-65, ML-DSA-87]")
+
+    def test_pq_leaf_under_ec_ca_is_not_a_pq_chain(self):
+        r = handshake_serving(pq_pems("mldsa_ec_ca"))
+        self.assertEqual(r["key"], "ML-DSA-44")
+        self.assertFalse(r["pqChain"])
+
+    def test_classical_chain_is_not_pq(self):
+        r, _ = handshake_with("ok_ec_chain")
+        self.assertFalse(r["pqChain"])
+
+
+def cert_probe(key, rsa_in_chain=False, pq_chain=False, bits=256):
+    return {"key": key, "bits": bits, "rsaInChain": rsa_in_chain, "pqChain": pq_chain, "spki": None}
+
+
+def fake_probes(**over):
+    """probe.probe() with handshakes replaced: an EC-only, RSA-free site unless overridden."""
+    ec = cert_probe("EC")
+    res = {"default": ec, "rsa": None, "ecdsa": ec, "rsakex": None, "pqcert": None, **over}
+    calls = []
+
+    def hs(host, args, retry=True):
+        name = next(k for k, v in probe.PROBES.items() if v is args)
+        calls.append(name)
+        return res[name]
+    return hs, calls
+
+
+class Status(unittest.TestCase):
+    def run_probe(self, version=(3, 5), **over):
+        hs, calls = fake_probes(**over)
+        with mock.patch.object(probe, "handshake", hs), mock.patch.object(probe, "openssl_version", lambda: version), \
+                mock.patch.object(probe, "pq_handshake", lambda h: {"group": "X25519MLKEM768"}):
+            return probe.probe("example.test"), calls
+
+    def test_rsa_free(self):
+        self.assertEqual(self.run_probe()[0]["status"], "clean")
+
+    def test_pq_only_site_is_rsa_free(self):
+        ml = cert_probe("ML-DSA-65", pq_chain=True, bits=None)
+        self.assertEqual(self.run_probe(default=ml, ecdsa=None, pqcert=ml)[0]["status"], "clean")
+
+    def test_pqcert_refusal_or_error_does_not_make_unreachable(self):
+        self.assertEqual(self.run_probe(pqcert={"error": "network"})[0]["status"], "clean")
+
+    def test_old_openssl_skips_pqcert(self):
+        r, calls = self.run_probe(version=(3, 0))
+        self.assertEqual(r["pqcert"], {"error": "openssl < 3.5"})
+        self.assertNotIn("pqcert", calls)
+        self.assertEqual(r["status"], "clean")
+
+
 class Summary(unittest.TestCase):
-    def result(self, pq):
+    def result(self, pq=None, pqcert=None):
         none = None
-        return {"status": "clean", "default": none, "rsa": none, "ecdsa": none, "rsakex": none, "pq": pq}
+        return {"status": "clean", "default": none, "rsa": none, "ecdsa": none, "rsakex": none, "pq": pq,
+                "pqcert": pqcert}
 
     def test_pq_kex(self):
         self.assertEqual(probe.summary(self.result({"group": "X25519MLKEM768"}))["pqKex"], "X25519MLKEM768")
         self.assertIs(probe.summary(self.result(None))["pqKex"], False)
         self.assertIsNone(probe.summary(self.result({"error": "timeout"}))["pqKex"])
+
+    def test_pq_cert(self):
+        s = lambda p: probe.summary(self.result(pqcert=p))["pqCert"]
+        self.assertEqual(s(cert_probe("ML-DSA-65", pq_chain=True)), "ML-DSA-65")
+        self.assertIs(s(cert_probe("ML-DSA-44", pq_chain=False)), False)  # classical CA in the chain
+        self.assertIs(s(None), False)
+        self.assertIsNone(s({"error": "openssl < 3.5"}))
+
+
+class History(unittest.TestCase):
+    """main(): what lands in history.json."""
+
+    def run_main(self, data, result):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            (d / "hosts.txt").write_text("example.test\n")
+            (d / "history.json").write_text(json.dumps(data))
+            with mock.patch.object(probe, "HOSTS_FILE", d / "hosts.txt"), \
+                    mock.patch.object(probe, "DATA_FILE", d / "history.json"), \
+                    mock.patch.object(probe, "probe", lambda h: result), \
+                    mock.patch.object(sys, "argv", ["probe.py"]), mock.patch("builtins.print"):
+                probe.main()
+            return json.loads((d / "history.json").read_text())["hosts"]["example.test"]["history"]
+
+    def result(self, pqcert):
+        ec = {**cert_probe("EC"), "chain": [], "notBefore": None}
+        return {"status": "clean", "default": ec, "rsa": None, "ecdsa": ec, "rsakex": None,
+                "pq": {"group": "X25519MLKEM768"}, "pqcert": pqcert}
+
+    def prev(self, **extra):
+        s = {"status": "clean", "default": "EC-256", "rsa": None, "ecdsa": "EC-256", "rsaKex": False,
+             "pqKex": "X25519MLKEM768", **extra}
+        return {"hosts": {"example.test": {"history": [{"since": "2026-12-01T00:00Z", "summary": s}]}}}
+
+    def test_no_pq_cert_adds_nothing(self):
+        # pqCert stays out of the summary while False, so existing history doesn't sprout a change.
+        self.assertEqual(len(self.run_main(self.prev(), self.result(None))), 1)
+
+    def test_pq_cert_appearing_is_a_change(self):
+        h = self.run_main(self.prev(), self.result({**cert_probe("ML-DSA-65", pq_chain=True), "chain": []}))
+        self.assertEqual(len(h), 2)
+        self.assertEqual(h[-1]["summary"]["pqCert"], "ML-DSA-65")
+
+    def test_pq_cert_probe_error_keeps_previous(self):
+        h = self.run_main(self.prev(pqCert="ML-DSA-65"), self.result({"error": "timeout"}))
+        self.assertEqual(len(h), 1)
+
+
+@unittest.skipUnless(probe.openssl_version() >= (3, 5), "needs OpenSSL 3.5+ for ML-DSA in TLS")
+class PQCertHandshake(unittest.TestCase):
+    """A real ML-DSA handshake against openssl s_server (runs in CI on ubuntu-latest)."""
+
+    def serve(self, d, keyspec):
+        run = lambda *c: real_run(c, capture_output=True, text=True, check=True)
+        run("openssl", "req", "-x509", "-newkey", keyspec, "-nodes", "-keyout", d / "k.pem",
+            "-out", d / "c.pem", "-days", "30", "-subj", "/CN=localhost")
+        with socket.socket() as s:
+            s.bind(("127.0.0.1", 0))
+            port = s.getsockname()[1]
+        srv = subprocess.Popen(["openssl", "s_server", "-accept", str(port), "-quiet",
+                                "-cert", d / "c.pem", "-key", d / "k.pem"],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.addCleanup(srv.terminate)
+        time.sleep(1)
+        return f"localhost:{port}"
+
+    def test_mldsa_server(self):
+        with tempfile.TemporaryDirectory() as d:
+            r = probe.handshake(self.serve(Path(d), "ML-DSA-65"), probe.PROBES["pqcert"])
+        self.assertEqual(r["key"], "ML-DSA-65")
+        self.assertTrue(r["pqChain"])
+        self.assertEqual(r["protocol"], "TLSv1.3")
+
+    def test_classical_server_refuses(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertIsNone(probe.handshake(self.serve(Path(d), "rsa:2048"), probe.PROBES["pqcert"]))
 
 
 class Helpers(unittest.TestCase):

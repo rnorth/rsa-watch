@@ -41,6 +41,8 @@
   .s-rsa2048-all { color: var(--card); background: var(--bad); }
   .s-rsa-large, .s-no-rsa-leaf { color: var(--meh); background: var(--meh-bg); }
   .s-clean { color: var(--ok); background: var(--ok-bg); }
+  .s-pq-ready { color: var(--ok); background: var(--ok-bg); box-shadow: inset 0 0 0 1.5px var(--ok); }
+  .s-quantum-safe { color: var(--card); background: var(--ok); }
   .s-unreachable { color: var(--na); background: var(--na-bg); }
   .s-kex-yes { color: var(--bad); background: var(--bad-bg); }
   .s-kex-no { color: var(--ok); background: var(--ok-bg); }
@@ -90,7 +92,11 @@
     <dt><span class="pill s-no-rsa-leaf">No RSA leaf</span></dt>
     <dd>Refuses RSA-only clients, but RSA still appears somewhere in the served chain (an RSA-signed intermediate or cross-sign).</dd>
     <dt><span class="pill s-clean">RSA-free</span></dt>
-    <dd>No RSA leaf and no RSA anywhere in the chain it serves. That's the end of RSA exposure, not quantum safety: EC certificates fall to Shor too (estimates put 256-bit curves at fewer qubits than RSA-2048), and no browser-trusted CA issues post-quantum certificates yet. Check the PQ key exchange column for whether its traffic is protected.</dd>
+    <dd>No RSA leaf and no RSA anywhere in the chain it serves. That's the end of RSA exposure, not quantum safety: EC certificates fall to Shor too (estimates put 256-bit curves at fewer qubits than RSA-2048), and no browser-trusted CA issues post-quantum certificates yet. A site that also supports PQ key exchange is shown as PQ-ready instead.</dd>
+    <dt><span class="pill s-pq-ready">PQ-ready</span></dt>
+    <dd>RSA-free, and it supports post-quantum key exchange, so traffic recorded today stays private even after a quantum computer arrives. Its certificate is still classical (EC), though, so a quantum attacker could impersonate it. This is as far as a site can get until CAs issue post-quantum certificates.</dd>
+    <dt><span class="pill s-quantum-safe">Quantum safe</span></dt>
+    <dd>PQ-ready, and it also serves a fully post-quantum certificate chain (ML-DSA or SLH-DSA keys and signatures throughout) to clients that ask for one, so both the traffic and the site's identity hold up against a quantum computer. No browser-trusted CA issues these yet, so no site can get here today. Even then, see the note below about forged certificates.</dd>
     <dt><span class="pill s-kex-yes">accepted</span> <span class="pill s-kex-no">refused</span></dt>
     <dd>Static RSA key exchange: whether the site still accepts a TLS 1.2 handshake where the client encrypts the session secret straight to the server's RSA key (cipher suites like <span class="mono">AES128-GCM-SHA256</span>, with no <span class="mono">ECDHE</span>). There is no Diffie-Hellman and so no forward secrecy: whoever factors that one long-lived key can decrypt every session they recorded, past and future. Browsers use (EC)DHE instead, where the RSA key only signs, and Chrome stopped offering static RSA in 2024, so this mostly exposes older clients. ECDHE isn't quantum-safe either (Shor breaks elliptic curves too), but an attacker would have to break each recorded session separately. Only PQ key exchange protects recorded traffic.</dd>
     <dt><span class="pill s-pq-yes">yes</span> <span class="pill s-pq-no">no</span></dt>
@@ -104,13 +110,19 @@
 </main>
 <script>
 const LABEL = { "rsa2048-all": "RSA-2048 for everyone", "rsa2048": "RSA-2048 fallback", "rsa-large": "RSA > 2048",
-  "no-rsa-leaf": "No RSA leaf", "clean": "RSA-free", "unreachable": "Unreachable" };
-const RANK = { "rsa2048-all": 0, "rsa2048": 1, "rsa-large": 2, "no-rsa-leaf": 3, "clean": 4, "unreachable": 5 };
+  "no-rsa-leaf": "No RSA leaf", "clean": "RSA-free", "pq-ready": "PQ-ready", "quantum-safe": "Quantum safe",
+  "unreachable": "Unreachable" };
+const RANK = { "rsa2048-all": 0, "rsa2048": 1, "rsa-large": 2, "no-rsa-leaf": 3, "clean": 4, "pq-ready": 5,
+  "quantum-safe": 6, "unreachable": 7 };
 // The probe's "rsa2048" covers both cases; split it by what the default (modern) client got.
-// Derived here rather than in probe.py so existing history doesn't sprout a fake change.
+// Likewise "clean" (RSA-free) becomes PQ-ready with PQ key exchange, and quantum safe with a
+// post-quantum cert too. Derived here rather than in probe.py so existing history doesn't
+// sprout a fake change. feed.py's shown() does the same.
 const shown = sm => {
   const m = /^RSA-(\d+)/.exec(sm.default || "");
-  return sm.status === "rsa2048" && m && +m[1] <= 2048 ? "rsa2048-all" : sm.status;
+  if (sm.status === "rsa2048" && m && +m[1] <= 2048) return "rsa2048-all";
+  if (sm.status === "clean" && sm.pqKex) return sm.pqCert ? "quantum-safe" : "pq-ready";
+  return sm.status;
 };
 let rows = [], sortKey = "status", sortDir = 1, open = new Set();
 
@@ -141,10 +153,10 @@ function render() {
       <td class="mono hide-sm">${esc(r.rsaIssued ?? "")}${r.rekeyed ? " 🔑" : ""}</td><td class="dim">${esc(day(r.since))}</td></tr>`;
     if (!open.has(r.host)) return main;
     const l = r.latest || {};
-    const chains = ["default", "rsa", "ecdsa", "rsakex"].map(k => l[k] && l[k].chain
+    const chains = ["default", "rsa", "ecdsa", "rsakex", "pqcert"].map(k => l[k] && l[k].chain
       ? `<h4>${k} chain${l[k].protocol ? " · " + esc(l[k].protocol) : ""}${l[k].cipher ? " · " + esc(l[k].cipher) : ""}</h4><ul>${l[k].chain.map(c => `<li class="mono">${esc(c)}</li>`).join("")}</ul>` : "").join("");
     const hist = r.history.slice().reverse().map(h =>
-      `<li><span class="mono">${esc(day(h.since))}</span> ${pill(shown(h.summary))} <span class="mono dim">default ${esc(h.summary.default ?? "—")} · rsa ${esc(h.summary.rsa ?? "—")} · ecdsa ${esc(h.summary.ecdsa ?? "—")}${"rsaKex" in h.summary ? " · static rsa kex " + (h.summary.rsaKex ? "accepted" : "refused") : ""}${h.summary.pqKex != null ? " · pq kex " + esc(pqText(h.summary.pqKex)) : ""}</span></li>`).join("");
+      `<li><span class="mono">${esc(day(h.since))}</span> ${pill(shown(h.summary))} <span class="mono dim">default ${esc(h.summary.default ?? "—")} · rsa ${esc(h.summary.rsa ?? "—")} · ecdsa ${esc(h.summary.ecdsa ?? "—")}${"rsaKex" in h.summary ? " · static rsa kex " + (h.summary.rsaKex ? "accepted" : "refused") : ""}${h.summary.pqKex != null ? " · pq kex " + esc(pqText(h.summary.pqKex)) : ""}${h.summary.pqCert ? " · pq cert " + esc(h.summary.pqCert) : ""}</span></li>`).join("");
     const keys = (r.rsaKeys || []).slice().reverse().map(k =>
       `<li class="mono">${esc(k.spki.slice(0, 16))}… RSA-${esc(k.bits)} · seen ${esc(day(k.firstSeen))} → ${esc(day(k.lastSeen))} · cert issued ${esc(k.notBefore)}</li>`).join("");
     const pq = l.pq === undefined ? "" : `<h4>pq probe</h4><ul><li class="mono">${l.pq?.group ? esc(l.pq.group) + " (TLS 1.3, picked from a PQ-only offer)" : l.pq?.error ? "error: " + esc(l.pq.error) : "refused every PQ group we offered"}</li></ul>`;
@@ -159,7 +171,9 @@ function render() {
     [n("rsa2048-all"), "RSA-2048 even for modern browsers"],
     [n("rsa2048"), "RSA-2048 as fallback"],
     [n("rsa-large") + n("no-rsa-leaf"), "partway there"],
-    [n("clean"), "fully RSA-free"],
+    [n("clean") + n("pq-ready") + n("quantum-safe"), "fully RSA-free"],
+    [n("pq-ready"), "PQ-ready"],
+    [n("quantum-safe"), "quantum safe"],
     [dropped, "dropped RSA-2048 since we started"],
     [rows.filter(r => r.rsaKex).length, "accept static RSA key exchange"],
     [rows.filter(r => r.pqKex).length, "offer post-quantum key exchange"],
