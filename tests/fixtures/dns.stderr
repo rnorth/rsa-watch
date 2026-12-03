@@ -1,0 +1,2 @@
+4027BB2C7E7F0000:error:10080002:BIO routines:BIO_lookup_ex:system lib:../crypto/bio/bio_addr.c:738:Name or service not known
+connect:errno=0
