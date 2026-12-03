@@ -281,12 +281,19 @@ def pq_handshake(host: str, retry: bool = True) -> dict | None:
     return {"group": group} if group else None
 
 
+def rsa_certs(r: dict) -> list:
+    """RSA leaves the host handed out: to the RSA-only client, and to the static-RSA one.
+    Some sites (Netflix) refuse ECDHE-RSA but still serve an RSA cert for static RSA."""
+    return [p for p in (r["rsa"], r["rsakex"]) if p and "error" not in p and p["key"] == "RSA"]
+
+
 def probe(host: str) -> dict:
     new_openssl = openssl_version() >= (3, 5)
     res = {name: handshake(host, args) if new_openssl or name not in NEEDS_OPENSSL_35 else {"error": "openssl < 3.5"}
            for name, args in PROBES.items()}
     res["pq"] = pq_handshake(host)
-    rsa, ecdsa = res["rsa"], res["ecdsa"]
+    ecdsa = res["ecdsa"]
+    rsa_bits = min(((p["bits"] or 0) for p in rsa_certs(res)), default=None)
     pqcert = res["pqcert"] if res["pqcert"] and "error" not in res["pqcert"] else None
     # One failed probe would otherwise read as "dropped that cert type", so treat the
     # whole run as unreachable (and unrecorded) unless every probe got a real answer.
@@ -295,9 +302,9 @@ def probe(host: str) -> dict:
     certs = [res[k] for k in ("default", "rsa", "ecdsa")]
     if any(r and "error" in r for r in certs) or all(r is None for r in certs):
         status = "unreachable"
-    elif rsa and rsa["key"] == "RSA" and (rsa["bits"] or 0) <= 2048:
+    elif rsa_bits is not None and rsa_bits <= 2048:
         status = "rsa2048"          # still hands out RSA-2048 to anyone who asks
-    elif rsa and rsa["key"] == "RSA":
+    elif rsa_bits is not None:
         status = "rsa-large"        # RSA, but bigger than 2048
     elif (ecdsa or pqcert) and not (ecdsa or pqcert)["rsaInChain"]:
         status = "clean"            # no RSA leaf, and an RSA-free chain (shown as "RSA-free")
@@ -327,8 +334,8 @@ def summary(r: dict) -> dict:
 def track_rsa_key(entry: dict, r: dict, now: str):
     """Log each distinct RSA leaf key a host has served. Keys are matched against all
     previously seen ones, so a CDN alternating between two known keys adds nothing."""
-    rsa = r["rsa"]
-    if r["status"] == "unreachable" or not rsa or rsa["key"] != "RSA" or not rsa["spki"]:
+    rsa = next(iter(rsa_certs(r)), None)  # the RSA-only probe's, else the static-RSA one's
+    if r["status"] == "unreachable" or not rsa or not rsa["spki"]:
         return
     keys = entry.setdefault("rsaKeys", [])
     k = next((k for k in keys if k["spki"] == rsa["spki"]), None)
@@ -337,6 +344,18 @@ def track_rsa_key(entry: dict, r: dict, now: str):
         keys.append(k)
     k["lastSeen"] = now
     k["notBefore"] = rsa["notBefore"]
+
+
+def correct_static_rsa_history(entry: dict, status: str):
+    """Until static-RSA certs counted towards the status, a site whose only RSA cert came with
+    static RSA key exchange (Netflix) was recorded as RSA-free or No RSA leaf. Accepting static
+    RSA needs an RSA cert, so give those entries the RSA status seen now, instead of logging a
+    change that never happened. (The key size back then isn't known; today's is assumed.)"""
+    if status not in ("rsa2048", "rsa-large"):
+        return
+    for h in entry["history"]:
+        if h["summary"]["status"] in ("clean", "no-rsa-leaf") and h["summary"].get("rsaKex"):
+            h["summary"]["status"] = status
 
 
 def main():
@@ -368,6 +387,13 @@ def main():
                 s[k] = entry["history"][-1]["summary"].get(k)
         if not s["pqCert"]:
             del s["pqCert"]
+        prev = entry["history"][-1]["summary"] if entry["history"] else None
+        # The static-RSA probe errored and was the only one that could have seen an RSA cert:
+        # keep the previous RSA status rather than flip to RSA-free for a day.
+        if (prev and r["rsakex"] and "error" in r["rsakex"] and s["status"] in ("clean", "no-rsa-leaf")
+                and prev["status"] in ("rsa2048", "rsa-large")):
+            s["status"] = prev["status"]
+        correct_static_rsa_history(entry, s["status"])
         # Don't record transient network failures as a change.
         if s["status"] != "unreachable" and (not entry["history"] or entry["history"][-1]["summary"] != s):
             entry["history"].append({"since": now, "summary": s})

@@ -333,6 +333,20 @@ class Status(unittest.TestCase):
     def test_pqcert_refusal_or_error_does_not_make_unreachable(self):
         self.assertEqual(self.run_probe(pqcert={"error": "network"})[0]["status"], "clean")
 
+    def test_rsa_cert_only_for_static_rsa_still_counts(self):
+        # Netflix: refuses the ECDHE-RSA client, but serves RSA-2048 for static RSA key exchange.
+        r, _ = self.run_probe(rsakex=cert_probe("RSA", rsa_in_chain=True, bits=2048))
+        self.assertEqual(r["status"], "rsa2048")
+        r, _ = self.run_probe(rsakex=cert_probe("RSA", rsa_in_chain=True, bits=4096))
+        self.assertEqual(r["status"], "rsa-large")
+
+    def test_smallest_rsa_key_decides(self):
+        r, _ = self.run_probe(rsa=cert_probe("RSA", True, bits=4096), rsakex=cert_probe("RSA", True, bits=2048))
+        self.assertEqual(r["status"], "rsa2048")
+
+    def test_static_rsa_error_is_ignored_for_status(self):
+        self.assertEqual(self.run_probe(rsakex={"error": "timeout"})[0]["status"], "clean")
+
     def test_old_openssl_skips_pqcert(self):
         r, calls = self.run_probe(version=(3, 0))
         self.assertEqual(r["pqcert"], {"error": "openssl < 3.5"})
@@ -363,6 +377,15 @@ class History(unittest.TestCase):
     """main(): what lands in history.json."""
 
     def run_main(self, data, result):
+        return self.run_main_entry(data, result)["history"]
+
+    def result(self, pqcert=None, rsakex=None, status="clean"):
+        ec = {**cert_probe("EC"), "chain": [], "notBefore": None}
+        return {"status": status, "default": ec, "rsa": None, "ecdsa": ec, "rsakex": rsakex,
+                "pq": {"group": "X25519MLKEM768"}, "pqcert": pqcert}
+
+    def run_main_entry(self, data, result):
+        """Run main() on one host with history `data` and probe result `result`; returns its entry."""
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)
             (d / "hosts.txt").write_text("example.test\n")
@@ -372,12 +395,29 @@ class History(unittest.TestCase):
                     mock.patch.object(probe, "probe", lambda h: result), \
                     mock.patch.object(sys, "argv", ["probe.py"]), mock.patch("builtins.print"):
                 probe.main()
-            return json.loads((d / "history.json").read_text())["hosts"]["example.test"]["history"]
+            return json.loads((d / "history.json").read_text())["hosts"]["example.test"]
 
-    def result(self, pqcert):
-        ec = {**cert_probe("EC"), "chain": [], "notBefore": None}
-        return {"status": "clean", "default": ec, "rsa": None, "ecdsa": ec, "rsakex": None,
-                "pq": {"group": "X25519MLKEM768"}, "pqcert": pqcert}
+    def static_rsa_cert(self):
+        return {**cert_probe("RSA", rsa_in_chain=True, bits=2048), "chain": [], "notBefore": "2026-11-01",
+                "spki": "ab" * 32}
+
+    def test_static_rsa_only_site_history_is_corrected_not_changed(self):
+        # Recorded as RSA-free before static-RSA certs counted; now seen as RSA-2048.
+        prev = self.prev(rsaKex=True)
+        prev["hosts"]["example.test"]["history"].insert(0, {"since": "2026-11-29T00:00Z",
+                                                            "summary": {**prev["hosts"]["example.test"]["history"][0]["summary"], "pqKex": None}})
+        e = self.run_main_entry(prev, self.result(rsakex=self.static_rsa_cert(), status="rsa2048"))
+        self.assertEqual([h["summary"]["status"] for h in e["history"]], ["rsa2048", "rsa2048"])  # no new entry
+        self.assertEqual(e["rsaKeys"][0]["spki"], "ab" * 32)  # its RSA key is tracked too
+
+    def test_static_rsa_error_keeps_rsa_status(self):
+        h = self.run_main(self.prev(status="rsa2048", rsaKex=True), self.result(rsakex={"error": "timeout"}))
+        self.assertEqual(len(h), 1)
+        self.assertEqual(h[0]["summary"]["status"], "rsa2048")
+
+    def test_sites_that_refuse_static_rsa_stay_rsa_free(self):
+        h = self.run_main(self.prev(), self.result())
+        self.assertEqual([x["summary"]["status"] for x in h], ["clean"])
 
     def prev(self, **extra):
         s = {"status": "clean", "default": "EC-256", "rsa": None, "ecdsa": "EC-256", "rsaKex": False,

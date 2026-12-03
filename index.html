@@ -86,7 +86,7 @@
     <dt><span class="pill s-rsa2048-all">RSA-2048 for everyone</span></dt>
     <dd>Even a modern browser gets an RSA key of 2048 bits or fewer. No EC certificate in front at all.</dd>
     <dt><span class="pill s-rsa2048">RSA-2048 fallback</span></dt>
-    <dd>Modern clients get an EC certificate, but an RSA-2048 one is still handed to any client that only speaks RSA. In a world where RSA-2048 falls, that cert is forgeable.</dd>
+    <dd>Modern clients get an EC certificate, but an RSA-2048 one is still handed to clients that only speak RSA. A few sites refuse the RSA-only client above but still serve an RSA cert for static RSA key exchange; that counts too. In a world where RSA-2048 falls, that cert is forgeable.</dd>
     <dt><span class="pill s-rsa-large">RSA &gt; 2048</span></dt>
     <dd>RSA is still on offer, but with a bigger key. Buys time against classical attacks, not against Shor.</dd>
     <dt><span class="pill s-no-rsa-leaf">No RSA leaf</span></dt>
@@ -199,11 +199,13 @@ fetch("data/history.json", { cache: "no-store" }).then(r => r.json()).then(d => 
     const status = e.latest?.status === "unreachable" ? "unreachable" : shown(cur.summary);
     // Re-keyed = the key served now isn't the first one we saw, appeared in the last 30 days, and its
     // cert was issued after we started watching (so a CDN's long-standing second key doesn't count).
-    const keys = e.rsaKeys || [], curKey = keys.find(k => k.spki === e.latest?.rsa?.spki);
+    // The RSA leaf served now: to the RSA-only client, else for static RSA (as probe.py's rsa_certs()).
+    const rsaLeaf = [e.latest?.rsa, e.latest?.rsakex].find(p => p?.key === "RSA");
+    const keys = e.rsaKeys || [], curKey = keys.find(k => k.spki === rsaLeaf?.spki);
     const rekeyed = !!curKey && curKey !== keys[0] && Date.parse(d.lastRun) - Date.parse(curKey.firstSeen) < 30 * DAY_MS
       && curKey.notBefore >= day(keys[0].firstSeen);
     return { host, status, since, default: cur.summary.default, rsa: cur.summary.rsa, ecdsa: cur.summary.ecdsa,
-      rsaKex: cur.summary.rsaKex, pqKex: cur.summary.pqKex, rsaIssued: e.latest?.rsa?.key === "RSA" ? e.latest.rsa.notBefore : undefined, rekeyed, rsaKeys: keys, history: e.history, latest: e.latest };
+      rsaKex: cur.summary.rsaKex, pqKex: cur.summary.pqKex, rsaIssued: rsaLeaf?.notBefore, rekeyed, rsaKeys: keys, history: e.history, latest: e.latest };
   });
   const first = rows.flatMap(r => r.history.map(h => h.since)).sort()[0];
   document.getElementById("footer").innerHTML =
