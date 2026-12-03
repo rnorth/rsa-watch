@@ -11,11 +11,23 @@ For each host we do four handshakes with the openssl CLI:
 The signature_algorithms extension (TLS 1.2 and 1.3) plus the TLS 1.2 cipher
 list steer the server's certificate selection, so a dual-cert server answers
 each probe with the matching cert, and an RSA-only server fails the ecdsa probe.
+
+Plus one probe that doesn't use openssl:
+  pq      - a TLS 1.3 ClientHello offering only post-quantum hybrid key exchange
+            groups (ML-KEM), sent over a plain socket. OpenSSL only learned these
+            groups in 3.5 and the runners have 3.0, so we build the hello ourselves.
+            It carries an empty key_share, so a server that supports one of the
+            groups must answer with a HelloRetryRequest naming it, and we never
+            need to do any ML-KEM maths. One that doesn't support them sends an alert.
 """
 import base64
 import hashlib
+import ipaddress
 import json
+import os
 import re
+import socket
+import struct
 import subprocess
 import sys
 import time
@@ -40,6 +52,13 @@ PROBES = {
     "ecdsa": ["-sigalgs", ECDSA_SIGALGS, "-cipher", "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305"],
     "rsakex": ["-tls1_2", "-cipher", "AES128-GCM-SHA256:AES256-GCM-SHA384:AES128-SHA256:AES256-SHA256:AES128-SHA:AES256-SHA"],
 }
+
+# Hybrid post-quantum key exchange groups (draft-ietf-tls-ecdhe-mlkem), as code point -> name.
+PQ_GROUPS = {0x11EC: "X25519MLKEM768", 0x11EB: "SecP256r1MLKEM768", 0x11ED: "SecP384r1MLKEM1024"}
+# A HelloRetryRequest is a ServerHello with this fixed "random" (RFC 8446 4.1.3).
+HRR_RANDOM = hashlib.sha256(b"HelloRetryRequest").digest()
+TLS13_CIPHERS = [0x1301, 0x1302, 0x1303]
+TLS13_SIGALGS = [0x0403, 0x0503, 0x0603, 0x0807, 0x0804, 0x0805, 0x0806, 0x0401, 0x0501, 0x0601]
 
 PEM_RE = re.compile(r"-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----", re.S)
 PUBKEY_RE = re.compile(r"-----BEGIN PUBLIC KEY-----(.*?)-----END PUBLIC KEY-----", re.S)
@@ -117,12 +136,121 @@ def handshake(host: str, extra: list, retry: bool = True) -> dict | None:
     }
 
 
+def _vec(size: int, b: bytes) -> bytes:
+    """A TLS variable-length vector: length in `size` bytes, then the bytes."""
+    return len(b).to_bytes(size, "big") + b
+
+
+def _u16s(xs) -> bytes:
+    return b"".join(struct.pack("!H", x) for x in xs)
+
+
+def client_hello(name: str, groups=tuple(PQ_GROUPS)) -> bytes:
+    """A TLS 1.3-only ClientHello record offering just `groups`, with an empty key_share."""
+    def ext(t, body):
+        return struct.pack("!H", t) + _vec(2, body)
+    exts = [
+        ext(43, _vec(1, _u16s([0x0304]))),      # supported_versions: TLS 1.3 only
+        ext(10, _vec(2, _u16s(groups))),        # supported_groups
+        ext(51, _vec(2, b"")),                  # key_share: none, so the server must pick via HRR
+        ext(13, _vec(2, _u16s(TLS13_SIGALGS))), # signature_algorithms
+    ]
+    try:
+        ipaddress.ip_address(name)
+    except ValueError:
+        exts.insert(0, ext(0, _vec(2, b"\x00" + _vec(2, name.encode("idna")))))  # server_name
+    body = (b"\x03\x03" + os.urandom(32) + _vec(1, os.urandom(32)) + _vec(2, _u16s(TLS13_CIPHERS))
+            + b"\x01\x00" + _vec(2, b"".join(exts)))
+    return b"\x16\x03\x01" + _vec(2, b"\x01" + _vec(3, body))
+
+
+def first_message(raw: bytes):
+    """Pick the server's first word out of the bytes it has sent so far:
+    ("alert", description), ("handshake", first handshake message), ("garbage", None)
+    if it isn't speaking TLS, or None if more bytes are needed."""
+    hs, i = b"", 0
+    while len(raw) >= i + 5:
+        typ, ln = raw[i], int.from_bytes(raw[i + 3:i + 5], "big")
+        if typ not in (21, 22) or raw[i + 1] != 3:
+            return ("garbage", None)
+        frag = raw[i + 5:i + 5 + ln]
+        if len(frag) < ln:
+            return None
+        i += 5 + ln
+        if typ == 21:
+            return ("alert", frag[1] if len(frag) > 1 else None)
+        hs += frag
+        if len(hs) >= 4 and len(hs) >= 4 + int.from_bytes(hs[1:4], "big"):
+            return ("handshake", hs[:4 + int.from_bytes(hs[1:4], "big")])
+    return None
+
+
+def pq_group(msg: bytes) -> str | None:
+    """The PQ group a TLS 1.3 ServerHello (or HelloRetryRequest) settles on, else None."""
+    try:
+        if msg[0] != 2:
+            return None
+        p = 4 + 2 + 32                     # header, legacy_version, random
+        p += 1 + msg[p] + 2 + 1            # session id, cipher suite, compression
+        end = p + 2 + int.from_bytes(msg[p:p + 2], "big")
+        p += 2
+        version = group = None
+        while p + 4 <= end:
+            t, ln = struct.unpack("!HH", msg[p:p + 4])
+            body = msg[p + 4:p + 4 + ln]
+            p += 4 + ln
+            if t == 43:
+                version = int.from_bytes(body[:2], "big")
+            elif t == 51:                  # HRR: selected_group. ServerHello: the share's group.
+                group = int.from_bytes(body[:2], "big")
+        return PQ_GROUPS.get(group) if version == 0x0304 else None
+    except (IndexError, struct.error):
+        return None
+
+
+def pq_exchange(sock, name: str) -> tuple[bytes, tuple | None]:
+    """Send the PQ-only hello and read until the server's first message (or EOF)."""
+    sock.sendall(client_hello(name))
+    raw = b""
+    while (msg := first_message(raw)) is None:
+        chunk = sock.recv(16384)
+        if not chunk:
+            break
+        raw += chunk
+    return raw, msg
+
+
+def pq_handshake(host: str, retry: bool = True) -> dict | None:
+    """Will the server do a post-quantum hybrid key exchange? {"group": name} if so,
+    None if it refused (alert, hung up, or no TLS 1.3), {"error": ...} if the network
+    got in the way. Same rules as handshake() for telling those apart."""
+    name, _, port = host.partition(":")
+    try:
+        sock = socket.create_connection((name, int(port or 443)), timeout=TIMEOUT)
+    except TimeoutError:
+        return {"error": "timeout"}
+    except OSError:
+        return {"error": "network"}  # DNS, connection refused...
+    try:
+        with sock:
+            _, msg = pq_exchange(sock, name)
+    except TimeoutError:
+        return {"error": "timeout"}
+    except ConnectionResetError:  # reset after reading our hello: retry once, then call it a refusal
+        return pq_handshake(host, retry=False) if retry else None
+    except OSError:
+        return {"error": "network"}
+    group = pq_group(msg[1]) if msg and msg[0] == "handshake" else None
+    return {"group": group} if group else None
+
+
 def probe(host: str) -> dict:
     res = {name: handshake(host, args) for name, args in PROBES.items()}
+    res["pq"] = pq_handshake(host)
     rsa, ecdsa = res["rsa"], res["ecdsa"]
     # One failed probe would otherwise read as "dropped that cert type", so treat the
     # whole run as unreachable (and unrecorded) unless every probe got a real answer.
-    # (rsakex is left out: a box that silently drops static-RSA hellos would never be reachable.)
+    # (rsakex and pq are left out: a box that silently drops those hellos would never be reachable.)
     certs = [res[k] for k in ("default", "rsa", "ecdsa")]
     if any(r and "error" in r for r in certs) or all(r is None for r in certs):
         status = "unreachable"
@@ -144,7 +272,9 @@ def summary(r: dict) -> dict:
     return {"status": r["status"], **{k: s(r[k]) for k in ("default", "rsa", "ecdsa")},
             # Accepted or not (None = probe errored); the negotiated cipher stays in "latest"
             # so a cipher swap isn't a "change".
-            "rsaKex": None if r["rsakex"] and "error" in r["rsakex"] else bool(r["rsakex"])}
+            "rsaKex": None if r["rsakex"] and "error" in r["rsakex"] else bool(r["rsakex"]),
+            # PQ hybrid group the server agreed to, False if it refused, None if the probe errored.
+            "pqKex": None if r["pq"] and "error" in r["pq"] else (r["pq"] or {}).get("group", False)}
 
 
 def track_rsa_key(entry: dict, r: dict, now: str):
@@ -186,8 +316,9 @@ def main():
         r = results[host]
         entry = data["hosts"].setdefault(host, {"history": []})
         s = summary(r)
-        if s["rsaKex"] is None and entry["history"]:  # kex probe errored: assume no change
-            s["rsaKex"] = entry["history"][-1]["summary"].get("rsaKex")
+        for k in ("rsaKex", "pqKex"):
+            if s[k] is None and entry["history"]:  # kex probe errored: assume no change
+                s[k] = entry["history"][-1]["summary"].get(k)
         # Don't record transient network failures as a change.
         if s["status"] != "unreachable" and (not entry["history"] or entry["history"][-1]["summary"] != s):
             entry["history"].append({"since": now, "summary": s})

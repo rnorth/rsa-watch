@@ -4,7 +4,8 @@
 One entry per change in a host's status, as the page shows it (so "rsa2048" is split
 into "RSA-2048 for everyone" and "RSA-2048 fallback", like index.html does). A host's
 first history entry is when we started watching it, not a change, so it gets no entry.
-Changes that leave the status alone (an ECDSA probe flapping, rsaKex toggling) are left
+A site switching post-quantum key exchange on or off (pqKex) also gets an entry. Other
+changes that leave the status alone (an ECDSA probe flapping, rsaKex toggling) are left
 out to keep the feed quiet.
 """
 import json
@@ -28,16 +29,27 @@ def shown(summary: dict) -> str:
     return "rsa2048-all" if summary["status"] == "rsa2048" and m and int(m.group(1)) <= 2048 else summary["status"]
 
 
+def pq_label(group) -> str:
+    return f"PQ key exchange ({group})" if group else "no PQ key exchange"
+
+
 def changes(data: dict) -> list:
     out = []
     for host, entry in data["hosts"].items():
-        prev = None
+        prev = prev_pq = None
         for h in entry.get("history", []):
-            cur = shown(h["summary"])
+            cur, pq = shown(h["summary"]), h["summary"].get("pqKex")
             if prev is not None and cur != prev:
-                out.append({"host": host, "since": h["since"], "from": prev, "to": cur, "summary": h["summary"]})
+                out.append({"host": host, "since": h["since"], "kind": "status",
+                            "title": f"{LABEL.get(prev, prev)} → {LABEL.get(cur, cur)}", "summary": h["summary"]})
+            # None = not probed yet (older entries) or never answered: no change to report.
+            if prev_pq is not None and pq is not None and pq != prev_pq:
+                out.append({"host": host, "since": h["since"], "kind": "pq",
+                            "title": f"{pq_label(prev_pq)} → {pq_label(pq)}", "summary": h["summary"]})
             prev = cur
-    out.sort(key=lambda c: (c["since"], c["host"]), reverse=True)
+            if pq is not None:
+                prev_pq = pq
+    out.sort(key=lambda c: (c["since"], c["host"], c["kind"]), reverse=True)
     return out[:MAX_ENTRIES]
 
 
@@ -53,12 +65,16 @@ def render(data: dict) -> str:
     updated = entries[0]["since"] if entries else min(all_since, default="1970-01-01T00:00Z")
     items = []
     for c in entries:
-        title = f'{c["host"]}: {LABEL.get(c["from"], c["from"])} → {LABEL.get(c["to"], c["to"])}'
+        title = f'{c["host"]}: {c["title"]}'
         s = c["summary"]
         body = (f'default {s.get("default") or "refused"} · rsa {s.get("rsa") or "refused"} · '
                 f'ecdsa {s.get("ecdsa") or "refused"}')
+        if s.get("pqKex") is not None:
+            body += f' · pq kex {s["pqKex"] or "no"}'
+        # Status entries keep their original ids, so feed readers don't see them as new.
+        tag = f'tag:rnorth.github.io,2026:rsa-watch/{c["host"]}/{c["since"]}' + ("/pq" if c["kind"] == "pq" else "")
         items.append(f"""  <entry>
-    <id>{escape(f'tag:rnorth.github.io,2026:rsa-watch/{c["host"]}/{c["since"]}')}</id>
+    <id>{escape(tag)}</id>
     <title>{escape(title)}</title>
     <updated>{atom_time(c["since"])}</updated>
     <link href="{escape(SITE)}"/>

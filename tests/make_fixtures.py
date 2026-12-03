@@ -14,8 +14,19 @@ output is real openssl output without depending on any outside host:
 Each fixture is saved as <name>.stdout and <name>.stderr. Run from anywhere:
     python3 tests/make_fixtures.py
 Timeouts aren't captured: probe.py sees those as subprocess.TimeoutExpired.
+
+The PQ key exchange probe doesn't use openssl s_client, so for it we save the raw
+bytes the server sent back to probe.py's own ClientHello, as <name>.bin:
+
+  pq_hrr       Go TLS server (supports X25519MLKEM768): HelloRetryRequest picking it
+  pq_no_group  openssl s_server (3.0, no ML-KEM): handshake_failure alert
+  pq_tls12     openssl s_server limited to TLS 1.2: protocol_version alert
+
+pq_hrr needs Go 1.24+ (`go run tests/pq_server.go`); it's skipped if go isn't installed.
 """
+import shutil
 import socket
+import sys
 import struct
 import subprocess
 import tempfile
@@ -23,7 +34,10 @@ import threading
 import time
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent / "fixtures"
+HERE = Path(__file__).resolve().parent
+OUT = HERE / "fixtures"
+sys.path.insert(0, str(HERE.parent))
+import probe  # noqa: E402
 
 
 def run(*cmd, **kw):
@@ -45,6 +59,13 @@ def s_server(port, *args):
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(1)
     return p
+
+
+def save_pq(name, port):
+    with socket.create_connection(("127.0.0.1", port), timeout=15) as sock:
+        raw, msg = probe.pq_exchange(sock, "localhost")
+    assert msg and msg[0] != "garbage", (name, raw)
+    (OUT / f"{name}.bin").write_bytes(raw)
 
 
 def free_port():
@@ -74,6 +95,14 @@ def main():
             save("ok_rsa", s_client(port))
             save("refused", s_client(port, "-sigalgs", "ecdsa_secp256r1_sha256",
                                      "-cipher", "ECDHE-ECDSA-AES128-GCM-SHA256"))
+            save_pq("pq_no_group", port)
+        finally:
+            srv.terminate()
+
+        port = free_port()
+        srv = s_server(port, "-cert", d / "rsa.crt", "-key", d / "rsa.key", "-tls1_2")
+        try:
+            save_pq("pq_tls12", port)
         finally:
             srv.terminate()
 
@@ -99,6 +128,17 @@ def main():
         t.start()
         save("reset", s_client(port))
         t.join()
+
+    if shutil.which("go"):
+        port = free_port()
+        srv = subprocess.Popen(["go", "run", HERE / "pq_server.go", str(port)], stdout=subprocess.PIPE, text=True)
+        try:
+            srv.stdout.readline()  # "ready"
+            save_pq("pq_hrr", port)
+        finally:
+            srv.terminate()
+    else:
+        print("go not found: leaving pq_hrr fixture as it is", file=sys.stderr)
 
     save("conn_refused", s_client(free_port()))
     save("dns", s_client(443, host="nonexistent.invalid"))

@@ -21,7 +21,7 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--fg);
     font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+  main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
   h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.02em; }
   .sub { color: var(--muted); margin: 0 0 24px; }
   .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 28px; }
@@ -44,6 +44,8 @@
   .s-unreachable { color: var(--na); background: var(--na-bg); }
   .s-kex-yes { color: var(--bad); background: var(--bad-bg); }
   .s-kex-no { color: var(--ok); background: var(--ok-bg); }
+  .s-pq-yes { color: var(--ok); background: var(--ok-bg); }
+  .s-pq-no { color: var(--meh); background: var(--meh-bg); }
   .dim { color: var(--muted); }
   .detail td { background: var(--bg); font-size: 13px; }
   .detail h4 { margin: 4px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
@@ -59,7 +61,7 @@
 <body>
 <main>
   <h1>RSA-2048 Watch</h1>
-  <p class="sub">Which big sites still hand out an RSA-2048 certificate to anyone who asks, and when they finally stopped. Probed daily.</p>
+  <p class="sub">Which big sites still hand out an RSA-2048 certificate to anyone who asks, and when they finally stopped. Also which ones already protect connections with post-quantum key exchange. Probed daily.</p>
 
   <div class="tiles" id="tiles"></div>
 
@@ -71,10 +73,11 @@
       <th data-k="rsa">RSA-only client</th>
       <th data-k="ecdsa" class="hide-sm">ECDSA-only client</th>
       <th data-k="rsaKex">RSA key exchange</th>
+      <th data-k="pqKex">PQ key exchange</th>
       <th data-k="rsaIssued" class="hide-sm">RSA cert issued</th>
       <th data-k="since">Since</th>
     </tr></thead>
-    <tbody id="rows"><tr><td colspan="8" class="dim">Loading…</td></tr></tbody>
+    <tbody id="rows"><tr><td colspan="9" class="dim">Loading…</td></tr></tbody>
   </table>
 
   <dl class="legend">
@@ -90,6 +93,8 @@
     <dd>No RSA leaf and no RSA anywhere in the chain it serves. 🎉</dd>
     <dt><span class="pill s-kex-yes">accepted</span> <span class="pill s-kex-no">refused</span></dt>
     <dd>RSA key exchange: whether the site still accepts a TLS 1.2 handshake with static-RSA key exchange (no forward secrecy). If it does, anyone who recorded that traffic and later factors the key can decrypt it.</dd>
+    <dt><span class="pill s-pq-yes">yes</span> <span class="pill s-pq-no">no</span></dt>
+    <dd>PQ key exchange: whether the site agrees to a TLS 1.3 handshake using a hybrid post-quantum key exchange (ML-KEM combined with X25519 or a NIST curve, e.g. <span class="mono">X25519MLKEM768</span>, which current Chrome, Firefox and Safari offer). With it, recorded traffic stays safe even once RSA and elliptic curves fall to a quantum computer. Hover for the group. Certificates are a separate problem: no browser-trusted CA issues post-quantum certificates yet, so the cert columns above are about how exposed a site is until they do.</dd>
     <dt>RSA cert issued · 🔑</dt>
     <dd>Issue date of the RSA certificate. 🔑 marks a site that started serving a new RSA key in the last 30 days. A wave of those would be the tell that something spooked people.</dd>
   </dl>
@@ -115,29 +120,35 @@ const day = t => t ? t.slice(0, 10) : "";
 const probeText = p => p ? esc(p) : `<span class="dim">refused</span>`;
 const kexPill = c => c === undefined ? `<span class="dim">—</span>`
   : c ? `<span class="pill s-kex-yes">accepted</span>` : `<span class="pill s-kex-no">refused</span>`;
+const pqPill = g => g == null ? `<span class="dim">—</span>`
+  : g ? `<span class="pill s-pq-yes" title="${esc(g)}">yes</span>` : `<span class="pill s-pq-no">no</span>`;
+const pqText = g => g ? g : "no";
 const DAY_MS = 86400000;
+// Sort values for columns that aren't plain strings: status by rank, PQ yes > no > not yet probed.
+const SORT = { status: r => RANK[r.status], pqKex: r => r.pqKex ? 2 : r.pqKex === false ? 1 : 0 };
 
 function render() {
   rows.sort((a, b) => {
-    const av = sortKey === "status" ? RANK[a.status] : a[sortKey] ?? "";
-    const bv = sortKey === "status" ? RANK[b.status] : b[sortKey] ?? "";
+    const av = SORT[sortKey] ? SORT[sortKey](a) : a[sortKey] ?? "";
+    const bv = SORT[sortKey] ? SORT[sortKey](b) : b[sortKey] ?? "";
     return (av > bv ? 1 : av < bv ? -1 : a.host.localeCompare(b.host)) * sortDir;
   });
   document.getElementById("rows").innerHTML = rows.map(r => {
     const main = `<tr data-h="${esc(r.host)}">
       <td class="host">${esc(r.host)}</td><td>${pill(r.status)}</td>
       <td class="mono hide-sm">${probeText(r.default)}</td><td class="mono">${probeText(r.rsa)}</td>
-      <td class="mono hide-sm">${probeText(r.ecdsa)}</td><td>${kexPill(r.rsaKex)}</td>
+      <td class="mono hide-sm">${probeText(r.ecdsa)}</td><td>${kexPill(r.rsaKex)}</td><td>${pqPill(r.pqKex)}</td>
       <td class="mono hide-sm">${esc(r.rsaIssued ?? "")}${r.rekeyed ? " 🔑" : ""}</td><td class="dim">${esc(day(r.since))}</td></tr>`;
     if (!open.has(r.host)) return main;
     const l = r.latest || {};
     const chains = ["default", "rsa", "ecdsa", "rsakex"].map(k => l[k] && l[k].chain
       ? `<h4>${k} chain${l[k].protocol ? " · " + esc(l[k].protocol) : ""}${l[k].cipher ? " · " + esc(l[k].cipher) : ""}</h4><ul>${l[k].chain.map(c => `<li class="mono">${esc(c)}</li>`).join("")}</ul>` : "").join("");
     const hist = r.history.slice().reverse().map(h =>
-      `<li><span class="mono">${esc(day(h.since))}</span> ${pill(shown(h.summary))} <span class="mono dim">default ${esc(h.summary.default ?? "—")} · rsa ${esc(h.summary.rsa ?? "—")} · ecdsa ${esc(h.summary.ecdsa ?? "—")}${"rsaKex" in h.summary ? " · rsa kex " + (h.summary.rsaKex ? "accepted" : "refused") : ""}</span></li>`).join("");
+      `<li><span class="mono">${esc(day(h.since))}</span> ${pill(shown(h.summary))} <span class="mono dim">default ${esc(h.summary.default ?? "—")} · rsa ${esc(h.summary.rsa ?? "—")} · ecdsa ${esc(h.summary.ecdsa ?? "—")}${"rsaKex" in h.summary ? " · rsa kex " + (h.summary.rsaKex ? "accepted" : "refused") : ""}${h.summary.pqKex != null ? " · pq kex " + esc(pqText(h.summary.pqKex)) : ""}</span></li>`).join("");
     const keys = (r.rsaKeys || []).slice().reverse().map(k =>
       `<li class="mono">${esc(k.spki.slice(0, 16))}… RSA-${esc(k.bits)} · seen ${esc(day(k.firstSeen))} → ${esc(day(k.lastSeen))} · cert issued ${esc(k.notBefore)}</li>`).join("");
-    return main + `<tr class="detail"><td colspan="8">${chains}<h4>History</h4><ul>${hist}</ul>${keys ? `<h4>RSA keys seen (SPKI SHA-256)</h4><ul>${keys}</ul>` : ""}
+    const pq = l.pq === undefined ? "" : `<h4>pq probe</h4><ul><li class="mono">${l.pq?.group ? esc(l.pq.group) + " (TLS 1.3, picked from a PQ-only offer)" : l.pq?.error ? "error: " + esc(l.pq.error) : "refused every PQ group we offered"}</li></ul>`;
+    return main + `<tr class="detail"><td colspan="9">${chains}${pq}<h4>History</h4><ul>${hist}</ul>${keys ? `<h4>RSA keys seen (SPKI SHA-256)</h4><ul>${keys}</ul>` : ""}
       <span class="dim">Last checked ${esc(l.checked)}</span></td></tr>`;
   }).join("");
 
@@ -151,6 +162,7 @@ function render() {
     [n("clean"), "fully RSA-free"],
     [dropped, "dropped RSA-2048 since we started"],
     [rows.filter(r => r.rsaKex).length, "accept RSA key exchange"],
+    [rows.filter(r => r.pqKex).length, "offer post-quantum key exchange"],
     [rows.filter(r => r.rekeyed).length, "new RSA key in last 30 days"],
   ].map(([v, t]) => `<div class="tile"><b>${v}</b><span>${t}</span></div>`).join("");
 }
@@ -177,14 +189,14 @@ fetch("data/history.json", { cache: "no-store" }).then(r => r.json()).then(d => 
     const rekeyed = !!curKey && curKey !== keys[0] && Date.parse(d.lastRun) - Date.parse(curKey.firstSeen) < 30 * DAY_MS
       && curKey.notBefore >= day(keys[0].firstSeen);
     return { host, status, since, default: cur.summary.default, rsa: cur.summary.rsa, ecdsa: cur.summary.ecdsa,
-      rsaKex: cur.summary.rsaKex, rsaIssued: e.latest?.rsa?.key === "RSA" ? e.latest.rsa.notBefore : undefined, rekeyed, rsaKeys: keys, history: e.history, latest: e.latest };
+      rsaKex: cur.summary.rsaKex, pqKex: cur.summary.pqKex, rsaIssued: e.latest?.rsa?.key === "RSA" ? e.latest.rsa.notBefore : undefined, rekeyed, rsaKeys: keys, history: e.history, latest: e.latest };
   });
   const first = rows.flatMap(r => r.history.map(h => h.since)).sort()[0];
   document.getElementById("footer").innerHTML =
-    `Last run ${esc(d.lastRun)} · watching since ${esc(day(first))} · probes via <span class="mono">openssl s_client</span> from GitHub Actions · <a href="data/feed.xml">feed of status changes</a>.`;
+    `Last run ${esc(d.lastRun)} · watching since ${esc(day(first))} · probes via <span class="mono">openssl s_client</span> (and a hand-built TLS 1.3 hello for PQ) from GitHub Actions · <a href="data/feed.xml">feed of status changes</a>.`;
   render();
 }).catch(() => {
-  document.getElementById("rows").innerHTML = `<tr><td colspan="8" class="dim">No data yet. The first probe run hasn't happened.</td></tr>`;
+  document.getElementById("rows").innerHTML = `<tr><td colspan="9" class="dim">No data yet. The first probe run hasn't happened.</td></tr>`;
 });
 </script>
 </body>
