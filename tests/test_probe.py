@@ -1,4 +1,4 @@
-"""Check probe.py's reading of openssl output against captured fixtures.
+"""Check probe.py's reading of openssl output (and raw TLS replies) against captured fixtures.
 
 `openssl s_client` is replaced by the fixtures in tests/fixtures/ (regenerate with
 tests/make_fixtures.py); `openssl x509` still runs for real, so describe_cert() is
@@ -8,6 +8,7 @@ Run with: python3 -m unittest discover tests
 """
 import hashlib
 import re
+import socket
 import subprocess
 import sys
 import unittest
@@ -143,6 +144,113 @@ class DescribeCert(unittest.TestCase):
         # s_client prints "v:NotBefore: Nov 30 23:06:21 2026 GMT" above each cert.
         m = re.search(r"v:NotBefore: (.+?GMT)", fixture("ok_rsa")[0])
         self.assertEqual(probe.describe_cert(pems("ok_rsa")[0])["notBefore"], probe.iso_date(m.group(1)))
+
+
+class FakeSocket:
+    """Stands in for a connected socket: replays a .bin fixture, `step` bytes per recv()."""
+
+    def __init__(self, data, step=16384, exc=None):
+        self.data, self.step, self.exc, self.sent = data, step, exc, b""
+
+    def sendall(self, b):
+        self.sent += b
+
+    def recv(self, n):
+        if self.exc:
+            raise self.exc
+        chunk, self.data = self.data[:min(n, self.step)], self.data[min(n, self.step):]
+        return chunk
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        pass
+
+
+def pq_with(*replies):
+    """Run pq_handshake against a series of connections; each reply is fixture bytes,
+    a FakeSocket, or an exception for create_connection to raise."""
+    replies, socks = list(replies), []
+
+    def connect(addr, timeout=None):
+        r = replies.pop(0)
+        if isinstance(r, Exception):
+            raise r
+        socks.append(r if isinstance(r, FakeSocket) else FakeSocket(r))
+        return socks[-1]
+    with mock.patch.object(probe.socket, "create_connection", connect):
+        return probe.pq_handshake("example.test"), socks
+
+
+def pq_fixture(name):
+    return (FIXTURES / f"{name}.bin").read_bytes()
+
+
+class PQKeyExchange(unittest.TestCase):
+    def test_hello_retry_request_naming_mlkem_is_pq(self):
+        r, socks = pq_with(pq_fixture("pq_hrr"))
+        self.assertEqual(r, {"group": "X25519MLKEM768"})
+        self.assertEqual(socks[0].sent[:1], b"\x16")  # sent a handshake record
+
+    def test_reply_split_across_reads(self):
+        r, _ = pq_with(FakeSocket(pq_fixture("pq_hrr"), step=1))
+        self.assertEqual(r, {"group": "X25519MLKEM768"})
+
+    def test_handshake_failure_alert_is_refusal(self):
+        self.assertIsNone(pq_with(pq_fixture("pq_no_group"))[0])
+
+    def test_tls12_only_server_is_refusal(self):
+        self.assertIsNone(pq_with(pq_fixture("pq_tls12"))[0])
+
+    def test_hang_up_is_refusal(self):
+        self.assertIsNone(pq_with(b"")[0])
+
+    def test_non_tls_reply_is_refusal(self):
+        self.assertIsNone(pq_with(b"HTTP/1.1 400 Bad Request\r\n\r\n")[0])
+
+    def test_reset_is_retried_once_then_counts_as_refusal(self):
+        r, socks = pq_with(FakeSocket(b"", exc=ConnectionResetError()), FakeSocket(b"", exc=ConnectionResetError()))
+        self.assertIsNone(r)
+        self.assertEqual(len(socks), 2)
+
+    def test_reset_then_success_uses_the_retry(self):
+        r, _ = pq_with(FakeSocket(b"", exc=ConnectionResetError()), pq_fixture("pq_hrr"))
+        self.assertEqual(r, {"group": "X25519MLKEM768"})
+
+    def test_connect_failures_are_errors(self):
+        self.assertEqual(pq_with(ConnectionRefusedError())[0], {"error": "network"})
+        self.assertEqual(pq_with(socket.gaierror())[0], {"error": "network"})
+        self.assertEqual(pq_with(TimeoutError())[0], {"error": "timeout"})
+        self.assertEqual(pq_with(FakeSocket(b"", exc=TimeoutError()))[0], {"error": "timeout"})
+
+    def test_server_hello_with_classical_group_is_not_pq(self):
+        # Swap the HRR's selected group (last two bytes) for x25519.
+        msg = probe.first_message(pq_fixture("pq_hrr"))[1]
+        self.assertEqual(probe.pq_group(msg), "X25519MLKEM768")
+        self.assertIsNone(probe.pq_group(msg[:-2] + b"\x00\x1d"))
+        self.assertIsNone(probe.pq_group(msg[:20]))  # truncated: no crash
+
+    def test_client_hello_offers_only_pq_groups_and_no_key_shares(self):
+        hello = probe.client_hello("example.test")
+        self.assertEqual(hello[:3], b"\x16\x03\x01")
+        self.assertEqual(int.from_bytes(hello[3:5], "big"), len(hello) - 5)
+        self.assertIn(b"example.test", hello)
+        groups = probe._vec(2, probe._u16s(probe.PQ_GROUPS))
+        self.assertIn(b"\x00\x0a" + probe._vec(2, groups), hello)   # supported_groups
+        self.assertIn(b"\x00\x33\x00\x02\x00\x00", hello)          # key_share, empty list
+        self.assertNotIn(b"127.0.0.1", probe.client_hello("127.0.0.1"))  # no SNI for an IP
+
+
+class Summary(unittest.TestCase):
+    def result(self, pq):
+        none = None
+        return {"status": "clean", "default": none, "rsa": none, "ecdsa": none, "rsakex": none, "pq": pq}
+
+    def test_pq_kex(self):
+        self.assertEqual(probe.summary(self.result({"group": "X25519MLKEM768"}))["pqKex"], "X25519MLKEM768")
+        self.assertIs(probe.summary(self.result(None))["pqKex"], False)
+        self.assertIsNone(probe.summary(self.result({"error": "timeout"}))["pqKex"])
 
 
 class Helpers(unittest.TestCase):

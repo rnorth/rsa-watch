@@ -1,16 +1,17 @@
 # RSA-2048 Watch
 
-A tiny GitHub Pages site tracking which major sites still present RSA-2048 certificates, and when they stop.
+A tiny GitHub Pages site tracking which major sites still present RSA-2048 certificates, and when they stop. Also which ones support post-quantum (hybrid ML-KEM) key exchange.
 
 - `probe.py` runs four TLS handshakes per host with `openssl s_client`: a default client, an RSA-only client, an ECDSA-only client (steered with `-sigalgs` and TLS 1.2 cipher lists), and a TLS 1.2 client offering only static-RSA key exchange. It records:
   - the leaf key type/size and whether RSA appears anywhere in the served chain
   - whether static-RSA key exchange is accepted (no forward secrecy, so recorded traffic is exposed if the key is factored)
   - each distinct RSA leaf key (SPKI SHA-256) with first/last seen and cert `notBefore`, so a wave of re-keying shows up
+- It also sends one TLS 1.3 ClientHello of its own, offering only the hybrid post-quantum groups (`X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`), and records which one the server picks (`pqKex`), or `false` if it refuses. OpenSSL only supports these groups from 3.5 and the runners have 3.0, so `probe.py` builds the hello itself in Python. It sends no key shares, so a server that supports a group has to name it in a HelloRetryRequest; no ML-KEM code is needed, and the handshake stops there. "PQ ready" here means key exchange only: recorded traffic is safe from a future quantum computer. No browser-trusted CA issues post-quantum certificates yet, so the certificate side is still tracked as RSA vs EC.
 - A host only counts as "refused" for a probe if TLS actually failed. DNS/connect errors or timeouts mark the whole run `unreachable`, which isn't recorded.
 - `.github/workflows/probe.yml` runs it daily and commits `data/history.json`. History only gets a new entry when something changes, so it stays small. (The file still changes, and is committed, every run, because of the last-checked timestamps.)
-- `feed.py` turns the history into `data/feed.xml`, an Atom feed with one entry per status change, so you can follow changes in a feed reader. The workflow rebuilds it after each probe.
+- `feed.py` turns the history into `data/feed.xml`, an Atom feed with one entry per status change (and per site switching PQ key exchange on or off), so you can follow changes in a feed reader. The workflow rebuilds it after each probe.
 - `index.html` is a static page that reads the JSON.
-- `tests/` checks how `probe.py` reads `openssl s_client` and `openssl x509` output, using captured `s_client` output in `tests/fixtures/` (regenerate with `python3 tests/make_fixtures.py`, which runs everything against localhost). Run with `python3 -m unittest discover tests`; `.github/workflows/test.yml` runs them on pushes and PRs.
+- `tests/` checks how `probe.py` reads `openssl s_client` and `openssl x509` output, using captured `s_client` output and raw server replies to the PQ hello in `tests/fixtures/` (regenerate with `python3 tests/make_fixtures.py`, which runs everything against localhost; the PQ-capable server is `tests/pq_server.go`, so that fixture needs Go 1.24+). Run with `python3 -m unittest discover tests`; `.github/workflows/test.yml` runs them on pushes and PRs.
 
 Add sites to `hosts.txt`. Run locally with `python3 probe.py` (or `python3 probe.py example.com` for a one-off check, which prints results without touching `data/`).
 
