@@ -20,7 +20,7 @@ SITE = "https://rnorth.github.io/rsa-watch/"
 MAX_ENTRIES = 100
 
 LABEL = {"rsa2048-all": "RSA-2048 for everyone", "rsa2048": "RSA-2048 fallback", "rsa-large": "RSA > 2048",
-         "no-rsa-leaf": "No RSA leaf", "clean": "Clean"}
+         "no-rsa-leaf": "No RSA leaf", "clean": "RSA-free"}
 
 
 def shown(summary: dict) -> str:

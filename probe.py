@@ -259,7 +259,7 @@ def probe(host: str) -> dict:
     elif rsa and rsa["key"] == "RSA":
         status = "rsa-large"        # RSA, but bigger than 2048
     elif ecdsa and not ecdsa["rsaInChain"]:
-        status = "clean"            # no RSA leaf, and an RSA-free chain
+        status = "clean"            # no RSA leaf, and an RSA-free chain (shown as "RSA-free")
     else:
         status = "no-rsa-leaf"      # no RSA leaf, but RSA still somewhere in the chain
     return {"status": status, **res}

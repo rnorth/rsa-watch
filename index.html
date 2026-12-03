@@ -89,8 +89,8 @@
     <dd>RSA is still on offer, but with a bigger key. Buys time against classical attacks, not against Shor.</dd>
     <dt><span class="pill s-no-rsa-leaf">No RSA leaf</span></dt>
     <dd>Refuses RSA-only clients, but RSA still appears somewhere in the served chain (an RSA-signed intermediate or cross-sign).</dd>
-    <dt><span class="pill s-clean">Clean</span></dt>
-    <dd>No RSA leaf and no RSA anywhere in the chain it serves. 🎉</dd>
+    <dt><span class="pill s-clean">RSA-free</span></dt>
+    <dd>No RSA leaf and no RSA anywhere in the chain it serves. That's the end of RSA exposure, not quantum safety: EC certificates fall to Shor too (estimates put 256-bit curves at fewer qubits than RSA-2048), and no browser-trusted CA issues post-quantum certificates yet. Check the PQ key exchange column for whether its traffic is protected.</dd>
     <dt><span class="pill s-kex-yes">accepted</span> <span class="pill s-kex-no">refused</span></dt>
     <dd>Static RSA key exchange: whether the site still accepts a TLS 1.2 handshake where the client encrypts the session secret straight to the server's RSA key (cipher suites like <span class="mono">AES128-GCM-SHA256</span>, with no <span class="mono">ECDHE</span>). There is no Diffie-Hellman and so no forward secrecy: whoever factors that one long-lived key can decrypt every session they recorded, past and future. Browsers use (EC)DHE instead, where the RSA key only signs, and Chrome stopped offering static RSA in 2024, so this mostly exposes older clients. ECDHE isn't quantum-safe either (Shor breaks elliptic curves too), but an attacker would have to break each recorded session separately. Only PQ key exchange protects recorded traffic.</dd>
     <dt><span class="pill s-pq-yes">yes</span> <span class="pill s-pq-no">no</span></dt>
@@ -104,7 +104,7 @@
 </main>
 <script>
 const LABEL = { "rsa2048-all": "RSA-2048 for everyone", "rsa2048": "RSA-2048 fallback", "rsa-large": "RSA > 2048",
-  "no-rsa-leaf": "No RSA leaf", "clean": "Clean", "unreachable": "Unreachable" };
+  "no-rsa-leaf": "No RSA leaf", "clean": "RSA-free", "unreachable": "Unreachable" };
 const RANK = { "rsa2048-all": 0, "rsa2048": 1, "rsa-large": 2, "no-rsa-leaf": 3, "clean": 4, "unreachable": 5 };
 // The probe's "rsa2048" covers both cases; split it by what the default (modern) client got.
 // Derived here rather than in probe.py so existing history doesn't sprout a fake change.
