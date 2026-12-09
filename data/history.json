@@ -25,7 +25,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 2048,
      "chain": [
@@ -70,7 +70,7 @@
     {
      "bits": 2048,
      "firstSeen": "2026-11-29T21:58Z",
-     "lastSeen": "2026-12-08T14:42Z",
+     "lastSeen": "2026-12-09T17:04Z",
      "notBefore": "2026-11-28",
      "spki": "6d8e59d33f7097b7dd24b81367d0af555c3c26ce897d9b669bb6236004b58634"
     }
@@ -101,7 +101,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 256,
      "chain": [
@@ -176,7 +176,7 @@
     {
      "bits": 2048,
      "firstSeen": "2026-11-29T21:58Z",
-     "lastSeen": "2026-12-08T14:42Z",
+     "lastSeen": "2026-12-09T17:04Z",
      "notBefore": "2026-11-03",
      "spki": "0bdf29313ed254e5e1842057420bfd4c3e0ab0f0e30946b1c65bf51cceb0e2df"
     }
@@ -207,7 +207,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 2048,
      "chain": [
@@ -265,7 +265,7 @@
     {
      "bits": 2048,
      "firstSeen": "2026-11-29T21:58Z",
-     "lastSeen": "2026-12-08T14:42Z",
+     "lastSeen": "2026-12-09T17:04Z",
      "notBefore": "2026-09-20",
      "spki": "c4a3031c85572ffeab6c607e578ee1bcd4183b814903de3c690f9be68269055e"
     }
@@ -296,7 +296,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 256,
      "chain": [
@@ -373,7 +373,7 @@
     {
      "bits": 2048,
      "firstSeen": "2026-11-29T21:58Z",
-     "lastSeen": "2026-12-08T14:42Z",
+     "lastSeen": "2026-12-09T17:04Z",
      "notBefore": "2026-11-03",
      "spki": "2abdcd509504ee14f01b6a6685e4ca7ba1c814ff8a4f23152f5fca05ed91297e"
     }
@@ -404,7 +404,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 256,
      "chain": [
@@ -479,7 +479,7 @@
     {
      "bits": 2048,
      "firstSeen": "2026-11-29T21:58Z",
-     "lastSeen": "2026-12-08T14:42Z",
+     "lastSeen": "2026-12-09T17:04Z",
      "notBefore": "2026-11-19",
      "spki": "98045ab61d6ea28a50c417f0284350f0ebffad33ea54e8674cd87d932bd422f6"
     }
@@ -510,7 +510,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 256,
      "chain": [
@@ -585,7 +585,7 @@
     {
      "bits": 2048,
      "firstSeen": "2026-11-29T21:58Z",
-     "lastSeen": "2026-12-08T14:42Z",
+     "lastSeen": "2026-12-09T17:04Z",
      "notBefore": "2026-11-16",
      "spki": "38685e9f79e87bd6f73aeee8c0b0784f4d9f3ebffad1cbf1ef37d06e26770224"
     }
@@ -606,7 +606,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 256,
      "chain": [
@@ -683,7 +683,7 @@
     {
      "bits": 2048,
      "firstSeen": "2026-12-03T10:25Z",
-     "lastSeen": "2026-12-08T14:42Z",
+     "lastSeen": "2026-12-09T17:04Z",
      "notBefore": "2026-11-13",
      "spki": "1e7db60c827a36ddd5a8ba5e9f9d161835af359ce8f52df606a3e1885910bf01"
     }
@@ -714,7 +714,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 2048,
      "chain": [
@@ -774,7 +774,7 @@
     {
      "bits": 2048,
      "firstSeen": "2026-11-29T21:58Z",
-     "lastSeen": "2026-12-08T14:42Z",
+     "lastSeen": "2026-12-09T17:04Z",
      "notBefore": "2026-08-21",
      "spki": "7f48066ac28dfcc475f942dd46d0cfad017fa5c60ae46bfdb654a483d3b31362"
     }
@@ -805,7 +805,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 256,
      "chain": [
@@ -880,7 +880,7 @@
     {
      "bits": 2048,
      "firstSeen": "2026-11-29T21:58Z",
-     "lastSeen": "2026-12-08T14:42Z",
+     "lastSeen": "2026-12-09T17:04Z",
      "notBefore": "2026-11-18",
      "spki": "e47d3cbd6058425feae882d12de47b57621be76dacb52508363ea20e6a9e636f"
     }
@@ -911,7 +911,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 256,
      "chain": [
@@ -988,7 +988,7 @@
     {
      "bits": 2048,
      "firstSeen": "2026-11-29T21:58Z",
-     "lastSeen": "2026-12-08T14:42Z",
+     "lastSeen": "2026-12-09T17:04Z",
      "notBefore": "2026-11-08",
      "spki": "39c0ecbecc2599da4904a6811e10f46198cd08c4f44b07a1b6b0842e1028c398"
     }
@@ -1019,7 +1019,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 256,
      "chain": [
@@ -1109,7 +1109,7 @@
     {
      "bits": 2048,
      "firstSeen": "2026-11-29T21:58Z",
-     "lastSeen": "2026-12-08T14:42Z",
+     "lastSeen": "2026-12-09T17:04Z",
      "notBefore": "2026-11-03",
      "spki": "a76bf805e8d47ae2f75aaea9d2ddc7d009d5d6986536c342b98c324d14291391"
     }
@@ -1140,7 +1140,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 256,
      "chain": [
@@ -1150,11 +1150,11 @@
      "cipher": "TLS_CHACHA20_POLY1305_SHA256",
      "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
      "key": "EC",
-     "notBefore": "2026-09-16",
+     "notBefore": "2026-09-17",
      "pqChain": false,
      "protocol": "TLSv1.3",
      "rsaInChain": true,
-     "spki": "0194d9a8c762d5856219cef4ee7baeea182d6a60c9bdc2693021df8195235ab4"
+     "spki": "91c0e44c11f682a67f6022eac9c0fe6e64654f462dc20e4048e574fc1377b1a1"
     },
     "ecdsa": {
      "bits": 256,
@@ -1165,11 +1165,11 @@
      "cipher": "TLS_CHACHA20_POLY1305_SHA256",
      "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
      "key": "EC",
-     "notBefore": "2026-09-16",
+     "notBefore": "2026-09-17",
      "pqChain": false,
      "protocol": "TLSv1.3",
      "rsaInChain": true,
-     "spki": "0194d9a8c762d5856219cef4ee7baeea182d6a60c9bdc2693021df8195235ab4"
+     "spki": "91c0e44c11f682a67f6022eac9c0fe6e64654f462dc20e4048e574fc1377b1a1"
     },
     "pq": {
      "group": "X25519MLKEM768"
@@ -1184,11 +1184,11 @@
      "cipher": "TLS_CHACHA20_POLY1305_SHA256",
      "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
      "key": "RSA",
-     "notBefore": "2026-09-16",
+     "notBefore": "2026-09-17",
      "pqChain": false,
      "protocol": "TLSv1.3",
      "rsaInChain": true,
-     "spki": "4e04e9a50fb3bfe5570c200d2ca380a44050def54a291b9b79304afbdfd1ef34"
+     "spki": "f652e5ad7da6919f79b185c54c450ea3df4219892ce7968c231ccb8a785d88da"
     },
     "rsakex": {
      "bits": 2048,
@@ -1200,11 +1200,11 @@
      "cipher": "AES128-GCM-SHA256",
      "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
      "key": "RSA",
-     "notBefore": "2026-09-16",
+     "notBefore": "2026-09-17",
      "pqChain": false,
      "protocol": "TLSv1.2",
      "rsaInChain": true,
-     "spki": "4e04e9a50fb3bfe5570c200d2ca380a44050def54a291b9b79304afbdfd1ef34"
+     "spki": "f652e5ad7da6919f79b185c54c450ea3df4219892ce7968c231ccb8a785d88da"
     },
     "status": "rsa2048"
    },
@@ -1264,6 +1264,13 @@
      "lastSeen": "2026-12-08T14:42Z",
      "notBefore": "2026-09-16",
      "spki": "4e04e9a50fb3bfe5570c200d2ca380a44050def54a291b9b79304afbdfd1ef34"
+    },
+    {
+     "bits": 2048,
+     "firstSeen": "2026-12-09T17:04Z",
+     "lastSeen": "2026-12-09T17:04Z",
+     "notBefore": "2026-09-17",
+     "spki": "f652e5ad7da6919f79b185c54c450ea3df4219892ce7968c231ccb8a785d88da"
     }
    ]
   },
@@ -1292,7 +1299,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 256,
      "chain": [
@@ -1367,7 +1374,7 @@
     {
      "bits": 2048,
      "firstSeen": "2026-11-29T21:58Z",
-     "lastSeen": "2026-12-08T14:42Z",
+     "lastSeen": "2026-12-09T17:04Z",
      "notBefore": "2026-11-03",
      "spki": "d8f88b07cc0ad0b233fde0d3b085de0651cb9fb8106dc3242435debb146048cb"
     }
@@ -1398,7 +1405,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 256,
      "chain": [
@@ -1485,7 +1492,7 @@
     {
      "bits": 4096,
      "firstSeen": "2026-11-30T14:02Z",
-     "lastSeen": "2026-12-08T14:42Z",
+     "lastSeen": "2026-12-09T17:04Z",
      "notBefore": "2026-11-30",
      "spki": "db6ab1fb775d810458fc4b43a79471cc87adfe68f3799ad6eb58a30ead56d4ea"
     }
@@ -1516,7 +1523,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 256,
      "chain": [
@@ -1591,7 +1598,7 @@
     {
      "bits": 2048,
      "firstSeen": "2026-11-29T21:58Z",
-     "lastSeen": "2026-12-08T14:42Z",
+     "lastSeen": "2026-12-09T17:04Z",
      "notBefore": "2026-11-03",
      "spki": "d8f88b07cc0ad0b233fde0d3b085de0651cb9fb8106dc3242435debb146048cb"
     }
@@ -1622,7 +1629,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 2048,
      "chain": [
@@ -1679,7 +1686,7 @@
     {
      "bits": 2048,
      "firstSeen": "2026-11-29T21:58Z",
-     "lastSeen": "2026-12-08T14:42Z",
+     "lastSeen": "2026-12-09T17:04Z",
      "notBefore": "2025-11-26",
      "spki": "e48a820556ff683b771b6a75d2fb34f5f197cd9b872a594ad1b1c97ddb73ac5d"
     }
@@ -1710,7 +1717,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 2048,
      "chain": [
@@ -1755,7 +1762,7 @@
     {
      "bits": 2048,
      "firstSeen": "2026-11-29T21:58Z",
-     "lastSeen": "2026-12-08T14:42Z",
+     "lastSeen": "2026-12-09T17:04Z",
      "notBefore": "2026-10-22",
      "spki": "efa4d33538edd13a1367cbca026026418d54f8ff97f4fdceaa025c31bd53a02b"
     }
@@ -1786,22 +1793,22 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 2048,
      "chain": [
       "stamp2.login.microsoftonline.com [RSA-2048, sha384WithRSAEncryption]",
-      "Microsoft TLS G2 RSA CA OCSP 16 [RSA-4096, sha384WithRSAEncryption]",
+      "Microsoft TLS G2 RSA CA OCSP 02 [RSA-4096, sha384WithRSAEncryption]",
       "Microsoft TLS RSA Root G2 [RSA-4096, sha384WithRSAEncryption]"
      ],
      "cipher": "TLS_AES_256_GCM_SHA384",
-     "issuer": "Microsoft TLS G2 RSA CA OCSP 16",
+     "issuer": "Microsoft TLS G2 RSA CA OCSP 02",
      "key": "RSA",
-     "notBefore": "2026-11-30",
+     "notBefore": "2026-12-05",
      "pqChain": false,
      "protocol": "TLSv1.3",
      "rsaInChain": true,
-     "spki": "e29b4f1ad56abee8f229bb9b0bf5ae89b5da31ec9dabc28923b4843bebbad073"
+     "spki": "9d41cb801877b005a7b86ae0c5b0912582ba32a73d4018c3f66a4c8992016207"
     },
     "ecdsa": null,
     "pq": null,
@@ -1815,11 +1822,11 @@
      "cipher": "TLS_AES_256_GCM_SHA384",
      "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
      "key": "RSA",
-     "notBefore": "2026-11-30",
+     "notBefore": "2026-12-05",
      "pqChain": false,
      "protocol": "TLSv1.3",
      "rsaInChain": true,
-     "spki": "13d05ac6da9c3263ae7aa3dff54891039103a0cf48e75a4d29273d3b3bc2dd4e"
+     "spki": "cf45296566c35769c223c66b0e9c672b143dbe9cd6124bce0b0671a0e7d1bdf5"
     },
     "rsakex": {
      "bits": 2048,
@@ -1830,11 +1837,11 @@
      "cipher": "AES256-GCM-SHA384",
      "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
      "key": "RSA",
-     "notBefore": "2026-11-30",
+     "notBefore": "2026-12-05",
      "pqChain": false,
      "protocol": "TLSv1.2",
      "rsaInChain": true,
-     "spki": "13d05ac6da9c3263ae7aa3dff54891039103a0cf48e75a4d29273d3b3bc2dd4e"
+     "spki": "cf45296566c35769c223c66b0e9c672b143dbe9cd6124bce0b0671a0e7d1bdf5"
     },
     "status": "rsa2048"
    },
@@ -1901,6 +1908,13 @@
      "lastSeen": "2026-12-08T14:42Z",
      "notBefore": "2026-11-30",
      "spki": "13d05ac6da9c3263ae7aa3dff54891039103a0cf48e75a4d29273d3b3bc2dd4e"
+    },
+    {
+     "bits": 2048,
+     "firstSeen": "2026-12-09T17:04Z",
+     "lastSeen": "2026-12-09T17:04Z",
+     "notBefore": "2026-12-05",
+     "spki": "cf45296566c35769c223c66b0e9c672b143dbe9cd6124bce0b0671a0e7d1bdf5"
     }
    ]
   },
@@ -1929,7 +1943,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 2048,
      "chain": [
@@ -1983,7 +1997,7 @@
     {
      "bits": 2048,
      "firstSeen": "2026-12-08T14:42Z",
-     "lastSeen": "2026-12-08T14:42Z",
+     "lastSeen": "2026-12-09T17:04Z",
      "notBefore": "2026-12-07",
      "spki": "ec2a471be2eccb85039fba93601a0e85b4b9cdb6015322df8bf10534cce58f48"
     }
@@ -2014,7 +2028,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 256,
      "chain": [
@@ -2076,7 +2090,7 @@
     {
      "bits": 2048,
      "firstSeen": "2026-12-08T14:42Z",
-     "lastSeen": "2026-12-08T14:42Z",
+     "lastSeen": "2026-12-09T17:04Z",
      "notBefore": "2026-12-07",
      "spki": "d55491b89be04548584829e8c8d8553136a96edd54e2113060d40818d2111968"
     }
@@ -2107,7 +2121,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 2048,
      "chain": [
@@ -2197,7 +2211,7 @@
     {
      "bits": 2048,
      "firstSeen": "2026-11-29T21:58Z",
-     "lastSeen": "2026-12-08T14:42Z",
+     "lastSeen": "2026-12-09T17:04Z",
      "notBefore": "2026-10-04",
      "spki": "6fee17028496f4805169e33bbd363455fd6f782720e6957c87282b3f3e243eeb"
     }
@@ -2228,7 +2242,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 256,
      "chain": [
@@ -2303,7 +2317,7 @@
     {
      "bits": 2048,
      "firstSeen": "2026-11-29T21:58Z",
-     "lastSeen": "2026-12-08T14:42Z",
+     "lastSeen": "2026-12-09T17:04Z",
      "notBefore": "2026-11-14",
      "spki": "28ddd341826ae91e4602c8fc7be6bb4e0afe58b37b333138ee285264f3bce364"
     }
@@ -2449,7 +2463,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 2048,
      "chain": [
@@ -2489,10 +2503,9 @@
      "bits": 2048,
      "chain": [
       "paypal.com [RSA-2048, sha256WithRSAEncryption]",
-      "DigiCert Global G2 TLS RSA SHA256 2020 CA1 [RSA-2048, sha256WithRSAEncryption]",
-      "DigiCert Global Root G2 [RSA-2048, sha256WithRSAEncryption]"
+      "DigiCert Global G2 TLS RSA SHA256 2020 CA1 [RSA-2048, sha256WithRSAEncryption]"
      ],
-     "cipher": "TLS_AES_256_GCM_SHA384",
+     "cipher": "TLS_AES_128_GCM_SHA256",
      "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
      "key": "RSA",
      "notBefore": "2026-09-24",
@@ -2508,7 +2521,7 @@
     {
      "bits": 2048,
      "firstSeen": "2026-11-29T21:58Z",
-     "lastSeen": "2026-12-08T14:42Z",
+     "lastSeen": "2026-12-09T17:04Z",
      "notBefore": "2026-09-24",
      "spki": "9cce69132a986f120266c20c5787c21c42cdddf7b97a4165fedaed9790969186"
     }
@@ -2529,7 +2542,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 2048,
      "chain": [
@@ -2586,7 +2599,7 @@
     {
      "bits": 2048,
      "firstSeen": "2026-12-08T14:42Z",
-     "lastSeen": "2026-12-08T14:42Z",
+     "lastSeen": "2026-12-09T17:04Z",
      "notBefore": "2026-12-08",
      "spki": "731bc99e567f0f31adbb2c5fe99ce72f8696114cb216d2060553898e121c37c6"
     }
@@ -2617,7 +2630,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 256,
      "chain": [
@@ -2690,7 +2703,7 @@
     {
      "bits": 2048,
      "firstSeen": "2026-11-29T21:58Z",
-     "lastSeen": "2026-12-08T14:42Z",
+     "lastSeen": "2026-12-09T17:04Z",
      "notBefore": "2026-10-23",
      "spki": "862534a412bc34b38538ab4b6025dde687603ee846bf6c4a0710b92d55c42d47"
     }
@@ -2718,10 +2731,21 @@
       "rsaKex": false,
       "status": "no-rsa-leaf"
      }
+    },
+    {
+     "since": "2026-12-09T17:04Z",
+     "summary": {
+      "default": "EC-256*",
+      "ecdsa": "EC-256*",
+      "pqKex": "X25519MLKEM768",
+      "rsa": null,
+      "rsaKex": false,
+      "status": "no-rsa-leaf"
+     }
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 256,
      "chain": [
@@ -2756,7 +2780,9 @@
      "rsaInChain": true,
      "spki": "ce88c808e9145dcbcece013c6bf420bed02e7bd0a1ecd6704bd07eea62bcbb24"
     },
-    "pq": null,
+    "pq": {
+     "group": "X25519MLKEM768"
+    },
     "pqcert": null,
     "rsa": null,
     "rsakex": null,
@@ -2827,62 +2853,103 @@
       "rsaKex": true,
       "status": "rsa2048"
      }
+    },
+    {
+     "since": "2026-12-09T17:04Z",
+     "summary": {
+      "default": "RSA-2048*",
+      "ecdsa": "RSA-2048*",
+      "pqKex": "X25519MLKEM768",
+      "rsa": "RSA-2048*",
+      "rsaKex": true,
+      "status": "rsa2048"
+     }
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 2048,
      "chain": [
       "www.amazon.com [RSA-2048, sha256WithRSAEncryption]",
-      "GeoTrust TLS RSA CA G1 [RSA-2048, sha256WithRSAEncryption]",
-      "DigiCert Global Root G2 [RSA-2048, sha256WithRSAEncryption]"
+      "Amazon RSA 2048 M04 [RSA-2048, sha256WithRSAEncryption]",
+      "Amazon Root CA 1 [RSA-2048, sha256WithRSAEncryption]"
      ],
      "cipher": "TLS_AES_128_GCM_SHA256",
-     "issuer": "GeoTrust TLS RSA CA G1",
+     "issuer": "Amazon RSA 2048 M04",
      "key": "RSA",
-     "notBefore": "2026-09-05",
+     "notBefore": "2026-01-19",
      "pqChain": false,
      "protocol": "TLSv1.3",
      "rsaInChain": true,
-     "spki": "16a25380e6df43e0af92daa91854722963fe9bd9f3eacb56a86d2f676a6e2e90"
+     "spki": "c71b4ed4ea9a0bc5c1d6fa46c7da26a710c4fe5390b13fe56decd08fa6cf7497"
     },
-    "ecdsa": null,
+    "ecdsa": {
+     "bits": 2048,
+     "chain": [
+      "www.amazon.com [RSA-2048, sha256WithRSAEncryption]",
+      "Amazon RSA 2048 M04 [RSA-2048, sha256WithRSAEncryption]",
+      "Amazon Root CA 1 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_128_GCM_SHA256",
+     "issuer": "Amazon RSA 2048 M04",
+     "key": "RSA",
+     "notBefore": "2026-01-19",
+     "pqChain": false,
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "c71b4ed4ea9a0bc5c1d6fa46c7da26a710c4fe5390b13fe56decd08fa6cf7497"
+    },
     "pq": {
      "group": "X25519MLKEM768"
     },
-    "pqcert": null,
+    "pqcert": {
+     "bits": 2048,
+     "chain": [
+      "www.amazon.com [RSA-2048, sha256WithRSAEncryption]",
+      "Amazon RSA 2048 M04 [RSA-2048, sha256WithRSAEncryption]",
+      "Amazon Root CA 1 [RSA-2048, sha256WithRSAEncryption]"
+     ],
+     "cipher": "TLS_AES_128_GCM_SHA256",
+     "issuer": "Amazon RSA 2048 M04",
+     "key": "RSA",
+     "notBefore": "2026-01-19",
+     "pqChain": false,
+     "protocol": "TLSv1.3",
+     "rsaInChain": true,
+     "spki": "c71b4ed4ea9a0bc5c1d6fa46c7da26a710c4fe5390b13fe56decd08fa6cf7497"
+    },
     "rsa": {
      "bits": 2048,
      "chain": [
       "www.amazon.com [RSA-2048, sha256WithRSAEncryption]",
-      "GeoTrust TLS RSA CA G1 [RSA-2048, sha256WithRSAEncryption]",
-      "DigiCert Global Root G2 [RSA-2048, sha256WithRSAEncryption]"
+      "Amazon RSA 2048 M04 [RSA-2048, sha256WithRSAEncryption]",
+      "Amazon Root CA 1 [RSA-2048, sha256WithRSAEncryption]"
      ],
      "cipher": "TLS_AES_128_GCM_SHA256",
-     "issuer": "GeoTrust TLS RSA CA G1",
+     "issuer": "Amazon RSA 2048 M04",
      "key": "RSA",
-     "notBefore": "2026-09-05",
+     "notBefore": "2026-01-19",
      "pqChain": false,
      "protocol": "TLSv1.3",
      "rsaInChain": true,
-     "spki": "16a25380e6df43e0af92daa91854722963fe9bd9f3eacb56a86d2f676a6e2e90"
+     "spki": "c71b4ed4ea9a0bc5c1d6fa46c7da26a710c4fe5390b13fe56decd08fa6cf7497"
     },
     "rsakex": {
      "bits": 2048,
      "chain": [
       "www.amazon.com [RSA-2048, sha256WithRSAEncryption]",
-      "GeoTrust TLS RSA CA G1 [RSA-2048, sha256WithRSAEncryption]",
-      "DigiCert Global Root G2 [RSA-2048, sha256WithRSAEncryption]"
+      "Amazon RSA 2048 M04 [RSA-2048, sha256WithRSAEncryption]",
+      "Amazon Root CA 1 [RSA-2048, sha256WithRSAEncryption]"
      ],
      "cipher": "AES128-GCM-SHA256",
-     "issuer": "GeoTrust TLS RSA CA G1",
+     "issuer": "Amazon RSA 2048 M04",
      "key": "RSA",
-     "notBefore": "2026-09-05",
+     "notBefore": "2026-01-19",
      "pqChain": false,
      "protocol": "TLSv1.2",
      "rsaInChain": true,
-     "spki": "16a25380e6df43e0af92daa91854722963fe9bd9f3eacb56a86d2f676a6e2e90"
+     "spki": "c71b4ed4ea9a0bc5c1d6fa46c7da26a710c4fe5390b13fe56decd08fa6cf7497"
     },
     "status": "rsa2048"
    },
@@ -2890,7 +2957,7 @@
     {
      "bits": 2048,
      "firstSeen": "2026-11-29T21:58Z",
-     "lastSeen": "2026-12-07T13:53Z",
+     "lastSeen": "2026-12-09T17:04Z",
      "notBefore": "2026-01-19",
      "spki": "c71b4ed4ea9a0bc5c1d6fa46c7da26a710c4fe5390b13fe56decd08fa6cf7497"
     },
@@ -2928,7 +2995,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 2048,
      "chain": [
@@ -2985,7 +3052,7 @@
     {
      "bits": 2048,
      "firstSeen": "2026-11-29T21:58Z",
-     "lastSeen": "2026-12-08T14:42Z",
+     "lastSeen": "2026-12-09T17:04Z",
      "notBefore": "2026-11-11",
      "spki": "45de33b306d9b28ff4e0fba53733b9b60010f46001b1c5e390e654c14ee16b8c"
     }
@@ -3016,7 +3083,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 256,
      "chain": [
@@ -3026,11 +3093,11 @@
      "cipher": "TLS_CHACHA20_POLY1305_SHA256",
      "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
      "key": "EC",
-     "notBefore": "2026-09-16",
+     "notBefore": "2026-09-17",
      "pqChain": false,
      "protocol": "TLSv1.3",
      "rsaInChain": true,
-     "spki": "0194d9a8c762d5856219cef4ee7baeea182d6a60c9bdc2693021df8195235ab4"
+     "spki": "91c0e44c11f682a67f6022eac9c0fe6e64654f462dc20e4048e574fc1377b1a1"
     },
     "ecdsa": {
      "bits": 256,
@@ -3041,11 +3108,11 @@
      "cipher": "TLS_CHACHA20_POLY1305_SHA256",
      "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
      "key": "EC",
-     "notBefore": "2026-09-16",
+     "notBefore": "2026-09-17",
      "pqChain": false,
      "protocol": "TLSv1.3",
      "rsaInChain": true,
-     "spki": "0194d9a8c762d5856219cef4ee7baeea182d6a60c9bdc2693021df8195235ab4"
+     "spki": "91c0e44c11f682a67f6022eac9c0fe6e64654f462dc20e4048e574fc1377b1a1"
     },
     "pq": {
      "group": "X25519MLKEM768"
@@ -3060,11 +3127,11 @@
      "cipher": "TLS_CHACHA20_POLY1305_SHA256",
      "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
      "key": "RSA",
-     "notBefore": "2026-09-16",
+     "notBefore": "2026-09-17",
      "pqChain": false,
      "protocol": "TLSv1.3",
      "rsaInChain": true,
-     "spki": "4e04e9a50fb3bfe5570c200d2ca380a44050def54a291b9b79304afbdfd1ef34"
+     "spki": "f652e5ad7da6919f79b185c54c450ea3df4219892ce7968c231ccb8a785d88da"
     },
     "rsakex": {
      "bits": 2048,
@@ -3076,11 +3143,11 @@
      "cipher": "AES128-GCM-SHA256",
      "issuer": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
      "key": "RSA",
-     "notBefore": "2026-09-16",
+     "notBefore": "2026-09-17",
      "pqChain": false,
      "protocol": "TLSv1.2",
      "rsaInChain": true,
-     "spki": "4e04e9a50fb3bfe5570c200d2ca380a44050def54a291b9b79304afbdfd1ef34"
+     "spki": "f652e5ad7da6919f79b185c54c450ea3df4219892ce7968c231ccb8a785d88da"
     },
     "status": "rsa2048"
    },
@@ -3140,6 +3207,13 @@
      "lastSeen": "2026-12-08T14:42Z",
      "notBefore": "2026-09-16",
      "spki": "4e04e9a50fb3bfe5570c200d2ca380a44050def54a291b9b79304afbdfd1ef34"
+    },
+    {
+     "bits": 2048,
+     "firstSeen": "2026-12-09T17:04Z",
+     "lastSeen": "2026-12-09T17:04Z",
+     "notBefore": "2026-09-17",
+     "spki": "f652e5ad7da6919f79b185c54c450ea3df4219892ce7968c231ccb8a785d88da"
     }
    ]
   },
@@ -3168,7 +3242,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 256,
      "chain": [
@@ -3243,7 +3317,7 @@
     {
      "bits": 2048,
      "firstSeen": "2026-11-29T21:58Z",
-     "lastSeen": "2026-12-08T14:42Z",
+     "lastSeen": "2026-12-09T17:04Z",
      "notBefore": "2026-11-03",
      "spki": "4e576db32c050a623304f0b3056fd4ab325abc481fcb838334591a988d449a44"
     }
@@ -3274,7 +3348,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 256,
      "chain": [
@@ -3336,7 +3410,7 @@
     {
      "bits": 2048,
      "firstSeen": "2026-12-08T14:42Z",
-     "lastSeen": "2026-12-08T14:42Z",
+     "lastSeen": "2026-12-09T17:04Z",
      "notBefore": "2026-12-07",
      "spki": "d55491b89be04548584829e8c8d8553136a96edd54e2113060d40818d2111968"
     }
@@ -3367,7 +3441,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 256,
      "chain": [
@@ -3378,11 +3452,11 @@
      "cipher": "TLS_AES_256_GCM_SHA384",
      "issuer": "WE1",
      "key": "EC",
-     "notBefore": "2026-12-05",
+     "notBefore": "2026-12-08",
      "pqChain": false,
      "protocol": "TLSv1.3",
      "rsaInChain": true,
-     "spki": "047194243491483faf5a2868a508d775d5ce3ff15117f3535c1f16e27572ab4a"
+     "spki": "c6c0b6fe7a277cf19adc64e0da209e409e72b61c058891491704fed907d2dbaa"
     },
     "ecdsa": {
      "bits": 256,
@@ -3394,11 +3468,11 @@
      "cipher": "TLS_AES_256_GCM_SHA384",
      "issuer": "WE1",
      "key": "EC",
-     "notBefore": "2026-12-05",
+     "notBefore": "2026-12-08",
      "pqChain": false,
      "protocol": "TLSv1.3",
      "rsaInChain": true,
-     "spki": "047194243491483faf5a2868a508d775d5ce3ff15117f3535c1f16e27572ab4a"
+     "spki": "c6c0b6fe7a277cf19adc64e0da209e409e72b61c058891491704fed907d2dbaa"
     },
     "pq": {
      "group": "X25519MLKEM768"
@@ -3413,11 +3487,11 @@
      "cipher": "TLS_AES_256_GCM_SHA384",
      "issuer": "WR1",
      "key": "RSA",
-     "notBefore": "2026-12-05",
+     "notBefore": "2026-12-08",
      "pqChain": false,
      "protocol": "TLSv1.3",
      "rsaInChain": true,
-     "spki": "e5f301c94f116f20ab5ba477b0e31ac9fd7092b17e4a44d03bafabb31bbd21cf"
+     "spki": "57380a5ae0cd575a248042f8bb4b66957bc59cc5274f248b456e6efae4d57c32"
     },
     "rsa": {
      "bits": 2048,
@@ -3429,11 +3503,11 @@
      "cipher": "TLS_AES_256_GCM_SHA384",
      "issuer": "WR1",
      "key": "RSA",
-     "notBefore": "2026-12-05",
+     "notBefore": "2026-12-08",
      "pqChain": false,
      "protocol": "TLSv1.3",
      "rsaInChain": true,
-     "spki": "e5f301c94f116f20ab5ba477b0e31ac9fd7092b17e4a44d03bafabb31bbd21cf"
+     "spki": "57380a5ae0cd575a248042f8bb4b66957bc59cc5274f248b456e6efae4d57c32"
     },
     "rsakex": null,
     "status": "rsa2048"
@@ -3466,6 +3540,13 @@
      "lastSeen": "2026-12-08T14:42Z",
      "notBefore": "2026-12-05",
      "spki": "e5f301c94f116f20ab5ba477b0e31ac9fd7092b17e4a44d03bafabb31bbd21cf"
+    },
+    {
+     "bits": 2048,
+     "firstSeen": "2026-12-09T17:04Z",
+     "lastSeen": "2026-12-09T17:04Z",
+     "notBefore": "2026-12-08",
+     "spki": "57380a5ae0cd575a248042f8bb4b66957bc59cc5274f248b456e6efae4d57c32"
     }
    ]
   },
@@ -3494,7 +3575,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 2048,
      "chain": [
@@ -3569,7 +3650,7 @@
     {
      "bits": 2048,
      "firstSeen": "2026-11-29T21:58Z",
-     "lastSeen": "2026-12-08T14:42Z",
+     "lastSeen": "2026-12-09T17:04Z",
      "notBefore": "2026-11-13",
      "spki": "44f9c5b8eb766fc83f54ceae9822653db9a598796e88a8c13708b852ab371fa7"
     }
@@ -3600,7 +3681,7 @@
     }
    ],
    "latest": {
-    "checked": "2026-12-08T14:42Z",
+    "checked": "2026-12-09T17:04Z",
     "default": {
      "bits": 256,
      "chain": [
@@ -3675,12 +3756,12 @@
     {
      "bits": 2048,
      "firstSeen": "2026-11-29T21:58Z",
-     "lastSeen": "2026-12-08T14:42Z",
+     "lastSeen": "2026-12-09T17:04Z",
      "notBefore": "2026-11-03",
      "spki": "d8f88b07cc0ad0b233fde0d3b085de0651cb9fb8106dc3242435debb146048cb"
     }
    ]
   }
  },
- "lastRun": "2026-12-08T14:42Z"
+ "lastRun": "2026-12-09T17:04Z"
 }
