@@ -1,0 +1,7 @@
+depth=1 O = Fixture, CN = Fixture RSA CA
+verify error:num=19:self-signed certificate in certificate chain
+verify return:1
+depth=1 O = Fixture, CN = Fixture RSA CA
+verify return:1
+depth=0 CN = ec.example.test
+verify return:1

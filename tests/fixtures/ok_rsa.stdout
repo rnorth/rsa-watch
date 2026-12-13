@@ -1,0 +1,48 @@
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:CN = rsa.example.test
+   i:CN = rsa.example.test
+   a:PKEY: rsaEncryption, 2048 (bit); sigalg: RSA-SHA256
+   v:NotBefore: Nov 30 23:06:40 2026 GMT; NotAfter: Nov 27 23:06:40 2036 GMT
+-----BEGIN CERTIFICATE-----
+MIIDFzCCAf+gAwIBAgIUaOwUFKRMcceVEKHjoSQBVhAjWUIwDQYJKoZIhvcNAQEL
+BQAwGzEZMBcGA1UEAwwQcnNhLmV4YW1wbGUudGVzdDAeFw0yNjExMzAyMzA2NDBa
+Fw0zNjExMjcyMzA2NDBaMBsxGTAXBgNVBAMMEHJzYS5leGFtcGxlLnRlc3QwggEi
+MA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCftIvr180+Bolu/1SSSwJaGTjB
+ydCxKM8arAbkOKSFAXhxigHmqXx8mwQ0aJik2Ij7hYanLYy6oFaLNCr61UJbnJ2V
+eEDyBbIQSvxj6DziEaERrEt4tN951MJGJdiaBGYrjf3IB2Z1dTEhpKC9AVH2djHF
+aOFlNpeDqtj2Q8tbJblmLzuGGN2XnHTBsqOFMlCndtPNQnh1ZLnhYkTQ8ppQm76k
+4dbDqLh4WVn94rVAORh6eQAZQem6fCSua7ii9b40MdCyrWH3wYX1RzMJ8RwY4M1a
+hABR4H0dE8b+pP7X8ptoaASNsvwkES/oFi9T5FTPg3/8kwKVI2ZYr3FdCQ3vAgMB
+AAGjUzBRMB0GA1UdDgQWBBT41e10j4YnUYM5fPMOLjYBqoxDoDAfBgNVHSMEGDAW
+gBT41e10j4YnUYM5fPMOLjYBqoxDoDAPBgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3
+DQEBCwUAA4IBAQAc0FilTgwVsxmodMyueLil9lHISA5B9gYkTRNfZ4Bsoi7z0cqZ
+BoRZmg3XKXkMQLJkUX6P/NMFU1QWQuV4AWRElJ502CC2LDhI2y9fK7zJ/es0DhBo
+g3mt+bPwDn8zZzoY7imHmeDQZCtp7D54mbFTcyA7XKSUwsV/nfL6dKshFqauiT09
+PTcGvwqIF/Ran6NY7yOzfKyKISH6ug+kDtQTC3NH35dEn4mGiRBOiI+ngd+zYhVX
+ANFt2lT0FmRyTiBaeFNkjAdRj5ie5nwCe7ZCSH8SesabPwRlX97Y5TUwKRMh2LJl
+7MH+6J12QkcIRsty718b218BkKocSGcS3M8u
+-----END CERTIFICATE-----
+---
+Server certificate
+subject=CN = rsa.example.test
+issuer=CN = rsa.example.test
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: RSA-PSS
+Server Temp Key: X25519, 253 bits
+---
+SSL handshake has read 1351 bytes and written 391 bytes
+Verification error: self-signed certificate
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Server public key is 2048 bit
+Secure Renegotiation IS NOT supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 18 (self-signed certificate)
+---

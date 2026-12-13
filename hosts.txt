@@ -27,9 +27,11 @@ wikipedia.org
 x.com
 linkedin.com
 youtube.com
+slack.com
 # Identity & secrets
 okta.com
 1password.com
+auth0.com
 accounts.google.com
 # Money
 paypal.com
