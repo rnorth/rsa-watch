@@ -43,7 +43,8 @@
   .s-clean { color: var(--ok); background: var(--ok-bg); }
   .s-pq-ready { color: var(--ok); background: var(--ok-bg); box-shadow: inset 0 0 0 1.5px var(--ok); }
   .s-quantum-safe { color: var(--card); background: var(--ok); }
-  .s-unreachable { color: var(--na); background: var(--na-bg); }
+  .s-unreachable, .s-retired { color: var(--na); background: var(--na-bg); }
+  tr.retired td { color: var(--muted); }
   .s-kex-yes { color: var(--bad); background: var(--bad-bg); }
   .s-kex-no { color: var(--ok); background: var(--ok-bg); }
   .s-pq-yes { color: var(--ok); background: var(--ok-bg); }
@@ -97,6 +98,8 @@
     <dd>RSA-free, and it supports post-quantum key exchange, so traffic recorded today stays private even after a quantum computer arrives. Its certificate is still classical (EC), though, so a quantum attacker could impersonate it. This is as far as a site can get until CAs issue post-quantum certificates.</dd>
     <dt><span class="pill s-quantum-safe">Quantum safe</span></dt>
     <dd>PQ-ready, and it also serves a fully post-quantum certificate chain (ML-DSA or SLH-DSA keys and signatures throughout) to clients that ask for one, so both the traffic and the site's identity hold up against a quantum computer. No browser-trusted CA issues these yet, so no site can get here today. Even then, see the note below about forged certificates.</dd>
+    <dt><span class="pill s-retired">Retired</span></dt>
+    <dd>No longer probed (removed from the watch list). Kept for its history, with its last known results, but left out of the counts above. "Since" is when it was last checked.</dd>
     <dt><span class="pill s-kex-yes">accepted</span> <span class="pill s-kex-no">refused</span></dt>
     <dd>Static RSA key exchange: whether the site still accepts a TLS 1.2 handshake where the client encrypts the session secret straight to the server's RSA key (cipher suites like <span class="mono">AES128-GCM-SHA256</span>, with no <span class="mono">ECDHE</span>). There is no Diffie-Hellman and so no forward secrecy: whoever factors that one long-lived key can decrypt every session they recorded, past and future. Browsers use (EC)DHE instead, where the RSA key only signs, and Chrome stopped offering static RSA in 2024, so this mostly exposes older clients. ECDHE isn't quantum-safe either (Shor breaks elliptic curves too), but an attacker would have to break each recorded session separately. Only PQ key exchange protects recorded traffic.</dd>
     <dt><span class="pill s-pq-yes">yes</span> <span class="pill s-pq-no">no</span></dt>
@@ -111,9 +114,9 @@
 <script>
 const LABEL = { "rsa2048-all": "RSA-2048 for everyone", "rsa2048": "RSA-2048 fallback", "rsa-large": "RSA > 2048",
   "no-rsa-leaf": "No RSA leaf", "clean": "RSA-free", "pq-ready": "PQ-ready", "quantum-safe": "Quantum safe",
-  "unreachable": "Unreachable" };
+  "unreachable": "Unreachable", "retired": "Retired" };
 const RANK = { "rsa2048-all": 0, "rsa2048": 1, "rsa-large": 2, "no-rsa-leaf": 3, "clean": 4, "pq-ready": 5,
-  "quantum-safe": 6, "unreachable": 7 };
+  "quantum-safe": 6, "unreachable": 7, "retired": 8 };
 // The probe's "rsa2048" covers both cases; split it by what the default (modern) client got.
 // Likewise "clean" (RSA-free) becomes PQ-ready with PQ key exchange, and quantum safe with a
 // post-quantum cert too. Derived here rather than in probe.py so existing history doesn't
@@ -146,7 +149,7 @@ function render() {
     return (av > bv ? 1 : av < bv ? -1 : a.host.localeCompare(b.host)) * sortDir;
   });
   document.getElementById("rows").innerHTML = rows.map(r => {
-    const main = `<tr data-h="${esc(r.host)}">
+    const main = `<tr data-h="${esc(r.host)}"${r.status === "retired" ? ' class="retired"' : ""}>
       <td class="host">${esc(r.host)}</td><td>${pill(r.status)}</td>
       <td class="mono hide-sm">${probeText(r.default)}</td><td class="mono">${probeText(r.rsa)}</td>
       <td class="mono hide-sm">${probeText(r.ecdsa)}</td><td>${kexPill(r.rsaKex)}</td><td>${pqPill(r.pqKex)}</td>
@@ -164,10 +167,12 @@ function render() {
       <span class="dim">Last checked ${esc(l.checked)}</span></td></tr>`;
   }).join("");
 
-  const n = s => rows.filter(r => r.status === s).length;
-  const dropped = rows.filter(r => r.history.some(h => h.summary.status === "rsa2048") && !r.status.startsWith("rsa2048") && r.status !== "unreachable").length;
+  // Retired hosts keep their row and history but don't count towards the tiles.
+  const active = rows.filter(r => r.status !== "retired");
+  const n = s => active.filter(r => r.status === s).length;
+  const dropped = active.filter(r => r.history.some(h => h.summary.status === "rsa2048") && !r.status.startsWith("rsa2048") && r.status !== "unreachable").length;
   document.getElementById("tiles").innerHTML = [
-    [rows.length, "sites watched"],
+    [active.length, "sites watched"],
     [n("rsa2048-all"), "RSA-2048 even for modern browsers"],
     [n("rsa2048"), "RSA-2048 as fallback"],
     [n("rsa-large") + n("no-rsa-leaf"), "partway there"],
@@ -175,9 +180,9 @@ function render() {
     [n("pq-ready"), "PQ-ready"],
     [n("quantum-safe"), "quantum safe"],
     [dropped, "dropped RSA-2048 since we started"],
-    [rows.filter(r => r.rsaKex).length, "accept static RSA key exchange"],
-    [rows.filter(r => r.pqKex).length, "offer post-quantum key exchange"],
-    [rows.filter(r => r.rekeyed).length, "new RSA key in last 30 days"],
+    [active.filter(r => r.rsaKex).length, "accept static RSA key exchange"],
+    [active.filter(r => r.pqKex).length, "offer post-quantum key exchange"],
+    [active.filter(r => r.rekeyed).length, "new RSA key in last 30 days"],
   ].map(([v, t]) => `<div class="tile"><b>${v}</b><span>${t}</span></div>`).join("");
 }
 
@@ -191,18 +196,22 @@ document.getElementById("rows").addEventListener("click", e => {
 });
 
 fetch("data/history.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+  // Hosts no longer in hosts.txt. Older data files have no "watching" list: treat every host as watched.
+  const watching = d.watching ? new Set(d.watching) : null;
   rows = Object.entries(d.hosts).map(([host, e]) => {
     const cur = e.history[e.history.length - 1] || { summary: { status: "unreachable" } };
     // "Since" = when the current status began (consecutive entries may share a status).
     let since = cur.since;
     for (let i = e.history.length - 1; i >= 0 && shown(e.history[i].summary) === shown(cur.summary); i--) since = e.history[i].since;
-    const status = e.latest?.status === "unreachable" ? "unreachable" : shown(cur.summary);
+    const retired = watching && !watching.has(host);
+    if (retired) since = e.latest?.checked ?? since;
+    const status = retired ? "retired" : e.latest?.status === "unreachable" ? "unreachable" : shown(cur.summary);
     // Re-keyed = the key served now isn't the first one we saw, appeared in the last 30 days, and its
     // cert was issued after we started watching (so a CDN's long-standing second key doesn't count).
     // The RSA leaf served now: to the RSA-only client, else for static RSA (as probe.py's rsa_certs()).
     const rsaLeaf = [e.latest?.rsa, e.latest?.rsakex].find(p => p?.key === "RSA");
     const keys = e.rsaKeys || [], curKey = keys.find(k => k.spki === rsaLeaf?.spki);
-    const rekeyed = !!curKey && curKey !== keys[0] && Date.parse(d.lastRun) - Date.parse(curKey.firstSeen) < 30 * DAY_MS
+    const rekeyed = !retired && !!curKey && curKey !== keys[0] && Date.parse(d.lastRun) - Date.parse(curKey.firstSeen) < 30 * DAY_MS
       && curKey.notBefore >= day(keys[0].firstSeen);
     return { host, status, since, default: cur.summary.default, rsa: cur.summary.rsa, ecdsa: cur.summary.ecdsa,
       rsaKex: cur.summary.rsaKex, pqKex: cur.summary.pqKex, rsaIssued: rsaLeaf?.notBefore, rekeyed, rsaKeys: keys, history: e.history, latest: e.latest };
